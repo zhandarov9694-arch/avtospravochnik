@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>АвтоСправочник — данные по ремонту автомобилей</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-mark">АС</span>
+      <span class="brand-text">АвтоСправочник</span>
+    </a>
+    <div class="search">
+      <input id="search" type="search" placeholder="Поиск: марка, модель, код двигателя, код ошибки…" autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <nav class="topnav">
+      <a href="#/" data-nav="home">Автомобили</a>
+      <a href="#/dtc" data-nav="dtc">Коды ошибок</a>
+      <a href="#/data" data-nav="data">Данные</a>
+      <button id="edit-toggle" class="btn btn-ghost" type="button" title="Включить редактирование">✎ Редактировать</button>
+    </nav>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+  <main id="app" class="app"></main>
+
+  <footer class="footer">
+    АвтоСправочник · личная база данных по ремонту · данные хранятся в <code>data/data.js</code>
+  </footer>
+
+  <script src="data/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
