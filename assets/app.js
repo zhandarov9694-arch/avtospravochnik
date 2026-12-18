@@ -1,0 +1,653 @@
+/* АвтоСправочник — справочник по ремонту автомобилей.
+ * Чистый JavaScript без зависимостей, работает на GitHub Pages и при открытии файла с диска.
+ */
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "avtospravochnik-data-v1";
+
+  /* ---------- Описание разделов (модулей) ---------- */
+  var SECTIONS = [
+    { id: "service", title: "Техобслуживание", icon: "🛠", kind: "group", parts: [
+      { key: "intervals", title: "Интервалы ТО", cols: [["item", "Операция"], ["km", "Пробег, км", 1], ["months", "Срок, мес", 1], ["note", "Примечание"]] },
+      { key: "fluids", title: "Жидкости и заправочные объёмы", cols: [["name", "Жидкость"], ["spec", "Спецификация / вязкость"], ["volume", "Объём, л", 1], ["note", "Примечание"]] }
+    ] },
+    { id: "timing", title: "Привод ГРМ", icon: "⚙", kind: "timing" },
+    { id: "torque", title: "Моменты затяжки", icon: "🔩", kind: "table",
+      cols: [["part", "Соединение"], ["value", "Момент, Н·м", 1], ["note", "Стадии / порядок / примечание"]] },
+    { id: "adjust", title: "Регулировки и параметры", icon: "📐", kind: "table",
+      cols: [["param", "Параметр"], ["value", "Значение", 1], ["note", "Примечание"]] },
+    { id: "electric", title: "Электросхемы и расположение", icon: "⚡", kind: "media" },
+    { id: "parts", title: "Запчасти и артикулы", icon: "📦", kind: "table",
+      cols: [["part", "Деталь"], ["oem", "Номер OEM"], ["analog", "Аналоги"], ["note", "Примечание"]] },
+    { id: "faults", title: "Неисправности", icon: "🩺", kind: "table",
+      cols: [["symptom", "Признак"], ["cause", "Возможные причины"], ["check", "Проверка / устранение"]] },
+    { id: "labor", title: "Нормо-часы", icon: "⏱", kind: "table",
+      cols: [["work", "Работа"], ["hours", "Время, ч", 1], ["note", "Примечание"]] },
+    { id: "notes", title: "Заметки мастера", icon: "📝", kind: "text" },
+    { id: "sources", title: "Источники", icon: "📚", kind: "table",
+      cols: [["title", "Книга / документ"], ["page", "Стр.", 1], ["note", "Что взято"]] }
+  ];
+  var MEDIA_COLS = [["title", "Название"], ["src", "Файл или ссылка (images/…)"], ["note", "Примечание"]];
+  var DTC_COLS = [["code", "Код"], ["title", "Описание"], ["causes", "Частые причины"]];
+  var VEHICLE_FIELDS = [
+    ["make", "Марка", "Например: Toyota"],
+    ["model", "Модель", "Например: Corolla E150"],
+    ["years", "Годы выпуска", "2006–2013"],
+    ["engine", "Двигатель", "1.6 16V"],
+    ["engineCode", "Код двигателя", "1ZR-FE"],
+    ["fuel", "Топливо", "Бензин / Дизель / Газ"],
+    ["power", "Мощность", "124 л.с."],
+    ["transmission", "Коробка", "МКПП / АКПП / вариатор"]
+  ];
+
+  function rowsOf(list, key) {
+    return list.map(function (n) { var o = {}; o[key] = n; return o; });
+  }
+  function blankSections() {
+    return {
+      service: {
+        intervals: rowsOf(["Замена моторного масла и масляного фильтра", "Замена воздушного фильтра", "Замена салонного фильтра",
+          "Замена топливного фильтра", "Замена свечей зажигания", "Замена ремня (цепи) ГРМ", "Замена охлаждающей жидкости",
+          "Замена тормозной жидкости", "Замена масла в КПП"], "item"),
+        fluids: rowsOf(["Моторное масло (с фильтром)", "Охлаждающая жидкость", "Масло МКПП / жидкость АКПП", "Тормозная жидкость",
+          "Жидкость ГУР", "Хладагент кондиционера"], "name")
+      },
+      timing: { type: "", interval: "", interference: "", steps: [], note: "", images: [] },
+      torque: rowsOf(["Болты головки блока цилиндров", "Болты крышек коренных подшипников", "Болты (гайки) шатунов", "Болт шкива коленвала",
+        "Болты маховика", "Свечи зажигания", "Сливная пробка поддона", "Колёсные болты / гайки"], "part"),
+      adjust: rowsOf(["Зазоры клапанов (впуск / выпуск)", "Обороты холостого хода", "Компрессия (норма / минимум)", "Давление масла",
+        "Давление топлива", "Схождение передних колёс", "Развал передних колёс", "Давление в шинах"], "param"),
+      electric: [],
+      parts: rowsOf(["Масляный фильтр", "Воздушный фильтр", "Комплект ГРМ"], "part"),
+      faults: [],
+      labor: [],
+      notes: "",
+      sources: []
+    };
+  }
+
+  /* ---------- Данные и хранение ---------- */
+  var data, hasLocal = false, editing = false;
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function loadData() {
+    var base = window.AUTO_DATA ? clone(window.AUTO_DATA) : { version: 1, vehicles: [], dtc: [] };
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) { data = JSON.parse(raw); hasLocal = true; }
+    } catch (e) { /* хранилище недоступно */ }
+    if (!data) data = base;
+    data.vehicles = data.vehicles || [];
+    data.dtc = data.dtc || [];
+    data.vehicles.forEach(normalizeVehicle);
+  }
+  function normalizeVehicle(v) {
+    var b = blankSections();
+    v.sections = v.sections || {};
+    Object.keys(b).forEach(function (k) {
+      if (v.sections[k] === undefined) v.sections[k] = (k === "service" || k === "timing") ? b[k] : (Array.isArray(b[k]) ? [] : "");
+    });
+    if (!v.sections.service.intervals) v.sections.service.intervals = [];
+    if (!v.sections.service.fluids) v.sections.service.fluids = [];
+    var t = v.sections.timing;
+    t.steps = t.steps || []; t.images = t.images || [];
+  }
+  var saveTimer = null;
+  function save(immediate) {
+    data.updatedAt = new Date().toISOString().slice(0, 10);
+    var doIt = function () {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); hasLocal = true; }
+      catch (e) { toast("Не удалось сохранить в браузере. Скачайте data.js, чтобы не потерять изменения."); }
+      renderBanner();
+    };
+    clearTimeout(saveTimer);
+    if (immediate) doIt(); else saveTimer = setTimeout(doIt, 300);
+  }
+  function resetLocal() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    hasLocal = false; data = null; loadData(); renderBanner(); route();
+  }
+  function dataFileText() {
+    return "/*\n * АвтоСправочник — база данных.\n * Этот файл можно править вручную или выгружать из сайта:\n" +
+      " * «Данные» → «Скачать data.js», затем заменить им этот файл в репозитории.\n */\n" +
+      "window.AUTO_DATA = " + JSON.stringify(data, null, 2) + ";\n";
+  }
+  function downloadData() {
+    var blob = new Blob([dataFileText()], { type: "text/javascript;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "data.js";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function importText(text) {
+    var t = text.trim().replace(/^\/\*[\s\S]*?\*\//, "").trim();
+    t = t.replace(/^window\.AUTO_DATA\s*=\s*/, "").replace(/;\s*$/, "");
+    var obj = JSON.parse(t);
+    if (!obj || !Array.isArray(obj.vehicles)) throw new Error("В файле нет списка автомобилей");
+    data = obj; data.dtc = data.dtc || [];
+    data.vehicles.forEach(normalizeVehicle);
+    save(true);
+  }
+
+  /* ---------- Утилиты ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function slug(s) {
+    var map = { а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"e",ж:"zh",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"h",ц:"c",ч:"ch",ш:"sh",щ:"sch",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya" };
+    return String(s).toLowerCase().split("").map(function (c) { return map[c] !== undefined ? map[c] : c; }).join("")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "auto";
+  }
+  function uniqueId(base) {
+    var id = base, n = 2;
+    while (data.vehicles.some(function (v) { return v.id === id; })) id = base + "-" + (n++);
+    return id;
+  }
+  function filled(v) { return v != null && String(v).trim() !== ""; }
+  function show(v) { return filled(v) ? esc(v) : '<span class="empty-val">—</span>'; }
+  function vehicleTitle(v) { return [v.make, v.model].filter(filled).join(" ") || "Без названия"; }
+  function vehicleSub(v) { return [v.engine, v.engineCode, v.years].filter(filled).join(" · "); }
+  function findVehicle(id) { return data.vehicles.filter(function (v) { return v.id === id; })[0]; }
+  function toast(msg) {
+    var t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600);
+  }
+
+  /* ---------- Заполненность ---------- */
+  function tableHasData(rows) {
+    return (rows || []).some(function (r) {
+      return Object.keys(r).slice(1).some(function (k) { return filled(r[k]); });
+    });
+  }
+  function moduleHasData(v, sec) {
+    var s = v.sections[sec.id];
+    if (sec.kind === "group") return sec.parts.some(function (p) { return tableHasData(s[p.key]); });
+    if (sec.kind === "timing") return filled(s.type) || filled(s.interval) || s.steps.length > 0 || s.images.length > 0;
+    if (sec.kind === "media") return s.length > 0;
+    if (sec.kind === "text") return filled(s);
+    return tableHasData(s);
+  }
+  function fillPercent(v) {
+    var n = SECTIONS.filter(function (sec) { return moduleHasData(v, sec); }).length;
+    return Math.round(n * 100 / SECTIONS.length);
+  }
+
+  /* ---------- Баннер о локальных изменениях ---------- */
+  function renderBanner() {
+    var b = $("#banner");
+    if (!hasLocal) { b.hidden = true; b.innerHTML = ""; return; }
+    b.hidden = false;
+    b.innerHTML = "<span>Изменения сохранены только в этом браузере. Чтобы они появились на сайте, скачайте <b>data.js</b> и замените им файл в репозитории.</span>" +
+      '<button class="btn btn-sm btn-primary" data-act="download">Скачать data.js</button>' +
+      '<a class="btn btn-sm" href="#/data">Как обновить сайт</a>';
+  }
+
+  /* ---------- Маршрутизация ---------- */
+  function setNav(name) {
+    $all(".topnav a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-nav") === name); });
+  }
+  function route() {
+    var h = location.hash.replace(/^#\/?/, "");
+    var parts = h.split("/").map(decodeURIComponent);
+    var app = $("#app");
+    if (parts[0] === "v" && parts[1]) { setNav("home"); renderVehicle(app, parts[1], parts[2] || "service"); }
+    else if (parts[0] === "dtc") { setNav("dtc"); renderDtc(app, parts[1] || ""); }
+    else if (parts[0] === "data") { setNav("data"); renderDataPage(app); }
+    else { setNav("home"); renderHome(app); }
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Главная ---------- */
+  function uniq(arr) { return arr.filter(function (x, i) { return filled(x) && arr.indexOf(x) === i; }).sort(function (a, b) { return a.localeCompare(b, "ru"); }); }
+
+  function renderHome(app) {
+    var makes = uniq(data.vehicles.map(function (v) { return v.make; }));
+    var html = '<h1>Выбор автомобиля</h1><p class="lead">Выберите марку, модель и двигатель — откроются данные по обслуживанию и ремонту.</p>';
+    html += '<div class="card"><div class="picker">' +
+      '<div class="field"><label>Марка</label><select id="p-make"><option value="">— выберите —</option>' +
+      makes.map(function (m) { return "<option>" + esc(m) + "</option>"; }).join("") + "</select></div>" +
+      '<div class="field"><label>Модель</label><select id="p-model" disabled><option value="">—</option></select></div>' +
+      '<div class="field"><label>Двигатель / модификация</label><select id="p-engine" disabled><option value="">—</option></select></div>' +
+      '<button class="btn btn-primary" id="p-go" disabled>Открыть</button>' +
+      "</div></div>";
+
+    html += '<div class="row" style="margin-top:26px"><h2 style="margin:0">Все автомобили в базе</h2><span class="spacer"></span>' +
+      '<button class="btn btn-primary" data-act="add-vehicle">+ Добавить автомобиль</button></div>';
+
+    if (!data.vehicles.length) {
+      html += '<div class="card empty" style="margin-top:14px">База пока пустая. Нажмите «Добавить автомобиль».</div>';
+    } else {
+      html += '<div class="makes">';
+      makes.concat(data.vehicles.some(function (v) { return !filled(v.make); }) ? [""] : []).forEach(function (mk) {
+        var list = data.vehicles.filter(function (v) { return (v.make || "") === mk; })
+          .sort(function (a, b) { return vehicleTitle(a).localeCompare(vehicleTitle(b), "ru"); });
+        html += '<div class="make-group"><h3>' + esc(mk || "Без марки") + ' <span class="count">' + list.length + "</span></h3><div class=\"vehicle-grid\">";
+        list.forEach(function (v) {
+          var p = fillPercent(v);
+          html += '<a class="vehicle-card" href="#/v/' + encodeURIComponent(v.id) + '">' +
+            '<div class="vc-title">' + esc(v.model || "Без модели") + "</div>" +
+            '<div class="vc-sub">' + (esc(vehicleSub(v)) || "&nbsp;") + "</div>" +
+            '<div class="vc-fill"><span style="width:' + p + '%"></span></div>' +
+            '<div class="vc-fill-label">Заполнено разделов: ' + p + "%</div></a>";
+        });
+        html += "</div></div>";
+      });
+      html += "</div>";
+    }
+    app.innerHTML = html;
+
+    var sMake = $("#p-make"), sModel = $("#p-model"), sEng = $("#p-engine"), go = $("#p-go");
+    sMake.onchange = function () {
+      var models = uniq(data.vehicles.filter(function (v) { return v.make === sMake.value; }).map(function (v) { return v.model; }));
+      sModel.innerHTML = '<option value="">— выберите —</option>' + models.map(function (m) { return "<option>" + esc(m) + "</option>"; }).join("");
+      sModel.disabled = !sMake.value; sEng.innerHTML = '<option value="">—</option>'; sEng.disabled = true; go.disabled = true;
+    };
+    sModel.onchange = function () {
+      var list = data.vehicles.filter(function (v) { return v.make === sMake.value && v.model === sModel.value; });
+      sEng.innerHTML = '<option value="">— выберите —</option>' + list.map(function (v) {
+        return '<option value="' + esc(v.id) + '">' + esc([v.engine, v.engineCode, v.years].filter(filled).join(" · ") || "Модификация") + "</option>";
+      }).join("");
+      sEng.disabled = !sModel.value; go.disabled = true;
+      if (list.length === 1) { sEng.value = list[0].id; go.disabled = false; }
+    };
+    sEng.onchange = function () { go.disabled = !sEng.value; };
+    go.onclick = function () { if (sEng.value) location.hash = "#/v/" + encodeURIComponent(sEng.value); };
+  }
+
+  /* ---------- Страница автомобиля ---------- */
+  function renderVehicle(app, id, modId) {
+    var v = findVehicle(id);
+    if (!v) { app.innerHTML = '<div class="card empty">Автомобиль не найден. <a href="#/">К списку</a></div>'; return; }
+    var sec = SECTIONS.filter(function (s) { return s.id === modId; })[0] || SECTIONS[0];
+
+    var chips = VEHICLE_FIELDS.slice(2).filter(function (f) { return filled(v[f[0]]); })
+      .map(function (f) { return '<span class="chip"><b>' + esc(f[1]) + "</b>" + esc(v[f[0]]) + "</span>"; }).join("");
+
+    var html = '<div class="crumbs"><a href="#/">Автомобили</a> › ' + esc(v.make || "Без марки") + " › " + esc(v.model || "") + "</div>" +
+      '<div class="vehicle-head"><div><h1>' + esc(vehicleTitle(v)) + "</h1>" +
+      '<div class="specs">' + (chips || '<span class="muted">Характеристики не заполнены</span>') + "</div></div>" +
+      '<span class="spacer"></span>' +
+      '<div class="row"><button class="btn" data-act="print">🖨 Печать</button>' +
+      '<button class="btn edit-only" data-act="edit-vehicle">✎ Данные авто</button></div></div>';
+
+    html += '<div class="layout"><nav class="modules">' + SECTIONS.map(function (s) {
+      return '<a href="#/v/' + encodeURIComponent(v.id) + "/" + s.id + '" class="' + (s.id === sec.id ? "active" : "") + '">' +
+        '<span class="ico">' + s.icon + "</span>" + esc(s.title) + '<span class="dot ' + (moduleHasData(v, s) ? "full" : "") + '"></span></a>';
+    }).join("") + "</nav>";
+
+    html += '<section class="card module" id="module"></section></div>';
+    app.innerHTML = html;
+    renderModule($("#module"), v, sec);
+    var act = $(".modules a.active");
+    if (act && window.innerWidth < 900) act.parentNode.scrollLeft = act.offsetLeft - 20;
+  }
+
+  function renderModule(box, v, sec) {
+    var s = v.sections[sec.id];
+    var head = "<h2>" + sec.icon + " " + esc(sec.title) + "</h2>";
+    if (!editing) head += '<p class="hint" style="margin-top:-6px">Чтобы заполнить раздел, нажмите «✎ Редактировать» вверху.</p>';
+    var html = head;
+
+    if (sec.kind === "group") {
+      sec.parts.forEach(function (p, i) {
+        html += "<h3>" + esc(p.title) + "</h3>" + tableHtml(s[p.key], p.cols, "p" + i);
+      });
+    } else if (sec.kind === "table") {
+      html += tableHtml(s, sec.cols, "t");
+    } else if (sec.kind === "timing") {
+      html += timingHtml(s);
+    } else if (sec.kind === "media") {
+      html += mediaHtml(s, "m");
+    } else if (sec.kind === "text") {
+      html += editing
+        ? '<div class="field"><textarea id="notes-ta" style="min-height:260px" placeholder="Особенности, подводные камни, советы…">' + esc(s) + "</textarea></div>"
+        : (filled(s) ? '<div class="note-box">' + esc(s) + "</div>" : '<p class="muted">Заметок пока нет.</p>');
+    }
+    box.innerHTML = html;
+
+    // Привязка редактирования
+    if (sec.kind === "group") sec.parts.forEach(function (p, i) { bindTable(box, "p" + i, s[p.key], p.cols, v, sec); });
+    if (sec.kind === "table") bindTable(box, "t", s, sec.cols, v, sec);
+    if (sec.kind === "media") bindTable(box, "m", s, MEDIA_COLS, v, sec);
+    if (sec.kind === "timing") bindTiming(box, s, v, sec);
+    if (sec.kind === "text" && editing) {
+      $("#notes-ta").addEventListener("input", function (e) { v.sections.notes = e.target.value; save(); });
+    }
+    bindImages(box);
+  }
+
+  /* Таблица (просмотр и редактирование) */
+  function tableHtml(rows, cols, tid) {
+    rows = rows || [];
+    if (!rows.length && !editing) return '<p class="muted">Данных пока нет.</p>';
+    var h = '<div class="table-wrap"><table class="data" data-tid="' + tid + '"><thead><tr>' +
+      cols.map(function (c) { return "<th>" + esc(c[1]) + "</th>"; }).join("") + (editing ? "<th></th>" : "") + "</tr></thead><tbody>";
+    rows.forEach(function (r, ri) {
+      h += "<tr>" + cols.map(function (c) {
+        var cls = c[2] ? "num" : "";
+        if (editing) return '<td class="' + cls + '" contenteditable="true" data-r="' + ri + '" data-k="' + c[0] + '">' + esc(r[c[0]]) + "</td>";
+        return '<td class="' + cls + '">' + show(r[c[0]]) + "</td>";
+      }).join("") + (editing ? '<td class="tools"><button class="btn-icon" title="Удалить строку" data-del="' + ri + '">✕</button></td>' : "") + "</tr>";
+    });
+    h += "</tbody></table></div>";
+    if (editing) h += '<div class="row" style="margin-top:10px"><button class="btn btn-sm" data-addrow="' + tid + '">+ Строка</button></div>';
+    return h;
+  }
+  function bindTable(box, tid, rows, cols, v, sec) {
+    if (!editing) return;
+    var table = $('table[data-tid="' + tid + '"]', box);
+    if (table) {
+      table.addEventListener("input", function (e) {
+        var td = e.target.closest("td[data-k]"); if (!td) return;
+        rows[+td.getAttribute("data-r")][td.getAttribute("data-k")] = td.innerText.replace(/\n+$/, "");
+        save();
+      });
+      table.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey && e.target.matches("td[data-k]")) { e.preventDefault(); e.target.blur(); }
+      });
+      table.addEventListener("paste", function (e) {
+        if (!e.target.matches("td[data-k]")) return;
+        e.preventDefault();
+        var text = (e.clipboardData || window.clipboardData).getData("text");
+        document.execCommand("insertText", false, text);
+      });
+      $all("[data-del]", table).forEach(function (b) {
+        b.onclick = function () { rows.splice(+b.getAttribute("data-del"), 1); save(true); renderModule(box, v, sec); };
+      });
+    }
+    var add = $('[data-addrow="' + tid + '"]', box);
+    if (add) add.onclick = function () {
+      var r = {}; cols.forEach(function (c) { r[c[0]] = ""; }); rows.push(r); save(true); renderModule(box, v, sec);
+      var cells = $all('table[data-tid="' + tid + '"] tbody tr:last-child td[data-k]', box); if (cells[0]) cells[0].focus();
+    };
+  }
+
+  /* ГРМ */
+  function timingHtml(t) {
+    var h = "";
+    if (editing) {
+      h += '<div class="form-grid">' +
+        fieldInput("tm-type", "Тип привода", t.type, "Ремень / Цепь / Шестерни") +
+        fieldInput("tm-interval", "Интервал замены", t.interval, "Например: 90 000 км / 6 лет") +
+        fieldInput("tm-interf", "Встреча клапанов с поршнями", t.interference, "Да / Нет") + "</div>" +
+        '<div class="field" style="margin-top:12px"><label>Порядок работ (каждый шаг с новой строки)</label>' +
+        '<textarea id="tm-steps" style="min-height:200px">' + esc(t.steps.join("\n")) + "</textarea></div>" +
+        '<div class="field" style="margin-top:12px"><label>Примечание / предупреждения</label><textarea id="tm-note">' + esc(t.note) + "</textarea></div>";
+    } else {
+      h += '<div class="kv">' + kv("Тип привода", t.type) + kv("Интервал замены", t.interval) + kv("Встреча клапанов с поршнями", t.interference) + "</div>";
+      if (/^да/i.test(t.interference || "")) h += '<div class="warn-box">⚠ Двигатель с встречей клапанов и поршней: при обрыве или перескоке ремня (цепи) клапаны гнёт.</div>';
+      h += "<h3>Порядок работ</h3>" + (t.steps.length
+        ? '<ol class="steps">' + t.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>"
+        : '<p class="muted">Порядок работ пока не заполнен.</p>');
+      if (filled(t.note)) h += '<div class="note-box">' + esc(t.note) + "</div>";
+    }
+    h += "<h3>Метки и схемы</h3>" + mediaHtml(t.images, "tm-img");
+    return h;
+  }
+  function bindTiming(box, t, v, sec) {
+    bindTable(box, "tm-img", t.images, MEDIA_COLS, v, sec);
+    if (!editing) return;
+    [["tm-type", "type"], ["tm-interval", "interval"], ["tm-interf", "interference"], ["tm-note", "note"]].forEach(function (p) {
+      $("#" + p[0]).addEventListener("input", function (e) { t[p[1]] = e.target.value; save(); });
+    });
+    $("#tm-steps").addEventListener("input", function (e) {
+      t.steps = e.target.value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean); save();
+    });
+  }
+  function kv(k, val) { return '<div class="item"><div class="k">' + esc(k) + '</div><div class="v">' + show(val) + "</div></div>"; }
+  function fieldInput(id, label, val, ph) {
+    return '<div class="field"><label for="' + id + '">' + esc(label) + '</label><input id="' + id + '" value="' + esc(val) + '" placeholder="' + esc(ph || "") + '"></div>';
+  }
+
+  /* Изображения: в режиме просмотра — галерея, в режиме правки — таблица */
+  function mediaHtml(items, tid) {
+    items = items || [];
+    if (editing) {
+      return tableHtml(items, MEDIA_COLS, tid) +
+        '<p class="hint">Картинки кладите в папку <code>images/</code> репозитория и пишите путь, например <code>images/toyota-1zr-grm.jpg</code>. Можно указать и полную ссылку.</p>';
+    }
+    if (!items.length) return '<p class="muted">Схем и фото пока нет.</p>';
+    return '<div class="gallery">' + items.map(function (m) {
+      var img = filled(m.src) ? '<img loading="lazy" src="' + esc(m.src) + '" alt="' + esc(m.title) + '" data-zoom>' : '<div class="noimg">Файл не указан</div>';
+      return '<div class="figure">' + img + '<div class="cap"><b>' + esc(m.title || "Без названия") + "</b>" + esc(m.note || "") + "</div></div>";
+    }).join("") + "</div>";
+  }
+  function bindImages(box) {
+    $all("img[data-zoom]", box).forEach(function (img) {
+      img.onerror = function () { var d = document.createElement("div"); d.className = "noimg"; d.textContent = "Не найден файл: " + img.getAttribute("src"); img.replaceWith(d); };
+      img.onclick = function () {
+        var lb = document.createElement("div"); lb.className = "lightbox";
+        lb.innerHTML = '<img src="' + esc(img.getAttribute("src")) + '" alt="">';
+        lb.onclick = function () { lb.remove(); }; document.body.appendChild(lb);
+      };
+    });
+  }
+
+  /* ---------- Модальное окно автомобиля ---------- */
+  function vehicleModal(v) {
+    var isNew = !v;
+    var back = document.createElement("div"); back.className = "modal-back";
+    var html = '<div class="modal"><h2>' + (isNew ? "Новый автомобиль" : "Данные автомобиля") + '</h2><div class="form-grid">' +
+      VEHICLE_FIELDS.map(function (f) { return fieldInput("vf-" + f[0], f[1], v ? v[f[0]] : "", f[2]); }).join("") + "</div>";
+    if (isNew) {
+      html += '<div class="field" style="margin-top:12px"><label>Создать на основе</label><select id="vf-base"><option value="">Пустой шаблон</option>' +
+        data.vehicles.map(function (x) { return '<option value="' + esc(x.id) + '">Копия данных: ' + esc(vehicleTitle(x) + " " + vehicleSub(x)) + "</option>"; }).join("") +
+        '</select><p class="hint">Копия удобна для того же двигателя на другой модели: моменты, ГРМ и жидкости часто совпадают.</p></div>';
+    }
+    html += '<div class="actions">' + (isNew ? "" : '<button class="btn btn-danger" data-m="delete">Удалить автомобиль</button><span class="spacer"></span>') +
+      '<button class="btn" data-m="cancel">Отмена</button><button class="btn btn-primary" data-m="ok">' + (isNew ? "Создать" : "Сохранить") + "</button></div></div>";
+    back.innerHTML = html;
+    document.body.appendChild(back);
+    var first = $("#vf-make", back); if (first) first.focus();
+    function close() { back.remove(); }
+    back.addEventListener("click", function (e) {
+      if (e.target === back) return close();
+      var act = e.target.getAttribute && e.target.getAttribute("data-m");
+      if (act === "cancel") close();
+      if (act === "delete") {
+        if (confirm("Удалить «" + vehicleTitle(v) + "» со всеми данными? Это действие нельзя отменить (кроме как через «Данные» → «Отменить локальные изменения»).")) {
+          data.vehicles = data.vehicles.filter(function (x) { return x !== v; }); save(true); close(); location.hash = "#/";
+        }
+      }
+      if (act === "ok") {
+        var vals = {}; VEHICLE_FIELDS.forEach(function (f) { vals[f[0]] = $("#vf-" + f[0], back).value.trim(); });
+        if (!vals.make || !vals.model) { alert("Укажите хотя бы марку и модель."); return; }
+        if (isNew) {
+          var baseId = $("#vf-base", back).value, base = baseId ? findVehicle(baseId) : null;
+          var nv = Object.assign({ id: uniqueId(slug(vals.make + " " + vals.model + " " + vals.engine)) }, vals,
+            { sections: base ? clone(base.sections) : blankSections() });
+          normalizeVehicle(nv); data.vehicles.push(nv); save(true); close();
+          if (!editing) setEditing(true);
+          location.hash = "#/v/" + encodeURIComponent(nv.id);
+        } else {
+          Object.assign(v, vals); save(true); close(); route();
+        }
+      }
+    });
+  }
+
+  /* ---------- Коды ошибок ---------- */
+  var dtcFilter = { q: "", group: "" };
+  function renderDtc(app, preset) {
+    if (preset) dtcFilter.q = preset;
+    var html = '<div class="row"><h1 style="margin:0">Коды ошибок</h1><span class="spacer"></span></div>' +
+      '<p class="lead">Общие коды OBD-II и ваши собственные. Коды производителей (P1xxx, B, C) добавляйте в режиме редактирования.</p>' +
+      '<div class="card"><div class="filters"><div class="field" style="flex:1;min-width:220px"><input id="dtc-q" placeholder="Код или слово: P0300, лямбда, ГРМ…" value="' + esc(dtcFilter.q) + '"></div>' +
+      ["", "P", "B", "C", "U"].map(function (g) {
+        return '<button class="pill ' + (dtcFilter.group === g ? "on" : "") + '" data-g="' + g + '">' + (g ? g + " — " + { P: "двигатель и КПП", B: "кузов", C: "шасси", U: "сеть" }[g] : "Все") + "</button>";
+      }).join("") + '</div><div id="dtc-table"></div></div>';
+    app.innerHTML = html;
+    drawDtcTable();
+    $("#dtc-q").addEventListener("input", function (e) { dtcFilter.q = e.target.value; drawDtcTable(); });
+    $all(".pill", app).forEach(function (p) {
+      p.onclick = function () { dtcFilter.group = p.getAttribute("data-g"); renderDtc(app); };
+    });
+  }
+  function drawDtcTable() {
+    var box = $("#dtc-table");
+    data.dtc.sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); });
+    var q = dtcFilter.q.trim().toLowerCase();
+    var idx = [];
+    data.dtc.forEach(function (d, i) {
+      var okG = !dtcFilter.group || String(d.code).toUpperCase().charAt(0) === dtcFilter.group;
+      var okQ = !q || [d.code, d.title, d.causes].join(" ").toLowerCase().indexOf(q) >= 0;
+      if (okG && okQ) idx.push(i);
+    });
+    if (!editing && !idx.length) { box.innerHTML = '<p class="muted">Ничего не найдено.</p>'; return; }
+    var h = '<div class="table-wrap"><table class="data" data-tid="dtc"><thead><tr><th>Код</th><th>Описание</th><th>Частые причины</th>' + (editing ? "<th></th>" : "") + "</tr></thead><tbody>";
+    idx.forEach(function (i) {
+      var d = data.dtc[i];
+      if (editing) {
+        h += "<tr>" + DTC_COLS.map(function (c) { return '<td contenteditable="true" class="' + (c[0] === "code" ? "dtc-code" : "") + '" data-r="' + i + '" data-k="' + c[0] + '">' + esc(d[c[0]]) + "</td>"; }).join("") +
+          '<td class="tools"><button class="btn-icon" data-del="' + i + '" title="Удалить">✕</button></td></tr>';
+      } else {
+        h += '<tr><td class="dtc-code">' + esc(d.code) + "</td><td>" + show(d.title) + "</td><td>" + show(d.causes) + "</td></tr>";
+      }
+    });
+    h += "</tbody></table></div>";
+    if (editing) h += '<div class="row" style="margin-top:10px"><button class="btn btn-sm" id="dtc-add">+ Добавить код</button></div>';
+    h += '<p class="hint">Показано: ' + idx.length + " из " + data.dtc.length + ". Расшифровка общих кодов — по стандарту SAE J2012; у конкретной марки описание может отличаться.</p>";
+    box.innerHTML = h;
+    if (!editing) return;
+    var table = $('table[data-tid="dtc"]', box);
+    table.addEventListener("input", function (e) {
+      var td = e.target.closest("td[data-k]"); if (!td) return;
+      var val = td.innerText.replace(/\n+$/, "");
+      if (td.getAttribute("data-k") === "code") val = val.toUpperCase().trim();
+      data.dtc[+td.getAttribute("data-r")][td.getAttribute("data-k")] = val; save();
+    });
+    table.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.matches("td[data-k]")) { e.preventDefault(); e.target.blur(); } });
+    $all("[data-del]", table).forEach(function (b) { b.onclick = function () { data.dtc.splice(+b.getAttribute("data-del"), 1); save(true); drawDtcTable(); }; });
+    $("#dtc-add").onclick = function () {
+      data.dtc.unshift({ code: "", title: "", causes: "" }); dtcFilter.q = ""; $("#dtc-q").value = ""; save(true);
+      drawDtcTable(); // пустой код при сортировке окажется первым
+      var c = $('table[data-tid="dtc"] tbody tr:first-child td[data-k="code"]'); if (c) c.focus();
+    };
+  }
+
+  /* ---------- Страница «Данные» ---------- */
+  function renderDataPage(app) {
+    var filledCount = data.vehicles.reduce(function (n, v) { return n + (fillPercent(v) > 0 ? 1 : 0); }, 0);
+    app.innerHTML =
+      "<h1>Данные</h1><p class=\"lead\">Резервная копия, загрузка и обновление сайта.</p>" +
+      '<div class="card"><div class="kv">' +
+      kv("Автомобилей в базе", String(data.vehicles.length)) + kv("С заполненными данными", String(filledCount)) +
+      kv("Кодов ошибок", String(data.dtc.length)) + kv("Последнее изменение", data.updatedAt || "") + "</div>" +
+      '<div class="row"><button class="btn btn-primary" data-act="download">⬇ Скачать data.js</button>' +
+      '<label class="btn">⬆ Загрузить файл<input type="file" id="imp" accept=".js,.json,application/json,text/javascript" hidden></label>' +
+      (hasLocal ? '<button class="btn btn-danger" id="reset">Отменить локальные изменения</button>' : "") + "</div>" +
+      '<p class="hint">' + (hasLocal ? "Сейчас открыта версия из этого браузера (с вашими правками)." : "Сейчас открыта версия с сайта, локальных правок нет.") + "</p></div>" +
+
+      '<div class="card" style="margin-top:18px"><h2>Как обновить сайт после заполнения</h2><ol class="steps">' +
+      "<li>Включите «✎ Редактировать» и заполните данные прямо на сайте. Они сохраняются в этом браузере.</li>" +
+      "<li>Здесь нажмите «Скачать data.js».</li>" +
+      "<li>На GitHub откройте репозиторий → папку <code>data</code> → «Add file» → «Upload files» и загрузите скачанный <code>data.js</code> (он заменит старый). Нажмите «Commit changes».</li>" +
+      "<li>Через 1–2 минуты обновления появятся на сайте. После этого можно нажать «Отменить локальные изменения» — сайт покажет ту же версию уже с GitHub.</li>" +
+      "</ol>" +
+      '<h3>Картинки (метки ГРМ, схемы)</h3><p>Загрузите файлы в папку <code>images/</code> репозитория и в разделе укажите путь, например <code>images/vaz-21126-grm.jpg</code>.</p>' +
+      '<h3>Резервная копия</h3><p>Скачанный <code>data.js</code> — это и есть полная копия базы. Храните её у себя: если браузер очистится, правки, не загруженные на GitHub, пропадут.</p></div>';
+
+    $("#imp").onchange = function (e) {
+      var f = e.target.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        try { importText(String(r.result)); toast("Данные загружены"); route(); }
+        catch (err) { alert("Не удалось прочитать файл: " + err.message); }
+      };
+      r.readAsText(f, "utf-8");
+    };
+    var rs = $("#reset");
+    if (rs) rs.onclick = function () {
+      if (confirm("Удалить правки из этого браузера и показать версию с сайта? Если вы не скачали data.js, правки пропадут.")) { resetLocal(); toast("Показана версия с сайта"); }
+    };
+  }
+
+  /* ---------- Поиск ---------- */
+  function searchAll(q) {
+    q = q.trim().toLowerCase(); if (q.length < 2) return [];
+    var out = [];
+    data.vehicles.forEach(function (v) {
+      var hay = [v.make, v.model, v.years, v.engine, v.engineCode, v.fuel, v.transmission].join(" ").toLowerCase();
+      if (q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; }))
+        out.push({ kind: "Автомобиль", title: vehicleTitle(v), sub: vehicleSub(v), href: "#/v/" + encodeURIComponent(v.id) });
+    });
+    data.dtc.forEach(function (d) {
+      if ((d.code + " " + d.title).toLowerCase().indexOf(q) >= 0)
+        out.push({ kind: "Код ошибки", title: d.code + " — " + d.title, sub: "", href: "#/dtc/" + encodeURIComponent(d.code) });
+    });
+    data.vehicles.forEach(function (v) {
+      SECTIONS.forEach(function (sec) {
+        var s = v.sections[sec.id], rows = [];
+        if (sec.kind === "group") sec.parts.forEach(function (p) { rows = rows.concat(s[p.key] || []); });
+        else if (sec.kind === "table" || sec.kind === "media") rows = s || [];
+        else if (sec.kind === "timing") rows = s.steps.map(function (x) { return { t: x }; });
+        else if (sec.kind === "text") rows = filled(s) ? [{ t: s }] : [];
+        rows.forEach(function (r) {
+          var vals = Object.keys(r).map(function (k) { return r[k]; });
+          var text = vals.join(" · ");
+          if (!vals.slice(1).some(filled) && sec.kind !== "timing" && sec.kind !== "text") return; // пустые строки шаблона не ищем
+          if (text.toLowerCase().indexOf(q) >= 0)
+            out.push({ kind: sec.title, title: vehicleTitle(v) + " " + (v.engine || ""), sub: text.length > 110 ? text.slice(0, 110) + "…" : text, href: "#/v/" + encodeURIComponent(v.id) + "/" + sec.id });
+        });
+      });
+    });
+    return out.slice(0, 25);
+  }
+  function bindSearch() {
+    var inp = $("#search"), box = $("#search-results"), active = -1, results = [];
+    function draw() {
+      if (!inp.value.trim()) { box.hidden = true; return; }
+      results = searchAll(inp.value);
+      box.hidden = false;
+      box.innerHTML = results.length ? results.map(function (r, i) {
+        return '<a href="' + r.href + '" class="' + (i === active ? "active" : "") + '"><div class="sr-kind">' + esc(r.kind) + "</div><div>" + esc(r.title) + "</div>" +
+          (r.sub ? '<div class="muted" style="font-size:.85rem">' + esc(r.sub) + "</div>" : "") + "</a>";
+      }).join("") : '<div class="sr-empty">Ничего не найдено</div>';
+    }
+    inp.addEventListener("input", function () { active = -1; draw(); });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { active = Math.min(active + 1, results.length - 1); draw(); e.preventDefault(); }
+      if (e.key === "ArrowUp") { active = Math.max(active - 1, 0); draw(); e.preventDefault(); }
+      if (e.key === "Enter" && results.length) { location.hash = results[Math.max(active, 0)].href; inp.value = ""; box.hidden = true; inp.blur(); }
+      if (e.key === "Escape") { box.hidden = true; inp.blur(); }
+    });
+    box.addEventListener("click", function () { inp.value = ""; box.hidden = true; });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".search")) box.hidden = true; });
+  }
+
+  /* ---------- Режим редактирования ---------- */
+  function setEditing(on) {
+    editing = on;
+    document.body.classList.toggle("editing", on);
+    var b = $("#edit-toggle");
+    b.classList.toggle("on", on);
+    b.innerHTML = on ? '✓ <span class="lbl">Готово</span>' : '✎ <span class="lbl">Редактировать</span>';
+    try { sessionStorage.setItem("avtospravochnik-editing", on ? "1" : ""); } catch (e) {}
+  }
+
+  /* ---------- Глобальные действия ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-act]"); if (!t) return;
+    var act = t.getAttribute("data-act");
+    if (act === "download") downloadData();
+    if (act === "print") window.print();
+    if (act === "add-vehicle") vehicleModal(null);
+    if (act === "edit-vehicle") {
+      var m = location.hash.match(/^#\/v\/([^/]+)/); if (m) vehicleModal(findVehicle(decodeURIComponent(m[1])));
+    }
+  });
+
+  /* ---------- Запуск ---------- */
+  loadData();
+  try { if (sessionStorage.getItem("avtospravochnik-editing")) setEditing(true); else setEditing(false); } catch (e) { setEditing(false); }
+  $("#edit-toggle").addEventListener("click", function () { setEditing(!editing); route(); });
+  bindSearch();
+  renderBanner();
+  window.addEventListener("hashchange", route);
+  route();
+})();
