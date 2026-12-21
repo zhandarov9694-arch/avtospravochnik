@@ -4,16 +4,22 @@
   var KEY = "sto-cabinet-v1";
   var STATUSES = ["Новый", "В работе", "Готов", "Выдан"];
   var db = load();
-  var tab = "home", openClient = null, editOrder = null, filt = { q: "", status: "", month: "" };
+  var tab = "home", openClient = null, editOrder = null, filt = { q: "", status: "", month: "", rmonth: "" };
   var app = document.getElementById("app");
 
   function load() {
-    var d = { seq: 0, shop: "", clients: [], orders: [], expenses: [] };
+    var d = { seq: 0, shop: "", clients: [], masters: [], orders: [], expenses: [] };
     try { Object.assign(d, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
     d.clients.forEach(function (c) { c.cars = c.cars || []; });
     d.orders.forEach(function (o) { // миграция старой модели: один платёж «оплачено»
       if (!o.payments) o.payments = o.paid ? [{ date: o.date, amount: o.paid }] : [];
       delete o.paid;
+      if (o.master && !o.masterId) { // миграция: мастер-текст → запись в справочнике мастеров
+        var m = d.masters.filter(function (x) { return x.name === o.master; })[0];
+        if (!m) d.masters.push(m = { id: uid(), name: o.master, phone: "", percent: 0 });
+        o.masterId = m.id;
+      }
+      delete o.master;
     });
     return d;
   }
@@ -27,6 +33,8 @@
   function paid(o) { return sum(o.payments, function (p) { return p.amount; }); }
   function client(id) { return db.clients.filter(function (c) { return c.id === id; })[0]; }
   function cname(id) { var c = client(id); return c ? c.name : "—"; }
+  function masterName(o) { var m = db.masters.filter(function (x) { return x.id === o.masterId; })[0]; return m ? m.name : ""; }
+  function works(o) { return sum(o.lines.filter(function (l) { return l.type === "Работа"; }), function (l) { return l.qty * l.price; }); }
   function carOf(o) {
     var c = client(o.clientId), car = c && c.cars.filter(function (x) { return x.id === o.carId; })[0];
     return car ? car.plate + (car.model ? " " + car.model : "") : o.car || "";
@@ -40,12 +48,12 @@
   function debtCell(d) { return "<td class='n" + (d > 0 ? " debt" : "") + "'>" + money(d) + "</td>"; }
 
   function render() {
-    var tabs = [["home", "Обзор"], ["orders", "Заказ-наряды"], ["clients", "Клиенты"], ["expenses", "Расходы"], ["reports", "Отчёты"], ["data", "Данные"]];
+    var tabs = [["home", "Обзор"], ["orders", "Заказ-наряды"], ["clients", "Клиенты"], ["masters", "Мастера"], ["expenses", "Расходы"], ["reports", "Отчёты"], ["data", "Данные"]];
     app.innerHTML = '<div class="tabs">' + tabs.map(function (t) {
       return '<button data-tab="' + t[0] + '"' + (t[0] === tab ? ' class="on"' : "") + ">" + t[1] + "</button>";
     }).join("") + '</div><div id="view"></div>';
     app.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; openClient = editOrder = null; render(); }; });
-    ({ home: viewHome, orders: viewOrders, clients: viewClients, expenses: viewExpenses, reports: viewReports, data: viewData })[tab]();
+    ({ home: viewHome, orders: viewOrders, clients: viewClients, masters: viewMasters, expenses: viewExpenses, reports: viewReports, data: viewData })[tab]();
   }
   function goOrder(id) { tab = "orders"; editOrder = id; render(); window.scrollTo(0, 0); }
 
@@ -151,12 +159,11 @@
   function orderForm() {
     var isNew = /^new/.test(editOrder), o = isNew ? null : db.orders.filter(function (x) { return x.id === editOrder; })[0];
     var cid = o ? o.clientId : (editOrder && editOrder.slice(4)) || (db.clients[0] && db.clients[0].id);
-    var masters = {}; db.orders.forEach(function (x) { if (x.master) masters[x.master] = 1; });
     var copts = db.clients.map(function (c) { return '<option value="' + c.id + '"' + (c.id === cid ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("");
     return '<div class="cab-card"><h2>' + (o ? "Заказ-наряд №" + o.num : "Новый заказ-наряд") + "</h2>" + (db.clients.length ? "" : "<p>Сначала добавьте клиента на вкладке «Клиенты».</p>") +
       '<form id="f"><div class="cab-form"><label>Дата<input name="date" type="date" required value="' + (o ? o.date : today()) + '"></label>' +
       '<label>Клиент<select name="clientId" required>' + copts + '</select></label><label>Авто<select name="carId">' + carOptions(cid, o && o.carId) + "</select></label>" +
-      '<label>Мастер<input name="master" list="masters" value="' + esc(o ? o.master : "") + '"><datalist id="masters">' + Object.keys(masters).map(function (m) { return '<option value="' + esc(m) + '">'; }).join("") + "</datalist></label>" +
+      '<label>Мастер<select name="masterId"><option value="">—</option>' + db.masters.map(function (m) { return '<option value="' + m.id + '"' + (o && o.masterId === m.id ? " selected" : "") + ">" + esc(m.name) + "</option>"; }).join("") + "</select></label>" +
       '<label>Статус<select name="status">' + STATUSES.map(function (s) { return "<option" + (o && o.status === s ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select></label></div>" +
       "<h3>Работы и запчасти</h3><div id='lines'>" + (o ? o.lines : [null]).map(lineHtml).join("") + '</div><button type="button" class="cab-btn ghost" id="add">+ Строка</button>' +
       "<h3>Платежи</h3><div id='pays'>" + (o ? o.payments : []).map(payHtml).join("") + '</div><button type="button" class="cab-btn ghost" id="addp">+ Платёж</button>' +
@@ -168,10 +175,10 @@
     var q = filt.q.toLowerCase();
     var list = db.orders.slice().reverse().filter(function (o) {
       return (!filt.status || o.status === filt.status) && (!filt.month || o.date.slice(0, 7) === filt.month) &&
-        (!q || ("№" + o.num + " " + cname(o.clientId) + " " + carOf(o) + " " + (o.master || "")).toLowerCase().indexOf(q) >= 0);
+        (!q || ("№" + o.num + " " + cname(o.clientId) + " " + carOf(o) + " " + masterName(o)).toLowerCase().indexOf(q) >= 0);
     });
     var rows = list.map(function (o) {
-      return "<tr><td>№" + o.num + "</td><td>" + esc(o.date) + "</td><td>" + esc(cname(o.clientId)) + "</td><td>" + esc(carOf(o)) + "</td><td>" + esc(o.master) + "</td><td>" + esc(o.status) +
+      return "<tr><td>№" + o.num + "</td><td>" + esc(o.date) + "</td><td>" + esc(cname(o.clientId)) + "</td><td>" + esc(carOf(o)) + "</td><td>" + esc(masterName(o)) + "</td><td>" + esc(o.status) +
         "</td><td class='n'>" + money(total(o)) + "</td>" + debtCell(total(o) - paid(o)) + "<td><button class='cab-btn ghost sm' data-id='" + o.id + "'>✎</button></td></tr>";
     }).join("");
     $("view").innerHTML = (editOrder ? orderForm() : '<p><button class="cab-btn" id="newo">+ Новый заказ-наряд</button></p>') +
@@ -195,7 +202,7 @@
     f.onsubmit = function (e) {
       e.preventDefault();
       if (!f.clientId.value) return alert("Выберите клиента.");
-      var data = { date: f.date.value, clientId: f.clientId.value, carId: f.carId.value, master: f.master.value.trim(), status: f.status.value, lines: readLines(), payments: readPays() };
+      var data = { date: f.date.value, clientId: f.clientId.value, carId: f.carId.value, masterId: f.masterId.value, status: f.status.value, lines: readLines(), payments: readPays() };
       if (o) Object.assign(o, data); else { data.id = uid(); data.num = ++db.seq; db.orders.push(data); }
       save(); editOrder = null; render();
     };
@@ -212,12 +219,33 @@
     var c = client(o.clientId) || {};
     var p = document.getElementById("print") || document.body.appendChild(Object.assign(document.createElement("div"), { id: "print" }));
     p.innerHTML = "<h1>" + esc(db.shop || "Автосервис") + "</h1><h2>Заказ-наряд №" + o.num + " от " + esc(o.date) + "</h2>" +
-      "<p>Клиент: <b>" + esc(c.name) + "</b> " + esc(c.phone) + "<br>Авто: <b>" + esc(carOf(o)) + "</b><br>Мастер: " + esc(o.master) + "</p>" +
+      "<p>Клиент: <b>" + esc(c.name) + "</b> " + esc(c.phone) + "<br>Авто: <b>" + esc(carOf(o)) + "</b><br>Мастер: " + esc(masterName(o)) + "</p>" +
       table(["Тип", "Наименование", ">Кол-во", ">Цена", ">Сумма"], o.lines.map(function (l) {
         return "<tr><td>" + l.type + "</td><td>" + esc(l.name) + "</td><td class='n'>" + l.qty + "</td><td class='n'>" + money(l.price) + "</td><td class='n'>" + money(l.qty * l.price) + "</td></tr>";
       }).join(""), "") + "<p class='cab-total'>Итого: " + money(total(o)) + "<br>Оплачено: " + money(paid(o)) + "<br>К оплате: " + money(total(o) - paid(o)) + "</p>" +
       "<p>Исполнитель: ____________ &nbsp;&nbsp; Заказчик: ____________</p>";
     window.print();
+  }
+
+  /* ---------- Мастера ---------- */
+  function viewMasters() {
+    var rows = db.masters.map(function (m) {
+      var os = db.orders.filter(function (o) { return o.masterId === m.id; }), w = sum(os, works);
+      return "<tr><td>" + esc(m.name) + "</td><td>" + esc(m.phone) + "</td><td class='n'>" + m.percent + " %</td><td class='n'>" + os.length + "</td><td class='n'>" + money(w) + "</td><td class='n'>" + money(w * m.percent / 100) +
+        "</td><td><button class='cab-btn ghost sm' data-id='" + m.id + "'>✕</button></td></tr>";
+    }).join("");
+    $("view").innerHTML = '<div class="cab-card"><h2>Новый мастер</h2><form id="f" class="cab-form"><label>Имя<input name="name" required></label><label>Телефон<input name="phone"></label>' +
+      '<label>% от работ (для расчёта зарплаты)<input name="percent" type="number" min="0" max="100" step="any" value="0"></label></form><button class="cab-btn" form="f">Добавить</button></div>' +
+      '<div class="cab-card"><h2>Мастера</h2>' + table(["Имя", "Телефон", ">%", ">Заказов", ">Сумма работ", ">К выплате", ""], rows, "Пока пусто") + "</div>";
+    $("f").onsubmit = function (e) {
+      e.preventDefault();
+      var f = e.target;
+      db.masters.push({ id: uid(), name: f.name.value.trim(), phone: f.phone.value.trim(), percent: +f.percent.value }); save(); render();
+    };
+    on("button[data-id]", function (id) {
+      if (db.orders.some(function (o) { return o.masterId === id; })) return alert("Нельзя удалить: мастер указан в заказ-нарядах.");
+      db.masters = db.masters.filter(function (m) { return m.id !== id; }); save(); render();
+    });
   }
 
   /* ---------- Расходы ---------- */
@@ -244,15 +272,17 @@
     db.expenses.forEach(function (x) { m(x.date).exp += x.amount; });
     var keys = Object.keys(months).sort().reverse();
     var t = keys.reduce(function (t, k) { var r = months[k]; t.rev += r.rev; t.paid += r.paid; t.exp += r.exp; return t; }, { rev: 0, paid: 0, exp: 0 });
-    var masters = {};
-    db.orders.forEach(function (o) { var k = o.master || "—"; var r = masters[k] || (masters[k] = { n: 0, w: 0 }); r.n++; r.w += sum(o.lines.filter(function (l) { return l.type === "Работа"; }), function (l) { return l.qty * l.price; }); });
+    var mrows = db.masters.concat([{ id: "", name: "Без мастера", percent: 0 }]).map(function (m) {
+      var os = db.orders.filter(function (o) { return o.masterId === m.id && (!filt.rmonth || o.date.slice(0, 7) === filt.rmonth); }), w = sum(os, works);
+      return os.length || m.id ? "<tr><td>" + esc(m.name) + "</td><td class='n'>" + os.length + "</td><td class='n'>" + money(w) + "</td><td class='n'>" + money(w * m.percent / 100) + "</td></tr>" : "";
+    }).join("");
     $("view").innerHTML = '<div class="stat"><div>Выручка<b>' + money(t.rev) + "</b></div><div>Получено<b>" + money(t.paid) + '</b></div><div>Долги клиентов<b class="debt">' + money(t.rev - t.paid) +
       "</b></div><div>Расходы<b>" + money(t.exp) + "</b></div><div>Прибыль (получено − расходы)<b>" + money(t.paid - t.exp) + "</b></div></div>" +
       '<div class="cab-card"><h2>По месяцам</h2>' + table(["Месяц", ">Заказов", ">Выручка", ">Получено", ">Расходы", ">Прибыль"], keys.map(function (k) {
         var r = months[k]; return "<tr><td>" + k + "</td><td class='n'>" + r.n + "</td><td class='n'>" + money(r.rev) + "</td><td class='n'>" + money(r.paid) + "</td><td class='n'>" + money(r.exp) + "</td><td class='n'>" + money(r.paid - r.exp) + "</td></tr>";
-      }).join(""), "Нет данных") + '</div><div class="cab-card"><h2>По мастерам (работы)</h2>' + table(["Мастер", ">Заказов", ">Сумма работ"], Object.keys(masters).map(function (k) {
-        return "<tr><td>" + esc(k) + "</td><td class='n'>" + masters[k].n + "</td><td class='n'>" + money(masters[k].w) + "</td></tr>";
-      }).join(""), "Нет данных") + "</div>";
+      }).join(""), "Нет данных") + '</div><div class="cab-card"><h2>По мастерам</h2><div class="cab-form"><label>Месяц (пусто — всё время)<input id="rm" type="month" value="' + filt.rmonth + '"></label></div>' +
+      table(["Мастер", ">Заказов", ">Сумма работ", ">К выплате"], mrows, "Нет данных") + "</div>";
+    $("rm").onchange = function () { filt.rmonth = this.value; viewReports(); };
   }
 
   /* ---------- Данные ---------- */
