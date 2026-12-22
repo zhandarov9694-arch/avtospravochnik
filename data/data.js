@@ -946,8 +946,27 @@ window.AUTO_DATA = {
             "note": "Тип B светодиодная"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Hyundai Sonata DN8 (2020–2026)",
+            "src": "https://fuse-box.info/hyundai/hyundai-sonata-dn8-2020-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-L0000",
+            "analog": "",
+            "note": "hyundaipartsdeal.com, каталог: Sonata 2021 (США), все моторы; для 2.0 MPI (Россия) — сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "28113-L1000",
+            "analog": "WIX WA11292",
+            "note": "wixfilters.com, каталог фильтров: WA11292 — Sonata VIII DN8 2.0 CVVL (03/19→) и 2.5 MPI G4KM; OE-номера из кросс-листа WIX — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Расход масла, задиры цилиндров",
@@ -1007,6 +1026,16 @@ window.AUTO_DATA = {
             "title": "Hyundai-Kia G4NA — mymotorlist.com (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/hyundai/nu/g4na/",
             "note": "мощность, ГРМ, неисправности"
+          },
+          {
+            "title": "hyundaipartsdeal.com — 2021 Hyundai Sonata, фильтры/свечи/колодки (интернет, 22.12.2026)",
+            "page": "https://www.hyundaipartsdeal.com/oem-2021-hyundai-sonata-oil_filter.html",
+            "note": "каталог OEM (США)"
+          },
+          {
+            "title": "wixfilters.com — WA11292 (воздушный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-mea/catalog/results/product.html/wa11292_wix.html",
+            "note": "каталог фильтров: Sonata DN8, Staria, Carnival KA4"
           }
         ]
       }
@@ -1245,8 +1274,51 @@ window.AUTO_DATA = {
             "note": "Тип B светодиодная"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Hyundai Sonata DN8 (2020–2026)",
+            "src": "https://fuse-box.info/hyundai/hyundai-sonata-dn8-2020-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Масляный фильтр (элемент)",
+            "oem": "26350-2S000 (заменён на 26350-2S001)",
+            "analog": "",
+            "note": "hyundaipartsdeal.com, каталог: Hyundai Sonata 2021 (США), 2.5 GDI (DOHC-GDI) — сверять по VIN; в каталоге США — 2.5 GDI, для РФ 2.5 MPI G4KM не подтверждено"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "28113-L1000",
+            "analog": "WIX WA11292",
+            "note": "hyundaipartsdeal.com, каталог: Hyundai Sonata 2021 (США), 2.5 GDI (DOHC-GDI) — сверять по VIN; WIX WA11292 — по каталогу wixfilters.com для DN8 2.5 MPI (G4KM) и 2.0 CVVL"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-L0000",
+            "analog": "",
+            "note": "hyundaipartsdeal.com, каталог: Hyundai Sonata 2021 (США), 2.5 GDI (DOHC-GDI) — сверять по VIN"
+          },
+          {
+            "part": "Свечи зажигания",
+            "oem": "18871-11070",
+            "analog": "",
+            "note": "hyundaipartsdeal.com, каталог: Hyundai Sonata 2021 (США), 2.5 GDI (DOHC-GDI) — сверять по VIN; в каталоге США — 2.5 GDI, для РФ 2.5 MPI G4KM не подтверждено"
+          },
+          {
+            "part": "Колодки тормозные передние",
+            "oem": "58101-L1A01 (→58101-L1A02) / 58101-L0A00",
+            "analog": "",
+            "note": "hyundaipartsdeal.com, каталог: Hyundai Sonata 2021 (США), 2.5 GDI (DOHC-GDI) — сверять по VIN; два варианта для GDI"
+          },
+          {
+            "part": "Колодки тормозные задние",
+            "oem": "58302-L1A00",
+            "analog": "",
+            "note": "hyundaipartsdeal.com, каталог: Hyundai Sonata 2021 (США), 2.5 GDI (DOHC-GDI) — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Расход масла с первых тысяч км",
@@ -1296,6 +1368,11 @@ window.AUTO_DATA = {
             "title": "Hyundai-Kia G4KM — mymotorlist.com (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/hyundai/smartstream/g4km/",
             "note": "мощность, ГРМ, неисправности"
+          },
+          {
+            "title": "hyundaipartsdeal.com — 2021 Hyundai Sonata, фильтры/свечи/колодки (интернет, 22.12.2026)",
+            "page": "https://www.hyundaipartsdeal.com/oem-2021-hyundai-sonata-oil_filter.html",
+            "note": "каталог OEM (США)"
           }
         ]
       }
@@ -1452,8 +1529,45 @@ window.AUTO_DATA = {
             "note": "mymotorlist.com, справочник"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Haval Jolion (2021–н.в.) — fuseandrelay.com",
+            "src": "https://fuseandrelay.com/other/haval-jolion.html",
+            "note": "салон, моторный отсек, багажник; англ.; назначение зависит от года и комплектации, сверять с крышкой блока"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Масляный фильтр",
+            "oem": "1017100XEB02",
+            "analog": "BM FO 6311; Pilenga FO-P 6311",
+            "note": "drive2.ru (блог Велпартс), каталог/магазин; сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "1109104XGW02A",
+            "analog": "Pilenga FA-P 2438",
+            "note": "drive2.ru (Велпартс), 1.5T; сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "8104400XKZ96A",
+            "analog": "Pilenga FA-P 4070-C (угольный); Masuma MC-C0119",
+            "note": "drive2.ru (Велпартс); сверять по VIN"
+          },
+          {
+            "part": "Колодки тормозные передние",
+            "oem": "3501123XGW02A (дорест.) / 3501115XGW02A (рест. 2024)",
+            "analog": "Pilenga FD-P 3501 (дорест.) / FD-P 3516 (рест.)",
+            "note": "drive2.ru (Велпартс); сверять по VIN"
+          },
+          {
+            "part": "Колодки тормозные задние",
+            "oem": "3502126XGW02A (дорест.) / 3502116XGW02A (рест.)",
+            "analog": "Pilenga FD-P 3513 / FD-P 3517",
+            "note": "drive2.ru (Велпартс); сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Расход масла (GW4G15K)",
@@ -1523,6 +1637,16 @@ window.AUTO_DATA = {
             "title": "Регламент ТО Haval Jolion — auto.ru (интернет, 22.12.2026)",
             "page": "https://auto.ru/catalog/cars/haval/jolion/reglament-to/",
             "note": "каталог; данные взяты из выдачи поиска, страница закрыта капчей"
+          },
+          {
+            "title": "Подборка расходников Haval Jolion (Pilenga, BM Motorsport) — drive2.ru (интернет, 22.12.2026)",
+            "page": "https://www.drive2.ru/o/b/702228116042428578/",
+            "note": "OEM и аналоги фильтров и колодок"
+          },
+          {
+            "title": "Masuma MC-C0119 — применяемость (интернет, 22.12.2026)",
+            "page": "https://masuma.parts/product/cabin-air-filter-masuma-mcc0119",
+            "note": "каталог"
           }
         ]
       }
@@ -1531,7 +1655,7 @@ window.AUTO_DATA = {
       "id": "geely-coolray",
       "make": "Geely",
       "model": "Coolray (новое поколение)",
-      "years": "",
+      "years": "2024–н.в. (2 поколение; в РФ с 11.2024)",
       "engine": "1.5 Turbo (1499 см³)",
       "engineCode": "BHE15-AFZ / BHE15-EFZ",
       "fuel": "Бензин",
@@ -1763,6 +1887,11 @@ window.AUTO_DATA = {
             "title": "Регламент ТО Geely Coolray — auto.ru (интернет, 22.12.2026)",
             "page": "https://auto.ru/catalog/cars/geely/coolray/reglament-to/",
             "note": "каталог; по выдаче поиска"
+          },
+          {
+            "title": "Geely Coolray — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/geely/sx11/",
+            "note": "2 поколение с 11.2024 в РФ"
           }
         ]
       }
@@ -2018,8 +2147,31 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (локальный PDF), стр. 11-5"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Chevrolet Cobalt 2-го поколения (2011–2016)",
+            "src": "https://fuseandrelay.com/chevrolet/cobalt.html",
+            "note": "fuseandrelay.com, справочный сайт; страница открыта 22.12.2026"
+          },
+          {
+            "title": "Предохранители и реле Ravon R4 (Cobalt, Узбекистан, с 2016)",
+            "src": "https://fuseandrelay.com/ravon/r4.html",
+            "note": "fuseandrelay.com, справочный сайт; страница открыта 22.12.2026"
+          },
+          {
+            "title": "Предохранители и реле Ravon R4 (рус.)",
+            "src": "https://predohraniteli.info/view-ravon-r4",
+            "note": "predohraniteli.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Салонный фильтр",
+            "oem": "13503675",
+            "analog": "WIX WP9357",
+            "note": "wixfilters.com, каталог фильтров: WP9357 — Chevrolet Cobalt 1.5 (код L2C, 105 л.с., 01/14→); OE-номера из кросс-листа WIX — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Плавающие обороты холостого хода",
@@ -2089,6 +2241,11 @@ window.AUTO_DATA = {
             "title": "Chevrolet Cobalt — Википедия (интернет, 22.12.2026)",
             "page": "https://ru.wikipedia.org/wiki/Chevrolet_Cobalt",
             "note": "годы, мощность"
+          },
+          {
+            "title": "wixfilters.com — WP9357 (салонный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-eu/catalog/results/product.html/wp9357_wix.html",
+            "note": "каталог фильтров, Cobalt 1.5"
           }
         ]
       }
@@ -2295,8 +2452,21 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (локальный PDF), стр. 11-5"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Chevrolet Onix 2-го поколения (2019–2025), исп.",
+            "src": "https://www.opinautos.com/chevrolet/onix/info/fusibles/2022",
+            "note": "opinautos.com, справочный сайт (Латинская Америка); 2-е поколение, как у UzAuto; комплектация может отличаться — сверять с крышкой блока"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Салонный фильтр",
+            "oem": "13356914 / 13356916 / 13396514",
+            "analog": "WIX WP2107",
+            "note": "wixfilters.com, каталог фильтров: WP2107 — Onix 1.0 Turbo / 1.2 (10/19→), Tracker 1.0 Turbo / 1.2 Turbo (02/20→) — в каталоге версии Южной Америки; для узбекской сборки; OE-номера из кросс-листа WIX — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Износ ремня ГРМ в масле (турбо)",
@@ -2361,6 +2531,11 @@ window.AUTO_DATA = {
             "title": "UzReport: начало производства Tracker 2023 (18.07.2022) (интернет, 22.12.2026)",
             "page": "https://www.uzreport.news/economy/production-of-chevrolet-tracker-2023-starts-in-uzbekistan",
             "note": "1.2 CSS Prime, 132 л.с."
+          },
+          {
+            "title": "wixfilters.com — WP2107 (салонный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-ap/catalog/results/product.html/wp2107_wix.html",
+            "note": "каталог фильтров, Onix/Tracker"
           }
         ]
       }
@@ -2566,8 +2741,21 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (локальный PDF), раздел «Технические данные»"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Chevrolet Tracker 2022 (4-е поколение, GEM)",
+            "src": "https://www.startmycar.com/chevrolet/tracker/info/fusebox/2022",
+            "note": "startmycar.com, справочный сайт; страница открыта 22.12.2026; поколение GEM совпадает, рынок может отличаться"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Салонный фильтр",
+            "oem": "13356914 / 13356916 / 13396514",
+            "analog": "WIX WP2107",
+            "note": "wixfilters.com, каталог фильтров: WP2107 — Onix 1.0 Turbo / 1.2 (10/19→), Tracker 1.0 Turbo / 1.2 Turbo (02/20→) — в каталоге версии Южной Америки; для узбекской сборки; OE-номера из кросс-листа WIX — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Износ ремня ГРМ в масле (турбо)",
@@ -2632,6 +2820,11 @@ window.AUTO_DATA = {
             "title": "UzReport: начало производства Tracker 2023 (18.07.2022) (интернет, 22.12.2026)",
             "page": "https://www.uzreport.news/economy/production-of-chevrolet-tracker-2023-starts-in-uzbekistan",
             "note": "1.2 CSS Prime, 132 л.с."
+          },
+          {
+            "title": "wixfilters.com — WP2107 (салонный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-ap/catalog/results/product.html/wp2107_wix.html",
+            "note": "каталог фильтров, Onix/Tracker"
           }
         ]
       }
@@ -2850,8 +3043,21 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (локальный PDF), стр. 9-7"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Daewoo/Ravon Gentra (2013–2015, с 2016 Ravon Gentra)",
+            "src": "https://fuseandrelay.com/daewoo/gentra.html",
+            "note": "fuseandrelay.com, справочный сайт; страница открыта 22.12.2026; Gentra = Lacetti для Узбекистана"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Салонный фильтр",
+            "oem": "96554378 / 96800837 / 96554421",
+            "analog": "WIX WP9238",
+            "note": "wixfilters.com, каталог фильтров: WP9238 — Gentra (UZ-Daewoo) 1.5 B15D2 (06/13→); OE-номера из кросс-листа WIX — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Плавающие обороты холостого хода",
@@ -2901,6 +3107,11 @@ window.AUTO_DATA = {
             "title": "Daewoo Gentra — Википедия (интернет, 22.12.2026)",
             "page": "https://ru.wikipedia.org/wiki/Daewoo_Gentra",
             "note": "годы, имя Chevrolet Lacetti, КПП"
+          },
+          {
+            "title": "wixfilters.com — WP9238 (салонный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-mea/catalog/results/product.html/wp9238_wix.html",
+            "note": "каталог фильтров, Gentra B15D2"
           }
         ]
       }
@@ -3141,8 +3352,21 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (локальный PDF), стр. 11-11"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Chevrolet Captiva 2023 (2-е поколение, CN202S)",
+            "src": "https://www.startmycar.com/chevrolet/captiva/info/fusebox/2023",
+            "note": "startmycar.com, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Салонный фильтр",
+            "oem": "13503675",
+            "analog": "WIX WP9357",
+            "note": "wixfilters.com, каталог фильтров: WP9357 — Captiva 1.5 (1451 см³, 105 кВт, 11/18→); OE-номер из кросс-листа WIX (стр. en-eu), на стр. с Captiva OE не указан — сверять по VIN"
+          }
+        ],
         "faults": [],
         "labor": [],
         "notes": "В руководстве указана модификация 1.5 Turbo с CVT на 5 и 7 мест. Масса: снаряжённая 1485–1615 кг, полная 1950–2160 кг.",
@@ -3171,6 +3395,11 @@ window.AUTO_DATA = {
             "title": "Chevrolet Captiva — Wikipedia (интернет, 22.12.2026)",
             "page": "https://en.wikipedia.org/wiki/Chevrolet_Captiva",
             "note": "2-е поколение CN202S, годы"
+          },
+          {
+            "title": "wixfilters.com — WP9357 (салонный), применяемость Captiva 1.5 (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-sg/catalog/results/product.html/wp9357_wix.html",
+            "note": "каталог фильтров"
           }
         ]
       }
@@ -3271,18 +3500,75 @@ window.AUTO_DATA = {
           ]
         },
         "timing": {
-          "type": "",
+          "type": "Цепь",
           "interval": "",
           "interference": "",
           "steps": [],
-          "note": "Мотор в руководстве не назван: упомянут только «двигатель объёмом 2,0 л» (масло SAE 0W-20 dexos1, 5,7 л; АКПП Dexron VI 9,9 л; AWD). Код мотора по открытым источникам для этой поставки не подтвердил.",
+          "note": "По kolesa.kz у рестайлинга 2021 «тот же 2-литровый турбомотор», что и раньше (252 л.с.) — это GM LTG; у LTG цепь ГРМ (mymotorlist.com, справочник). Код мотора по VIN не подтверждён.",
           "images": []
         },
         "torque": [],
         "adjust": [],
-        "electric": [],
-        "parts": [],
-        "faults": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Chevrolet Equinox 3-го поколения (2017–2024)",
+            "src": "https://fuseandrelay.com/chevrolet/equinox-3g.html",
+            "note": "fuseandrelay.com, справочный сайт; страница открыта 22.12.2026"
+          },
+          {
+            "title": "Предохранители и реле Chevrolet Equinox (2018–2024)",
+            "src": "https://fuse-box.info/chevrolet/chevrolet-equinox-2018-2019-fuses-and-relays",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Масляный фильтр",
+            "oem": "25206377 (заменяет 12696048)",
+            "analog": "",
+            "note": "gmpartsgiant.com, каталог: Chevrolet Equinox 2020 (США), 4 Cyl 2.0L; мотор казахстанской версии 2021 не подтверждён — сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "84390002",
+            "analog": "",
+            "note": "gmpartsgiant.com, каталог: Chevrolet Equinox 2020 (США), 4 Cyl 2.0L; мотор казахстанской версии 2021 не подтверждён — сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "13508023",
+            "analog": "",
+            "note": "gmpartsgiant.com, каталог: Chevrolet Equinox 2020 (США), 4 Cyl 2.0L; мотор казахстанской версии 2021 не подтверждён — сверять по VIN"
+          },
+          {
+            "part": "Свечи зажигания",
+            "oem": "12681659 (заменяет 12647827)",
+            "analog": "",
+            "note": "gmpartsgiant.com, каталог: Chevrolet Equinox 2020 (США), 4 Cyl 2.0L; мотор казахстанской версии 2021 не подтверждён — сверять по VIN"
+          }
+        ],
+        "faults": [
+          {
+            "symptom": "2.0T (LTG): детонация, трещины поршней",
+            "cause": "Чувствительность мотора к детонации",
+            "check": "Качество топлива, ошибки детонации (mymotorlist.com); мотор Equinox для Казахстана — предположительно LTG"
+          },
+          {
+            "symptom": "2.0T (LTG): нагар на впускных клапанах",
+            "cause": "Непосредственный впрыск",
+            "check": "Эндоскопия впускных клапанов (mymotorlist.com); мотор Equinox для Казахстана — предположительно LTG"
+          },
+          {
+            "symptom": "2.0T (LTG): растяжение цепи ГРМ, иногда до 100 тыс. км",
+            "cause": "Ограниченный ресурс цепи",
+            "check": "Шум цепи, ошибки рассогласования фаз (mymotorlist.com); мотор Equinox для Казахстана — предположительно LTG"
+          },
+          {
+            "symptom": "2.0T (LTG): течи масла, особенно из-под крышки ГРМ",
+            "cause": "Причина не указана",
+            "check": "Осмотр крышки ГРМ (mymotorlist.com); мотор Equinox для Казахстана — предположительно LTG"
+          }
+        ],
         "labor": [],
         "notes": "Запись неполная: сводной таблицы двигателя и шин, надёжно читаемой из текста PDF, нет. Данные по двигателю и давлению в шинах нужно внести по документу (стр. 10-4…10-10).",
         "sources": [
@@ -3305,6 +3591,16 @@ window.AUTO_DATA = {
             "title": "Kolesa.kz: Chevrolet Equinox для Казахстана обновился (05.10.2021) (интернет, 22.12.2026)",
             "page": "https://kolesa.kz/content/news/chevrolet-equinox-dlya-kazahstana-obnovilsya/",
             "note": "мотор 2.0T 236 л.с./350 Н·м, 9АКПП, AWD, SKD Костанай; код мотора не указан"
+          },
+          {
+            "title": "mymotorlist.com — GM LTG 2.0T (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/chevrolet/ltg/",
+            "note": "справочник (EN): цепь, проблемы, применяемость Equinox 3 и Malibu"
+          },
+          {
+            "title": "gmpartsgiant.com — 2020 Chevrolet Equinox, фильтры/свечи (интернет, 22.12.2026)",
+            "page": "https://www.gmpartsgiant.com/oem-2020-chevrolet-equinox-oil_filter.html",
+            "note": "каталог OEM (США)"
           }
         ]
       }
@@ -3465,7 +3761,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (локальный PDF), стр. 11-3"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Chevrolet Malibu (2016–2025)",
+            "src": "https://fuse-box.info/chevrolet/chevrolet-malibu-2016-2019-fuses-and-relay",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Воздушный фильтр",
@@ -3528,7 +3830,48 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (локальный PDF), раздел «Рекомендуемые жидкости, смазочные материалы и запасные части»"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "1.5T (LFV): детонация, трещины перемычек поршня",
+            "cause": "Требователен к топливу и маслу",
+            "check": "Качество топлива, ошибки детонации (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.5T (LFV): слетает впускной патрубок с дроссельного узла",
+            "cause": "Причина не указана",
+            "check": "Осмотр патрубка (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.5T (LFV): сбои системы старт-стоп",
+            "cause": "Жалобы на форумах",
+            "check": "Диагностика АКБ и системы (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.5T (LFV): нагар на впускных клапанах",
+            "cause": "Непосредственный впрыск",
+            "check": "Эндоскопия (mymotorlist.com)"
+          },
+          {
+            "symptom": "2.0T (LTG): детонация, трещины поршней",
+            "cause": "Чувствительность мотора к детонации",
+            "check": "Качество топлива, ошибки детонации (mymotorlist.com)"
+          },
+          {
+            "symptom": "2.0T (LTG): нагар на впускных клапанах",
+            "cause": "Непосредственный впрыск",
+            "check": "Эндоскопия впускных клапанов (mymotorlist.com)"
+          },
+          {
+            "symptom": "2.0T (LTG): растяжение цепи ГРМ, иногда до 100 тыс. км",
+            "cause": "Ограниченный ресурс цепи",
+            "check": "Шум цепи, ошибки рассогласования фаз (mymotorlist.com)"
+          },
+          {
+            "symptom": "2.0T (LTG): течи масла, особенно из-под крышки ГРМ",
+            "cause": "Причина не указана",
+            "check": "Осмотр крышки ГРМ (mymotorlist.com)"
+          }
+        ],
         "labor": [],
         "notes": "Запись по руководству: годы выпуска и мощность не указаны. Моменты затяжки, не относящиеся к колёсам, в руководстве отсутствуют.",
         "sources": [
@@ -3551,6 +3894,16 @@ window.AUTO_DATA = {
             "title": "Chevrolet Malibu — Wikipedia (9-е поколение) (интернет, 22.12.2026)",
             "page": "https://en.wikipedia.org/wiki/Chevrolet_Malibu",
             "note": "годы, моторы, КПП"
+          },
+          {
+            "title": "mymotorlist.com — GM LFV 1.5T (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/chevrolet/lfv/",
+            "note": "справочник (EN): проблемы, применяемость Malibu 9"
+          },
+          {
+            "title": "mymotorlist.com — GM LTG 2.0T (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/chevrolet/ltg/",
+            "note": "справочник (EN): цепь, проблемы, применяемость Equinox 3 и Malibu"
           }
         ]
       }
@@ -3710,7 +4063,14 @@ window.AUTO_DATA = {
           }
         ],
         "electric": [],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр",
+            "oem": "",
+            "analog": "WIX 51056",
+            "note": "wixfilters.com, каталог фильтров: Damas 0.8 6V и Labo 0.8 6V (01/96→); OE-номер на странице не найден — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Пропуски зажигания, плавающие обороты",
@@ -3765,6 +4125,11 @@ window.AUTO_DATA = {
             "title": "drive2.ru: регулировка клапанов Matiz 0.8 (интернет, 22.12.2026)",
             "page": "https://www.drive2.ru/c/493735147770741004/",
             "note": "зазоры, порядок работы"
+          },
+          {
+            "title": "wixfilters.com — 51056 (масляный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-mea/catalog/results/product.html/51056_wix.html",
+            "note": "каталог фильтров, Damas/Labo 0.8"
           }
         ]
       }
@@ -3924,7 +4289,14 @@ window.AUTO_DATA = {
           }
         ],
         "electric": [],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр",
+            "oem": "",
+            "analog": "WIX 51056",
+            "note": "wixfilters.com, каталог фильтров: Damas 0.8 6V и Labo 0.8 6V (01/96→); OE-номер на странице не найден — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Пропуски зажигания, плавающие обороты",
@@ -3979,6 +4351,11 @@ window.AUTO_DATA = {
             "title": "drive2.ru: регулировка клапанов Matiz 0.8 (интернет, 22.12.2026)",
             "page": "https://www.drive2.ru/c/493735147770741004/",
             "note": "зазоры, порядок работы"
+          },
+          {
+            "title": "wixfilters.com — 51056 (масляный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-mea/catalog/results/product.html/51056_wix.html",
+            "note": "каталог фильтров, Damas/Labo 0.8"
           }
         ]
       }
@@ -4479,7 +4856,13 @@ window.AUTO_DATA = {
           "note": "Гидроопоры рычагов клапанов — руководство Niva Travel (стук гидроопор на холодную допустим). Для карбюраторного 21213: зазоры 0,15 (впуск) / 0,20 (выпуск) мм на холодном — lada-niva.ru, клуб. Шаги замены цепи и моменты в открытых источниках не нашёл",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Колёсные гайки",
+            "value": "95±5",
+            "note": "руководство по эксплуатации Niva Travel 18.12.2024, замена колеса"
+          }
+        ],
         "adjust": [
           {
             "param": "Обороты холостого хода",
@@ -4553,7 +4936,58 @@ window.AUTO_DATA = {
             "note": "каталог расходников УАЗ (uaz.ru): Chevrolet Niva"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Течь антифриза из-под помпы, сальников, патрубков",
+            "cause": "Слабо затянутые хомуты",
+            "check": "Подтянуть / заменить хомуты (techinsider.ru, обзор)"
+          },
+          {
+            "symptom": "Трещины расширительного бачка",
+            "cause": "Не указана",
+            "check": "Осмотр бачка (techinsider.ru)"
+          },
+          {
+            "symptom": "Быстрый износ ступичных подшипников",
+            "cause": "Не указана",
+            "check": "Люфт и гул ступиц (techinsider.ru)"
+          },
+          {
+            "symptom": "Течь сальников КПП и раздатки, поломки КПП",
+            "cause": "Не указана",
+            "check": "Осмотр сальников, качественное масло и регламентная замена (techinsider.ru)"
+          },
+          {
+            "symptom": "Отказ главного цилиндра сцепления, течь ГУР",
+            "cause": "Не указана",
+            "check": "Осмотр гидроприводов (techinsider.ru)"
+          },
+          {
+            "symptom": "Внезапный обрыв ремня генератора",
+            "cause": "Некачественный ремень",
+            "check": "Осмотр ремня (techinsider.ru)"
+          },
+          {
+            "symptom": "Коррозия кузова",
+            "cause": "Слабое ЛКП",
+            "check": "Осмотр полостей под пластиковой защитой (techinsider.ru)"
+          },
+          {
+            "symptom": "Повышенный расход масла (обычно после 70–80 тыс. км)",
+            "cause": "Износ колец и цилиндров, закоксовка маслосъёмных колпачков, засорение сапуна",
+            "check": "Замер расхода масла, компрессия, проверка сапуна (fb.ru, по ВАЗ-21214 — родственный мотор, у Travel ВАЗ-2123)"
+          },
+          {
+            "symptom": "Шум/ослабление цепи ГРМ",
+            "cause": "Заедание гидронатяжителя, износ звёздочек, просроченная замена цепи",
+            "check": "Шум на холодную, осмотр натяжителя (fb.ru, по ВАЗ-21214 — родственный мотор, у Travel ВАЗ-2123)"
+          },
+          {
+            "symptom": "Перегрев двигателя",
+            "cause": "Негерметичность системы охлаждения, неоригинальный термостат, отказ электровентилятора, грязный радиатор",
+            "check": "Опрессовка системы охлаждения, проверка термостата и вентилятора (fb.ru, по ВАЗ-21214 — родственный мотор, у Travel ВАЗ-2123)"
+          }
+        ],
         "labor": [],
         "notes": "Годы выпуска не указаны. Привязку значений по столбцам таблицы основных характеристик сверьте со стр. 107–109.",
         "sources": [
@@ -4591,6 +5025,16 @@ window.AUTO_DATA = {
             "title": "Предохранители и реле Chevrolet Niva (2002–2008, 2010–2020) (интернет, 22.12.2026)",
             "page": "https://fuseandrelay.com/chevrolet/niva.html",
             "note": "справочный сайт; это Chevrolet Niva — для Niva Travel сверить по году"
+          },
+          {
+            "title": "fb.ru — Двигатель ВАЗ-21214: особенности и частые неисправности (интернет, 22.12.2026)",
+            "page": "https://fb.ru/article/598839/2024-dvigatel-vaz--niva-osobennosti-i-chastyie-neispravnosti",
+            "note": "обзор"
+          },
+          {
+            "title": "techinsider.ru — 15 главных проблем Lada Niva Travel (интернет, 22.12.2026)",
+            "page": "https://www.techinsider.ru/vehicles/1731663-15-glavnyh-problem-lada-niva-travel-i-5-sposobov-ih-izbejat/",
+            "note": "обзор, отзывы владельцев"
           }
         ]
       }
@@ -4656,7 +5100,13 @@ window.AUTO_DATA = {
           "note": "2.0T GW4N20 и 1.5T GW4B15D — цепь, гидрокомпенсаторы (mymotorlist.com).",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Колёсные болты/гайки",
+            "value": "145 ± 10 Н·м",
+            "note": "H6, руководство Haval (локальный PDF), руководство (сверено по PDF 22.12.2026)"
+          }
+        ],
         "adjust": [
           {
             "param": "Зазоры клапанов (впуск / выпуск)",
@@ -4719,8 +5169,27 @@ window.AUTO_DATA = {
             "note": "GW4N20; mymotorlist.com"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Haval H6 3G (2020–2028) — fuseandrelay.com",
+            "src": "https://fuseandrelay.com/other/haval-h6.html",
+            "note": "третье поколение; англ.; сверять с крышкой блока"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Воздушный фильтр",
+            "oem": "1109101XGW01A / 1109101AGW01A",
+            "analog": "Masuma MFA-C0481",
+            "note": "masuma.parts, каталог: Dargo, Dargo X, H6 (GW4N20); сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "8104400XKZ96A / 8104400XKY28A / 8104400XKY28B",
+            "analog": "Masuma MC-C0119",
+            "note": "masuma.parts, каталог: Dargo, Dargo X, F7/F7x (GW4C20, GW4B15), H6, Jolion (GW4G15K); сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Расход масла с первых тысяч км",
@@ -4785,6 +5254,21 @@ window.AUTO_DATA = {
             "title": "Great Wall GW4B15D — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/great-wall/gw4b15d/",
             "note": "справочник"
+          },
+          {
+            "title": "Руководство по эксплуатации HAVAL H6 (локальный PDF), раздел замены колеса (интернет, 22.12.2026)",
+            "page": "",
+            "note": "момент затяжки колёсных болтов"
+          },
+          {
+            "title": "Masuma MFA-C0481 — применяемость (интернет, 22.12.2026)",
+            "page": "https://masuma.parts/product/air-filter-masuma-mfac0481",
+            "note": "каталог"
+          },
+          {
+            "title": "Masuma MC-C0119 — применяемость (интернет, 22.12.2026)",
+            "page": "https://masuma.parts/product/cabin-air-filter-masuma-mcc0119",
+            "note": "каталог"
           }
         ]
       }
@@ -4928,8 +5412,63 @@ window.AUTO_DATA = {
             "note": "mymotorlist.com, справочник; значения не найдены"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Hyundai Tucson NX4 (2021–2026)",
+            "src": "https://fuse-box.info/hyundai/hyundai-tucson-nx4-2021-2022-fuses-and-relays",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Масляный фильтр (элемент) 2.5 GDI",
+            "oem": "26350-2S000 (→26350-2S001)",
+            "analog": "",
+            "note": "hyundaipartsdeal.com, каталог: Hyundai Tucson 2022 (США) — сверять по VIN"
+          },
+          {
+            "part": "Масляный фильтр (элемент) 1.6 T-GDI",
+            "oem": "26350-2M000",
+            "analog": "",
+            "note": "hyundaipartsdeal.com, каталог: Hyundai Tucson 2022 (США) — сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр 2.5 GDI",
+            "oem": "28113-N9000 / 28113-L1000",
+            "analog": "",
+            "note": "hyundaipartsdeal.com, каталог: Hyundai Tucson 2022 (США) — сверять по VIN; в каталоге оба номера для GDI"
+          },
+          {
+            "part": "Воздушный фильтр 1.6 T-GDI",
+            "oem": "28113-P0400",
+            "analog": "",
+            "note": "hyundaipartsdeal.com, каталог: Hyundai Tucson 2022 (США) — сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-N9100",
+            "analog": "",
+            "note": "hyundaipartsdeal.com, каталог: Hyundai Tucson 2022 (США) — сверять по VIN"
+          },
+          {
+            "part": "Свечи зажигания",
+            "oem": "18871-11070 (2.5 GDI) / 18875-08085 (1.6 T-GDI)",
+            "analog": "",
+            "note": "hyundaipartsdeal.com, каталог: Hyundai Tucson 2022 (США) — сверять по VIN"
+          },
+          {
+            "part": "Колодки тормозные передние",
+            "oem": "58101-N9A11 (заменяет 58101-N9A10); 58101-P0A11 — вариант для 1.6 T-GDI",
+            "analog": "",
+            "note": "hyundaipartsdeal.com, каталог: Hyundai Tucson 2022 (США) — сверять по VIN"
+          },
+          {
+            "part": "Колодки тормозные задние",
+            "oem": "58302-N9A15",
+            "analog": "",
+            "note": "hyundaipartsdeal.com, каталог: Hyundai Tucson 2022 (США) — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Задиры цилиндров (G2.5 GDi, G1.6 T-GDi)",
@@ -4984,6 +5523,11 @@ window.AUTO_DATA = {
             "title": "Hyundai-Kia G4FT (G1.6 T-GDi) — mymotorlist.com (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/hyundai/smartstream/g4ft/",
             "note": "ГРМ, неисправности"
+          },
+          {
+            "title": "hyundaipartsdeal.com — 2022 Hyundai Tucson, фильтры/свечи/колодки (интернет, 22.12.2026)",
+            "page": "https://www.hyundaipartsdeal.com/oem-2022-hyundai-tucson-oil_filter.html",
+            "note": "каталог OEM (США)"
           }
         ]
       }
@@ -5202,7 +5746,23 @@ window.AUTO_DATA = {
             "note": "каталог расходников УАЗ (uaz.ru): LADA 2101-07, 4x4"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Повышенный расход масла (обычно после 70–80 тыс. км)",
+            "cause": "Износ колец и цилиндров, закоксовка маслосъёмных колпачков, засорение сапуна",
+            "check": "Замер расхода масла, компрессия, проверка сапуна (fb.ru, обзор по ВАЗ-21214)"
+          },
+          {
+            "symptom": "Шум/ослабление цепи ГРМ",
+            "cause": "Заедание гидронатяжителя, износ звёздочек, просроченная замена цепи",
+            "check": "Шум на холодную, осмотр натяжителя (fb.ru, по ВАЗ-21214)"
+          },
+          {
+            "symptom": "Перегрев двигателя",
+            "cause": "Негерметичность системы охлаждения, неоригинальный термостат, отказ электровентилятора, грязный радиатор",
+            "check": "Опрессовка системы охлаждения, проверка термостата и вентилятора (fb.ru, по ВАЗ-21214)"
+          }
+        ],
         "labor": [],
         "notes": "Годы выпуска не указаны. Привязка значения 65 л к 5-дверной версии по сноске, сверьте со стр. 104. LADA 4x4 (руководства 2019–2020) — та же модель до переименования в Niva Legend; таблица объёмов совпадает, отдельной записи не делал.",
         "sources": [
@@ -5260,6 +5820,11 @@ window.AUTO_DATA = {
             "title": "Предохранители и реле Lada 4x4 / Niva 2121 (интернет, 22.12.2026)",
             "page": "https://fuseandrelay.com/lada/4x4-2121.html",
             "note": "справочный сайт; назначение зависит от года"
+          },
+          {
+            "title": "fb.ru — Двигатель ВАЗ-21214: особенности и частые неисправности (интернет, 22.12.2026)",
+            "page": "https://fb.ru/article/598839/2024-dvigatel-vaz--niva-osobennosti-i-chastyie-neispravnosti",
+            "note": "обзор"
           }
         ]
       }
@@ -5268,7 +5833,7 @@ window.AUTO_DATA = {
       "id": "haval-dargo",
       "make": "Haval",
       "model": "Dargo",
-      "years": "",
+      "years": "2022–н.в. (1 поколение; в РФ с 04.2022, рестайлинг в РФ с 07.2025)",
       "engine": "2.0T",
       "engineCode": "GW4N20",
       "fuel": "Бензин",
@@ -5318,7 +5883,13 @@ window.AUTO_DATA = {
           "note": "GW4N20 (2.0T, прямой впрыск, цикл Миллера): цепь, фазорегуляторы на обоих валах, гидрокомпенсаторы. mymotorlist.com",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Колёсные болты/гайки",
+            "value": "145 ± 10 Н·м",
+            "note": "Dargo, руководство Haval (локальный PDF), руководство (сверено по PDF 22.12.2026)"
+          }
+        ],
         "adjust": [
           {
             "param": "Зазоры клапанов (впуск / выпуск)",
@@ -5376,8 +5947,33 @@ window.AUTO_DATA = {
             "note": "GW4N20; mymotorlist.com"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Haval Dargo 1G (2021–н.в.) — fuseandrelay.com",
+            "src": "https://fuseandrelay.com/other/haval-dargo.html",
+            "note": "англ.; сверять с крышкой блока"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Воздушный фильтр",
+            "oem": "1109101XGW01A / 1109101AGW01A",
+            "analog": "Masuma MFA-C0481",
+            "note": "masuma.parts, каталог: Dargo, Dargo X, H6 (GW4N20); сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "8104400XKZ96A / 8104400XKY28A / 8104400XKY28B",
+            "analog": "Masuma MC-C0119",
+            "note": "masuma.parts, каталог: Dargo, Dargo X, F7/F7x (GW4C20, GW4B15), H6, Jolion (GW4G15K); сверять по VIN"
+          },
+          {
+            "part": "Масляный фильтр",
+            "oem": "",
+            "analog": "WIX WL7433",
+            "note": "wixfilters.com, каталог: Haval Dargo 2.0T GW4N20 141 кВт с 01/22; OEM Haval на странице не указан; сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Расход масла с первых тысяч км",
@@ -5417,6 +6013,26 @@ window.AUTO_DATA = {
             "title": "Регламент ТО Haval Dargo — auto.ru (интернет, 22.12.2026)",
             "page": "https://auto.ru/catalog/cars/haval/dargo/reglament-to/",
             "note": "каталог; по выдаче поиска, страница под капчей"
+          },
+          {
+            "title": "Haval Dargo — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/haval/dargo/",
+            "note": "годы выпуска"
+          },
+          {
+            "title": "Masuma MFA-C0481 — применяемость (интернет, 22.12.2026)",
+            "page": "https://masuma.parts/product/air-filter-masuma-mfac0481",
+            "note": "каталог"
+          },
+          {
+            "title": "Masuma MC-C0119 — применяемость (интернет, 22.12.2026)",
+            "page": "https://masuma.parts/product/cabin-air-filter-masuma-mcc0119",
+            "note": "каталог"
+          },
+          {
+            "title": "WIX WL7433 — применяемость (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-ph/catalog/results/product.html/wl7433_wix.html",
+            "note": "каталог"
           }
         ]
       }
@@ -5425,7 +6041,7 @@ window.AUTO_DATA = {
       "id": "haval-f7",
       "make": "Haval",
       "model": "F7",
-      "years": "",
+      "years": "2018–2024 (1 поколение с рестайлингами; в РФ 08.2018–09.2024)",
       "engine": "2.0T / 1.5T",
       "engineCode": "GW4C20 / GW4B15A",
       "fuel": "Бензин",
@@ -5476,7 +6092,13 @@ window.AUTO_DATA = {
           "note": "1.5T GW4B15/GW4B15A: цепь, гидрокомпенсаторы. 2.0T GW4C20: цепь, гидрокомпенсаторы (mymotorlist не называет F7 среди машин с GW4C20 — там H6 Coupe, H8, H9 I).",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Колёсные болты/гайки",
+            "value": "110 ± 10 Н·м",
+            "note": "F7 (ред. 14.10.2021), руководство Haval (локальный PDF), руководство (сверено по PDF 22.12.2026)"
+          }
+        ],
         "adjust": [
           {
             "param": "Зазоры клапанов (впуск / выпуск)",
@@ -5544,8 +6166,21 @@ window.AUTO_DATA = {
             "note": "mymotorlist.com"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Haval F7 / F7x (2018–2024) — fuseandrelay.com",
+            "src": "https://fuseandrelay.com/other/haval-f7.html",
+            "note": "первое поколение; англ.; сверять с крышкой блока"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Салонный фильтр",
+            "oem": "8104400XKZ96A / 8104400XKY28A / 8104400XKY28B",
+            "analog": "Masuma MC-C0119",
+            "note": "masuma.parts, каталог: Dargo, Dargo X, F7/F7x (GW4C20, GW4B15), H6, Jolion (GW4G15K); сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Неровный холостой ход",
@@ -5600,6 +6235,16 @@ window.AUTO_DATA = {
             "title": "ТО Haval F7 по регламенту — auto.ru, бортжурнал (интернет, 22.12.2026)",
             "page": "https://auto.ru/logbook/cars/haval/f7/21569049/vo-skolko-oboydetsia-tekhnicheskoe-obsluzhivanie-haval-f7-po_85502dee-8107-45ed-aea3-53279d5e8163/",
             "note": "отзыв владельца"
+          },
+          {
+            "title": "Haval F7 — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/haval/f7/",
+            "note": "годы выпуска"
+          },
+          {
+            "title": "Masuma MC-C0119 — применяемость (интернет, 22.12.2026)",
+            "page": "https://masuma.parts/product/cabin-air-filter-masuma-mcc0119",
+            "note": "каталог"
           }
         ]
       }
@@ -5775,7 +6420,13 @@ window.AUTO_DATA = {
             "note": "Установлен изготовителем, регулировать не рекомендуется"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Chevrolet Tahoe / Suburban (2021–2026)",
+            "src": "https://fuse-box.info/chevrolet/chevrolet-tahoe-suburban-2021-2022-fuses-and-relays",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -6011,8 +6662,39 @@ window.AUTO_DATA = {
             "note": "Установлен изготовителем, регулировать не рекомендуется"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Chevrolet Tahoe / Suburban (2021–2026)",
+            "src": "https://fuse-box.info/chevrolet/chevrolet-tahoe-suburban-2021-2022-fuses-and-relays",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Масляный фильтр",
+            "oem": "12731742 (заменяет 12707246)",
+            "analog": "",
+            "note": "gmpartsgiant.com, каталог: Chevrolet Suburban 2021 (США), 8 Cyl 6.2L — сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "84121219 / 84121217 / 84428120",
+            "analog": "",
+            "note": "gmpartsgiant.com, каталог: Chevrolet Suburban 2021 (США), 8 Cyl 6.2L — сверять по VIN; несколько вариантов по исполнению воздухозаборника"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "13508023",
+            "analog": "",
+            "note": "gmpartsgiant.com, каталог: Chevrolet Suburban 2021 (США), 8 Cyl 6.2L — сверять по VIN"
+          },
+          {
+            "part": "Свечи зажигания",
+            "oem": "12622441",
+            "analog": "",
+            "note": "gmpartsgiant.com, каталог: Chevrolet Suburban 2021 (США), 8 Cyl 6.2L — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Пропуски зажигания P0300–P0308, тиканье",
@@ -6052,6 +6734,11 @@ window.AUTO_DATA = {
             "title": "NHTSA отзыв 25V-274 (L87) (интернет, 22.12.2026)",
             "page": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V274-9575.pdf",
             "note": "шатуны/коленвал 6.2"
+          },
+          {
+            "title": "gmpartsgiant.com — 2021 Chevrolet Suburban, фильтры/свечи (интернет, 22.12.2026)",
+            "page": "https://www.gmpartsgiant.com/oem-2021-chevrolet-suburban-oil_filter.html",
+            "note": "каталог OEM (США)"
           }
         ]
       }
@@ -6335,7 +7022,43 @@ window.AUTO_DATA = {
             "note": "Rio IV YB: G3LC, G4LB, G4LC; mann-filter.com, каталог"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "1.4 MPI (G4LC): расход масла после ~150 тыс. км",
+            "cause": "Износ поршней и колец",
+            "check": "Замер расхода масла, компрессия (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.4 MPI (G4LC): шум цепи ГРМ",
+            "cause": "Растяжение цепи при агрессивной езде",
+            "check": "Проверка растяжения цепи / ошибки фаз (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.4 MPI (G4LC): вибрации, стук форсунок, ранний отказ помпы, подтёки масла и антифриза",
+            "cause": "Жалобы владельцев, причина не указана",
+            "check": "Осмотр опор, помпы, уплотнений (mymotorlist.com, форумы)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): перегрев, подтёки масла",
+            "cause": "Мотор не терпит перегрева; при грязных радиаторах дубеют прокладки и сальники",
+            "check": "Чистота радиаторов, осмотр уплотнений (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): растяжение тонкой цепи ГРМ к ~100 тыс. км",
+            "cause": "Очень агрессивная езда",
+            "check": "Шум цепи, проверка фаз (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): расход масла на 200–250 тыс. км",
+            "cause": "Деформация цилиндров в алюминиевом блоке open-deck",
+            "check": "Замер расхода, компрессия (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): отказ клапана продувки адсорбера, износ опор двигателя",
+            "cause": "Слабые узлы, причина не указана",
+            "check": "Диагностика EVAP, осмотр опор (mymotorlist.com)"
+          }
+        ],
         "labor": [],
         "notes": "Таблицы объёмов в PDF разбиты на колонки, проверьте привязку к двигателю по стр. 9-4…9-8. Годы выпуска и интервалы ТО не вносил: график ТО зависит от региона. Для сравнения: в руководстве Rio 2019 (YB) DCT 1.0 — 1,8–1,9 л (в этой записи 5,9 л из другого руководства, не проверено).",
         "sources": [
@@ -6373,6 +7096,16 @@ window.AUTO_DATA = {
             "title": "MANN W 7023 — применяемость, коды моторов (интернет, 22.12.2026)",
             "page": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/w7023_mann-filter.html",
             "note": "каталог"
+          },
+          {
+            "title": "mymotorlist.com — Hyundai G4LC (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/hyundai/g4lc/",
+            "note": "справочник/обзор (EN), применяемость Rio YB"
+          },
+          {
+            "title": "mymotorlist.com — Hyundai G4LA (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/hyundai/g4la/",
+            "note": "справочник/обзор (EN), применяемость Picanto JA, Rio YB"
           }
         ]
       }
@@ -6385,7 +7118,7 @@ window.AUTO_DATA = {
       "engine": "2.0 MPI / 2.4 GDI / 2.0 TCI",
       "engineCode": "Nu 2.0 MPI (G4NA), Theta II 2.4 GDI, R 2.0 CRDi",
       "fuel": "Бензин",
-      "power": "",
+      "power": "150 л.с. / 2.0 MPI (G4NA); 184 л.с. / 2.4 GDI (G4KJ); 185 л.с. / 2.0 CRDi (D4HA) — рынок РФ, рестайлинг 2018–2022 (drom.ru)",
       "transmission": "МКПП / АКПП 6",
       "sections": {
         "service": {
@@ -6623,6 +7356,11 @@ window.AUTO_DATA = {
             "title": "Kia Soul II с пробегом (мотор G4NA) (интернет, 22.12.2026)",
             "page": "https://www.kolesa.ru/article/kia-soul-ii-s-probegom-xorosie-prostye-motory-vecnaia-xodovaia-cast-i-ne-idealnye-roboty",
             "note": "обзор"
+          },
+          {
+            "title": "drom.ru — Kia Sportage QL 2018–2022, модификации (рынок РФ) (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/kia/sportage/g_2018_8385/",
+            "note": "каталог; мощности"
           }
         ]
       }
@@ -7488,7 +8226,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Outlander III (2013–2021)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-outlander-2014-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -7798,7 +8542,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Pajero Sport III (2015–2019)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-pajero-sport-2015-2019-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; для рестайлинга 2019+ сверять с крышкой блока"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -8037,7 +8787,13 @@ window.AUTO_DATA = {
             "note": "drive2.ru (Kia Ceed G4FG), форум, автор приводит данные из интернета без первоисточника — сверить"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Hyundai Accent HC (2018–2021)",
+            "src": "https://fuse-box.info/hyundai/hyundai-accent-hc-2018-2019-fuses-and-relay",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; Solaris HC для РФ — та же платформа, сверять с крышкой блока"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -8256,7 +9012,13 @@ window.AUTO_DATA = {
             "note": "drive2.ru (Kia Ceed G4FG), форум, автор приводит данные из интернета без первоисточника — сверить"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Hyundai Creta / ix25 (2015–2020)",
+            "src": "https://fuse-box.info/hyundai/hyundai-creta-ix25-2015-2018-fuses-and-relay",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -8500,11 +9262,35 @@ window.AUTO_DATA = {
             "part": "Колёсные гайки/болты",
             "value": "107–127",
             "note": "руководство по эксплуатации (локальный PDF); 11–13 кгс·м"
+          },
+          {
+            "part": "Колёсные гайки",
+            "value": "107–127 (11–13 кгс·м)",
+            "note": "руководство по эксплуатации Staria, раздел «Колеса и шины»"
           }
         ],
-        "adjust": [],
-        "electric": [],
-        "parts": [],
+        "adjust": [
+          {
+            "param": "Давление в шинах",
+            "value": "290 / 330 кПа спереди/сзади (215/65 R17 и R17C); 290 / 290 кПа (235/55 R18 и R18C)",
+            "note": "руководство по эксплуатации Staria, раздел «Колеса и шины» (гл. 2), одинаково при номинальной и максимальной нагрузке"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Предохранители Hyundai Staria (2022–2023)",
+            "src": "https://fuse-box.info/hyundai/hyundai-staria-2022-2023-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Воздушный фильтр (2.2 CRDi)",
+            "oem": "28113-L1000",
+            "analog": "WIX WA11292",
+            "note": "wixfilters.com, каталог фильтров: WA11292 — Staria US4 2.2 CRDi D4HB (01/21→); для G3.5 не найден; OE-номера из кросс-листа WIX — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Расход масла (G3.5)",
@@ -8554,6 +9340,11 @@ window.AUTO_DATA = {
             "title": "Hyundai-Kia D4HB — mymotorlist.com (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/hyundai/r/d4hb/",
             "note": "дизель R 2.2 (на Staria страница не ссылается)"
+          },
+          {
+            "title": "wixfilters.com — WA11292 (воздушный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-mea/catalog/results/product.html/wa11292_wix.html",
+            "note": "каталог фильтров: Sonata DN8, Staria, Carnival KA4"
           }
         ]
       }
@@ -8680,10 +9471,27 @@ window.AUTO_DATA = {
             "part": "Колёсные гайки/болты",
             "value": "107–127",
             "note": "руководство по эксплуатации (локальный PDF); 11–13 кгс·м"
+          },
+          {
+            "part": "Колёсные гайки",
+            "value": "107–127 (11–13 кгс·м)",
+            "note": "руководство по эксплуатации Palisade (новое поколение), раздел «Шины и колеса»"
           }
         ],
-        "adjust": [],
-        "electric": [],
+        "adjust": [
+          {
+            "param": "Давление в шинах",
+            "value": "250 кПа (36 psi) спереди и сзади (235/65 R18, 255/50 R20, 265/45 R21); запаска T155/90 R18 — 420 кПа",
+            "note": "руководство по эксплуатации Palisade (новое поколение), раздел «Шины и колеса»"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Instrument Panel Fuse Panel — Hyundai Palisade LX3 2026 (руководство владельца)",
+            "src": "https://ownersmanual.hyundai.com/full_webhelp/LX3/2026/en_US/id0ee139c72c5.html",
+            "note": "ownersmanual.hyundai.com, руководство (США, англ.); таблица салонного блока; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [],
         "faults": [
           {
@@ -8722,7 +9530,7 @@ window.AUTO_DATA = {
       "id": "geely-atlas",
       "make": "Geely",
       "model": "Atlas",
-      "years": "",
+      "years": "2023–н.в. (2 поколение FX11, Boyue L; в РФ с 12.2023)",
       "engine": "2.0T (JLH-4G20TD) / 1.5 (BHE15)",
       "engineCode": "JLH-4G20TD, BHE15",
       "fuel": "Бензин",
@@ -8826,7 +9634,13 @@ window.AUTO_DATA = {
             "note": "BHE15-AFZ 11,0; BHE15-EFZ 10,5–11,0; mymotorlist.com"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Geely Atlas 2 (Boyue L, FX11) — fuseandrelay.com",
+            "src": "https://fuseandrelay.com/other/geely-boyue-l.html",
+            "note": "FX11 2023–н.в.; англ.; сверять с крышкой блока"
+          }
+        ],
         "parts": [],
         "faults": [
           {
@@ -8887,6 +9701,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Geely Atlas — технические характеристики двигателя (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, PDF (текст) из папки «Книги по авто»"
+          },
+          {
+            "title": "Geely Atlas — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/geely/atlas/",
+            "note": "FX11 с 12.2023 в РФ; руководство «Atlas» (TDB, 8AT) и «New Atlas» (TDG, 7DCT) — оба по признакам моторов относятся к FX11, привязка не сверена по VIN"
           }
         ]
       }
@@ -8895,7 +9714,7 @@ window.AUTO_DATA = {
       "id": "geely-new-atlas",
       "make": "Geely",
       "model": "New Atlas",
-      "years": "",
+      "years": "2023–н.в. (2 поколение FX11; в РФ с 12.2023 — 01.2024)",
       "engine": "2.0T (JLH-4G20TD) / 1.5 (BHE15-AFZ)",
       "engineCode": "JLH-4G20TD, BHE15-AFZ",
       "fuel": "Бензин",
@@ -8999,7 +9818,13 @@ window.AUTO_DATA = {
             "note": "BHE15-AFZ 11,0; BHE15-EFZ 10,5–11,0; mymotorlist.com"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Geely Atlas 2 (Boyue L, FX11) — fuseandrelay.com",
+            "src": "https://fuseandrelay.com/other/geely-boyue-l.html",
+            "note": "FX11 2023–н.в.; англ.; сверять с крышкой блока"
+          }
+        ],
         "parts": [],
         "faults": [
           {
@@ -9065,6 +9890,16 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Geely New Atlas — технические характеристики двигателя (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, PDF (текст) из папки «Книги по авто»"
+          },
+          {
+            "title": "Новый Geely Atlas стартует в России — kolesa.ru, 26.01.2024 (интернет, 22.12.2026)",
+            "page": "https://www.kolesa.ru/news/novyi-geely-atlas-startuet-v-rossii-bolee-moshhnyi-motor-i-bogatye-komplektacii",
+            "note": "второе поколение, 2.0T 200 л.с./325 Н·м, 7DCT — совпадает с JLH-4G20TDG из руководства New Atlas"
+          },
+          {
+            "title": "Geely Atlas — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/geely/atlas/",
+            "note": "FX11 с 12.2023 в РФ"
           }
         ]
       }
@@ -9073,7 +9908,7 @@ window.AUTO_DATA = {
       "id": "geely-okavango",
       "make": "Geely",
       "model": "Okavango",
-      "years": "",
+      "years": "2021–н.в. (VX11; в РФ рестайлинг с 12.2022)",
       "engine": "",
       "engineCode": "JLH-4G20TDJ / JLH-4G20TDG",
       "fuel": "Бензин",
@@ -9081,7 +9916,80 @@ window.AUTO_DATA = {
       "transmission": "",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "avtogermes.ru, дилерский регламент; первое — 3000 км / 3 мес."
+            },
+            {
+              "item": "Воздушный фильтр двигателя",
+              "km": "20000",
+              "months": "24",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Салонный фильтр",
+              "km": "20000",
+              "months": "24",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Топливный фильтр",
+              "km": "30000",
+              "months": "24",
+              "note": "avtogermes.ru, дилерский регламент (в таблице R отмечены на 20, 40, 60… тыс. км)"
+            },
+            {
+              "item": "Свечи зажигания",
+              "km": "40000",
+              "months": "",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Охлаждающая жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Ремень ГРМ (зубчатый)",
+              "km": "100000",
+              "months": "",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Приводные ремни навесного оборудования",
+              "km": "100000",
+              "months": "",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Фильтр вентиляции топливного бака",
+              "km": "120000",
+              "months": "120",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Ремень BSG и ремень насоса охлаждения",
+              "km": "100000",
+              "months": "",
+              "note": "avtogermes.ru"
+            },
+            {
+              "item": "Жидкость 7DCT",
+              "km": "90000",
+              "months": "48",
+              "note": "avtogermes.ru"
+            }
+          ],
           "fluids": [
             {
               "name": "Бензин",
@@ -9136,7 +10044,13 @@ window.AUTO_DATA = {
             "note": "JLH-4G20TDJ; mymotorlist.com"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Geely Okavango VX11 (2020–н.в.) — fuseandrelay.com",
+            "src": "https://fuseandrelay.com/other/geely-okavango.html",
+            "note": "англ.; сверять с крышкой блока"
+          }
+        ],
         "parts": [],
         "faults": [
           {
@@ -9172,6 +10086,16 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Geely Okavango — технические характеристики двигателя (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, PDF (текст) из папки «Книги по авто»"
+          },
+          {
+            "title": "Регламент ТО GEELY Okavango — avtogermes.ru (дилер) (интернет, 22.12.2026)",
+            "page": "https://www.avtogermes.ru/servis/geely/okavango/obsluzhivanie/reglament-to/",
+            "note": "таблица ТО 10–150 тыс. км"
+          },
+          {
+            "title": "Geely Okavango — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/geely/okavango/",
+            "note": "годы"
           }
         ]
       }
@@ -9180,7 +10104,7 @@ window.AUTO_DATA = {
       "id": "geely-emgrand",
       "make": "Geely",
       "model": "Emgrand",
-      "years": "",
+      "years": "2021–н.в. (4 поколение SS11)",
       "engine": "",
       "engineCode": "BHE15-AFD",
       "fuel": "Бензин",
@@ -9304,6 +10228,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Geely Emgrand — технические характеристики двигателя (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, PDF (текст) из папки «Книги по авто»"
+          },
+          {
+            "title": "Geely Emgrand SS11 — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/geely/emgrand_iv/",
+            "note": "годы"
           }
         ]
       }
@@ -9312,7 +10241,7 @@ window.AUTO_DATA = {
       "id": "geely-tugella",
       "make": "Geely",
       "model": "Tugella",
-      "years": "",
+      "years": "2019–2024 (FY11; в РФ 01.2019–09.2024, рестайлинг с 10.2022)",
       "engine": "",
       "engineCode": "JLH-4G20TDB",
       "fuel": "Бензин",
@@ -9320,7 +10249,74 @@ window.AUTO_DATA = {
       "transmission": "АКПП 8",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "avtogermes.ru, дилерский регламент; первое — 3000 км / 3 мес."
+            },
+            {
+              "item": "Воздушный фильтр двигателя",
+              "km": "20000",
+              "months": "24",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Салонный фильтр",
+              "km": "20000",
+              "months": "24",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Топливный фильтр",
+              "km": "30000",
+              "months": "24",
+              "note": "avtogermes.ru, дилерский регламент (в таблице R отмечены на 20, 40, 60… тыс. км)"
+            },
+            {
+              "item": "Свечи зажигания",
+              "km": "40000",
+              "months": "",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Охлаждающая жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Ремень ГРМ (зубчатый)",
+              "km": "100000",
+              "months": "",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Приводные ремни навесного оборудования",
+              "km": "100000",
+              "months": "",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Фильтр вентиляции топливного бака",
+              "km": "120000",
+              "months": "120",
+              "note": "avtogermes.ru, дилерский регламент"
+            },
+            {
+              "item": "Жидкость АКПП 8AT Aisin",
+              "km": "",
+              "months": "",
+              "note": "avtogermes.ru: «не обслуживается»"
+            }
+          ],
           "fluids": [
             {
               "name": "Бензин",
@@ -9405,7 +10401,13 @@ window.AUTO_DATA = {
             "note": "JLH-4G20TDB; mymotorlist.com"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Geely Tugella FY11 (2019–2025) — fuseandrelay.com",
+            "src": "https://fuseandrelay.com/other/geely-tugella.html",
+            "note": "англ.; сверять с крышкой блока"
+          }
+        ],
         "parts": [],
         "faults": [
           {
@@ -9446,6 +10448,16 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Geely Tugella — технические характеристики двигателя (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, PDF (текст) из папки «Книги по авто»"
+          },
+          {
+            "title": "Регламент ТО GEELY Tugella — avtogermes.ru (дилер) (интернет, 22.12.2026)",
+            "page": "https://www.avtogermes.ru/servis/geely/tugella/obsluzhivanie/reglament-to/",
+            "note": "таблица ТО"
+          },
+          {
+            "title": "Geely Tugella — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/geely/tugella/",
+            "note": "годы"
           }
         ]
       }
@@ -9454,7 +10466,7 @@ window.AUTO_DATA = {
       "id": "geely-monjaro",
       "make": "Geely",
       "model": "Monjaro (F-L)",
-      "years": "",
+      "years": "2024–н.в. (KX11, 2-й рестайлинг; в РФ с 10.2024). Дорестайлинг в РФ 01.2022–01.2026",
       "engine": "2.0T",
       "engineCode": "JLH-4G20TDB",
       "fuel": "Бензин",
@@ -9548,7 +10560,13 @@ window.AUTO_DATA = {
             "note": "JLH-4G20TDB; mymotorlist.com"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Geely Monjaro (Xingyue L, KX11) — fuseandrelay.com",
+            "src": "https://fuseandrelay.com/other/geely-monjaro.html",
+            "note": "2022–н.в.; англ.; для F-L сверять с крышкой блока"
+          }
+        ],
         "parts": [],
         "faults": [
           {
@@ -9594,6 +10612,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Geely Monjaro F-L — технические характеристики двигателя (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, PDF (текст) из папки «Книги по авто»"
+          },
+          {
+            "title": "Geely Monjaro — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/geely/monjaro/",
+            "note": "годы; руководство F-L 2025 г."
           }
         ]
       }
@@ -9602,11 +10625,11 @@ window.AUTO_DATA = {
       "id": "haval-h5",
       "make": "Haval",
       "model": "H5",
-      "years": "",
+      "years": "2023–н.в. (2 поколение)",
       "engine": "",
       "engineCode": "GW4C20B / GW4D20M",
       "fuel": "Бензин",
-      "power": "",
+      "power": "147 кВт (200 л.с.) / 2.0T GW4C20B; 150 л.с. (400 Н·м) / 2.0D GW4D20M (версии для РФ)",
       "transmission": "",
       "sections": {
         "service": {
@@ -9634,7 +10657,13 @@ window.AUTO_DATA = {
           "note": "Бензин GW4C20B: цепь, гидрокомпенсаторы. Дизель GW4D20M (2.0, 150–160 л.с., 400 Н·м): ремень ГРМ, гидрокомпенсаторы, степень сжатия 16,3 (mymotorlist.com).",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Колёсные болты/гайки",
+            "value": "120 ± 10 Н·м",
+            "note": "H5 (ред. 02.04.2024), руководство Haval (локальный PDF), руководство (сверено по PDF 22.12.2026)"
+          }
+        ],
         "adjust": [
           {
             "param": "Зазоры клапанов (впуск / выпуск)",
@@ -9647,7 +10676,13 @@ window.AUTO_DATA = {
             "note": "mymotorlist.com"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Haval H5 2-го поколения (2023–н.в.) — fuseandrelay.com",
+            "src": "https://fuseandrelay.com/other/haval-h5.html",
+            "note": "англ.; есть цепи GW4C20B и дизеля; сверять с крышкой блока"
+          }
+        ],
         "parts": [],
         "faults": [
           {
@@ -9693,6 +10728,16 @@ window.AUTO_DATA = {
             "title": "Great Wall GW4D20M — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/great-wall/gw4d20m/",
             "note": "справочник"
+          },
+          {
+            "title": "Haval H5 2023 (Россия) — drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/haval/h5/g_2023_21092/",
+            "note": "годы, мощность для РФ: 200 л.с. бензин, 150 л.с. дизель"
+          },
+          {
+            "title": "Руководство по эксплуатации HAVAL H5 (локальный PDF), «Динамические параметры» (интернет, 22.12.2026)",
+            "page": "",
+            "note": "GW4C20B 147 кВт/380 Н·м; мощность GW4D20M в руководстве не указана"
           }
         ]
       }
@@ -9701,11 +10746,11 @@ window.AUTO_DATA = {
       "id": "haval-h9",
       "make": "Haval",
       "model": "H9",
-      "years": "",
+      "years": "2024–н.в. (2 поколение)",
       "engine": "",
       "engineCode": "GW4C20B / GW4D24",
       "fuel": "Бензин",
-      "power": "",
+      "power": "160 кВт при 5500, 380 Н·м / 2.0T GW4C20B; 135 кВт при 3600, 480 Н·м / 2.4D GW4D24",
       "transmission": "",
       "sections": {
         "service": {
@@ -9727,7 +10772,13 @@ window.AUTO_DATA = {
           "note": "Бензин GW4C20B: цепь, гидрокомпенсаторы (mymotorlist.com). Дизель GW4D24 — данных не найдено.",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Колёсные болты/гайки",
+            "value": "120 ± 10 Н·м",
+            "note": "H9 (ред. 08.03.2024), руководство Haval (локальный PDF), руководство (сверено по PDF 22.12.2026)"
+          }
+        ],
         "adjust": [
           {
             "param": "Зазоры клапанов (впуск / выпуск)",
@@ -9766,6 +10817,16 @@ window.AUTO_DATA = {
             "title": "Great Wall GW4C20B — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/great-wall/gw4c20b/",
             "note": "справочник"
+          },
+          {
+            "title": "Руководство по эксплуатации HAVAL H9 (локальный PDF), «Динамические параметры» (интернет, 22.12.2026)",
+            "page": "",
+            "note": "мощность"
+          },
+          {
+            "title": "Haval H9 — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/haval/h9/",
+            "note": "2 поколение с 04.2024 в РФ"
           }
         ]
       }
@@ -9774,15 +10835,40 @@ window.AUTO_DATA = {
       "id": "haval-m6",
       "make": "Haval",
       "model": "M6",
-      "years": "",
+      "years": "2023–н.в. (в РФ с 07.2023; 2 поколение M6 с 2021)",
       "engine": "",
       "engineCode": "GW4G15F",
       "fuel": "Бензин",
-      "power": "",
+      "power": "110 кВт при 5600–6000 (полезная 105 кВт, 143 л.с.), 210 Н·м при 1800–4400 / 1.5T GW4G15F",
       "transmission": "",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и фильтр (ТО-0)",
+              "km": "5000",
+              "months": "",
+              "note": "drom.ru, техразбор; рекомендация дилеров"
+            },
+            {
+              "item": "Моторное масло и фильтр (ТО-1)",
+              "km": "10000",
+              "months": "",
+              "note": "drom.ru, техразбор"
+            },
+            {
+              "item": "Моторное масло и фильтр (далее)",
+              "km": "15000",
+              "months": "",
+              "note": "drom.ru, техразбор; масло 0W-30 ACEA C2, 4,4 л"
+            },
+            {
+              "item": "Жидкость 7DCT450",
+              "km": "55000",
+              "months": "",
+              "note": "drom.ru, техразбор"
+            }
+          ],
           "fluids": [
             {
               "name": "Бензин",
@@ -9793,18 +10879,101 @@ window.AUTO_DATA = {
           ]
         },
         "timing": {
-          "type": "",
+          "type": "Цепь",
           "interval": "",
           "interference": "",
           "steps": [],
-          "note": "По руководству — GW4G15F; открытого описания этого мотора не найдено. Родственный GW4G15B (H6 I, H2) — цепь, без гидрокомпенсаторов, регулировка клапанов каждые 90000 км (mymotorlist.com) — применимость к GW4G15F не проверена.",
+          "note": "mymotorlist.com: GW4G15B — цепь, без гидрокомпенсаторов; drom.ru: версии GW4G15B/F/M в основном идентичны (интернет, 22.12.2026). Отдельного описания GW4G15F нет.",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
+        "torque": [
+          {
+            "part": "Колёсные болты/гайки",
+            "value": "110 ± 10 Н·м",
+            "note": "M6, руководство Haval (локальный PDF), руководство (сверено по PDF 22.12.2026)"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах",
+            "value": "см. табличку на средней стойке кузова",
+            "note": "руководство M6; шины 225/65 R17, запаска T135/90 R17"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "0°9′ ± 30′ (разница L/R ≤ 30′)",
+            "note": "руководство M6, «Углы установки колёс»"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "−0°3′ ± 5′ (разница L/R ≤ 2′)",
+            "note": "руководство M6"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "3°14′ ± 45′ (разница L/R ≤ 36′)",
+            "note": "руководство M6"
+          },
+          {
+            "param": "Развал задних колёс",
+            "value": "−0°54′ ± 30′ (разница L/R ≤ 30′)",
+            "note": "руководство M6"
+          },
+          {
+            "param": "Схождение задних колёс",
+            "value": "0°6′ ± 15′ (разница L/R ≤ 10′)",
+            "note": "руководство M6"
+          },
+          {
+            "param": "Зазоры клапанов",
+            "value": "регулируемые (гидрокомпенсаторов нет)",
+            "note": "drom.ru, техразбор; значения зазоров не найдены"
+          }
+        ],
         "electric": [],
         "parts": [],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Громкие щелчки адсорбера паров топлива",
+            "cause": "особенность работы клапана адсорбера",
+            "check": "на работу не влияет (drom.ru)"
+          },
+          {
+            "symptom": "Плавают обороты ХХ на непрогретом двигателе",
+            "cause": "единичные случаи; специалисты связывают с качеством топлива",
+            "check": "топливо, адаптации (drom.ru)"
+          },
+          {
+            "symptom": "Стук клапанов при работе на ГБО",
+            "cause": "уменьшение зазоров через 35–45 тыс. км, гидрокомпенсаторов нет",
+            "check": "проверка и регулировка зазоров (drom.ru)"
+          },
+          {
+            "symptom": "Не работает вентилятор охлаждения",
+            "cause": "сгорает предохранитель вентилятора 60 А; идёт отзывная кампания",
+            "check": "предохранитель 60 А, кампания у дилера (drom.ru)"
+          },
+          {
+            "symptom": "При включении поворотника гаснут ходовые огни",
+            "cause": "ПО блока управления светом",
+            "check": "перепрошивка по кампании лета 2024 (drom.ru)"
+          },
+          {
+            "symptom": "Отстают часы на головном устройстве",
+            "cause": "ПО мультимедиа",
+            "check": "обновление ПО (drom.ru)"
+          },
+          {
+            "symptom": "Не греется левое зеркало",
+            "cause": "включается вместе с обогревом заднего стекла; жалобы владельцев",
+            "check": "цепь обогрева зеркала (drom.ru)"
+          },
+          {
+            "symptom": "Пыль в салоне через проёмы задних дверей",
+            "cause": "уплотнения дверей",
+            "check": "доп. уплотнители (drom.ru)"
+          }
+        ],
         "labor": [],
         "notes": "Масла, охлаждающая жидкость и интервалы ТО в руководстве не приведены. Двигатель и годы выпуска не вносил.",
         "sources": [
@@ -9812,6 +10981,21 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации HAVAL (Haval Motor Kazakhstan)",
             "page": "27",
             "note": "Информация о топливе, ёмкость бака"
+          },
+          {
+            "title": "Техразбор Haval M6 — drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/info/misc/98567/",
+            "note": "интервалы, неисправности, мотор"
+          },
+          {
+            "title": "Руководство по эксплуатации HAVAL M6 (локальный PDF), «Технические параметры» (интернет, 22.12.2026)",
+            "page": "",
+            "note": "мощность, углы колёс, момент гаек"
+          },
+          {
+            "title": "Haval M6 — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/haval/m6/",
+            "note": "годы"
           }
         ]
       }
@@ -9820,11 +11004,11 @@ window.AUTO_DATA = {
       "id": "haval-dargo-x",
       "make": "Haval",
       "model": "Dargo X",
-      "years": "",
+      "years": "2023–н.в. (в РФ с 02.2023)",
       "engine": "2.0T",
       "engineCode": "",
       "fuel": "Бензин",
-      "power": "",
+      "power": "141 кВт (192 л.с.) при 5600–6300 об/мин, 320 Н·м при 1500–4000 / 2.0T GW4N20",
       "transmission": "",
       "sections": {
         "service": {
@@ -9877,7 +11061,13 @@ window.AUTO_DATA = {
           "note": "GW4N20 (2.0T, прямой впрыск, цикл Миллера): цепь, фазорегуляторы на обоих валах, гидрокомпенсаторы. mymotorlist.com",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Колёсные болты/гайки",
+            "value": "145 ± 10 Н·м",
+            "note": "Dargo X, руководство Haval (локальный PDF), руководство (сверено по PDF 22.12.2026)"
+          }
+        ],
         "adjust": [
           {
             "param": "Зазоры клапанов (впуск / выпуск)",
@@ -9890,8 +11080,27 @@ window.AUTO_DATA = {
             "note": "GW4N20; mymotorlist.com"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Haval Dargo 1G — fuseandrelay.com",
+            "src": "https://fuseandrelay.com/other/haval-dargo.html",
+            "note": "страница по Dargo 1G; Dargo X — его внедорожная версия, отдельной схемы не найдено; сверять с крышкой блока"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Воздушный фильтр",
+            "oem": "1109101XGW01A / 1109101AGW01A",
+            "analog": "Masuma MFA-C0481",
+            "note": "masuma.parts, каталог: Dargo, Dargo X, H6 (GW4N20); сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "8104400XKZ96A / 8104400XKY28A / 8104400XKY28B",
+            "analog": "Masuma MC-C0119",
+            "note": "masuma.parts, каталог: Dargo, Dargo X, F7/F7x (GW4C20, GW4B15), H6, Jolion (GW4G15K); сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Расход масла с первых тысяч км",
@@ -9926,6 +11135,26 @@ window.AUTO_DATA = {
             "title": "Регламент ТО Haval Dargo — auto.ru (интернет, 22.12.2026)",
             "page": "https://auto.ru/catalog/cars/haval/dargo/reglament-to/",
             "note": "каталог; по выдаче поиска, страница под капчей"
+          },
+          {
+            "title": "Внедорожный Haval Dargo X выходит на российский рынок — kolesa.ru, 08.02.2023 (интернет, 22.12.2026)",
+            "page": "https://www.kolesa.ru/news/vnedorozhnyy-haval-dargo-x-vykhodit-na-rossiyskiy-rynok-nazvany-tseny",
+            "note": "старт продаж, 192 л.с./320 Н·м"
+          },
+          {
+            "title": "Руководство по эксплуатации HAVAL DARGO X (локальный PDF), «Динамические параметры» (интернет, 22.12.2026)",
+            "page": "",
+            "note": "GW4N20 141 кВт"
+          },
+          {
+            "title": "Masuma MFA-C0481 — применяемость (интернет, 22.12.2026)",
+            "page": "https://masuma.parts/product/air-filter-masuma-mfac0481",
+            "note": "каталог"
+          },
+          {
+            "title": "Masuma MC-C0119 — применяемость (интернет, 22.12.2026)",
+            "page": "https://masuma.parts/product/cabin-air-filter-masuma-mcc0119",
+            "note": "каталог"
           }
         ]
       }
@@ -9934,7 +11163,7 @@ window.AUTO_DATA = {
       "id": "changan-cs35-plus",
       "make": "Changan",
       "model": "CS35 Plus",
-      "years": "",
+      "years": "2018–н.в. (дорест. 2018–2024 с 1.6 JL478QEP; рестайлинг 2021–н.в. с 1.4T JL473ZQ9)",
       "engine": "1.4T (JL473ZQ9 / JL478QEP)",
       "engineCode": "JL478QEP, JL473ZQ9",
       "fuel": "Бензин",
@@ -10039,11 +11268,89 @@ window.AUTO_DATA = {
           "note": "Тип привода ГРМ по открытым источникам не найден.",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
+        "torque": [
+          {
+            "part": "Колёсные гайки/болты",
+            "value": "100–120 Н·м",
+            "note": "руководство Changan (локальный PDF); в другом месте того же руководства 105–115 Н·м"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах 215/60R16 (16×6,5J)",
+            "value": "210 кПа без нагрузки / 230 кПа с полной нагрузкой, перед и зад",
+            "note": "руководство Changan (локальный PDF); при >160 км/ч 250 кПа; запаска T125/80R17 — 420 кПа"
+          },
+          {
+            "param": "Давление в шинах 215/55R17 (17×7,0J)",
+            "value": "210 кПа без нагрузки / 230 кПа с полной нагрузкой, перед и зад",
+            "note": "руководство Changan (локальный PDF); при >160 км/ч 250 кПа; запаска T125/80R17 — 420 кПа"
+          },
+          {
+            "param": "Давление в шинах 225/45R18 (18×7,5J)",
+            "value": "210 кПа без нагрузки / 230 кПа с полной нагрузкой, перед и зад",
+            "note": "руководство Changan (локальный PDF); при >160 км/ч 250 кПа; запаска T125/80R17 — 420 кПа"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "−0,5° ± 0,5°",
+            "note": "руководство Changan (локальный PDF), без нагрузки"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "0° ± 0,1°",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Продольный наклон шкворня (кастер)",
+            "value": "3,4° ± 0,5°",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Поперечный наклон шкворня",
+            "value": "14,4° ± 0,5°",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Развал задних колёс",
+            "value": "−1,2° ± 0,5°",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Схождение задних колёс",
+            "value": "0,12° ± 0,15°",
+            "note": "руководство Changan (локальный PDF)"
+          }
+        ],
         "electric": [],
         "parts": [],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Трудный запуск, затем отказ ТНВД (~88 тыс. км)",
+            "cause": "партия дорестайлинговых 1.6 GDI JL478QEP; также подкачивающий насос",
+            "check": "давление топлива, ТНВД (drom.ru)"
+          },
+          {
+            "symptom": "Рывки, проблемы АКПП Aisin TF-73SC",
+            "cause": "загрязнение жидкости продуктами износа, забитый теплообменник; бывала замена блока управления",
+            "check": "менять ATF через 40–60 тыс. км (drom.ru)"
+          },
+          {
+            "symptom": "Стук/люфт рулевого",
+            "cause": "наконечники и рейка до последней модернизации",
+            "check": "рулевые тяги, рейка (drom.ru)"
+          },
+          {
+            "symptom": "Биение руля при торможении (3–15 тыс. км)",
+            "cause": "тормозные диски",
+            "check": "биение дисков (drom.ru)"
+          },
+          {
+            "symptom": "«Неисправна система экстренного торможения»",
+            "cause": "загрязнение радара внизу бампера",
+            "check": "очистка радара (drom.ru)"
+          }
+        ],
         "labor": [],
         "notes": "Годы выпуска не вносил. Нагрузка на оси и бак 53 л из раздела «Заправочные жидкости и объёмы», стр. 221.",
         "sources": [
@@ -10066,6 +11373,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Changan CS35 Plus — технические характеристики двигателя (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, PDF (текст) из папки «Книги по авто»"
+          },
+          {
+            "title": "Changan CS35 Plus — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/changan/cs35_plus/",
+            "note": "годы"
           }
         ]
       }
@@ -10074,7 +11386,7 @@ window.AUTO_DATA = {
       "id": "changan-uni-k",
       "make": "Changan",
       "model": "UNI-K",
-      "years": "",
+      "years": "2020–н.в. (в РФ с 09.2020 по drom.ru)",
       "engine": "",
       "engineCode": "SC6493ABA6 / SC6493ABB6",
       "fuel": "Бензин",
@@ -10082,7 +11394,74 @@ window.AUTO_DATA = {
       "transmission": "АКПП 8",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "ТО-0 (масло и фильтр)",
+              "km": "5000",
+              "months": "3",
+              "note": "руководство Changan (локальный PDF), регламент"
+            },
+            {
+              "item": "Моторное масло и масляный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство Changan (локальный PDF): ТО-1 15 тыс./15 мес., далее каждые 10 тыс. км / 12 мес.; тяжёлые условия — 5000 км / 6 мес."
+            },
+            {
+              "item": "Воздушный фильтр",
+              "km": "20000",
+              "months": "24",
+              "note": "руководство Changan (локальный PDF): замена на ТО-2, 4, 6… (25, 45, 65 тыс. км)"
+            },
+            {
+              "item": "Салонный фильтр",
+              "km": "20000",
+              "months": "24",
+              "note": "руководство Changan (локальный PDF): замена на ТО-2, 4, 6…"
+            },
+            {
+              "item": "Свечи зажигания",
+              "km": "20000",
+              "months": "24",
+              "note": "руководство Changan (локальный PDF): замена на ТО-2, 4, 6…"
+            },
+            {
+              "item": "Охлаждающая жидкость",
+              "km": "20000",
+              "months": "24",
+              "note": "руководство Changan (локальный PDF): замена на ТО-2, 4, 6… (как в таблице)"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "30000",
+              "months": "36",
+              "note": "руководство Changan (локальный PDF): замена на ТО-3, 6, 9 (35, 65, 95 тыс. км)"
+            },
+            {
+              "item": "Топливный фильтр (Евро-6)",
+              "km": "100000",
+              "months": "48",
+              "note": "руководство Changan (локальный PDF); класс для РФ не проверен"
+            },
+            {
+              "item": "Топливный фильтр (Евро-5)",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство Changan (локальный PDF): замена на каждом ТО; класс для РФ не проверен"
+            },
+            {
+              "item": "Масло АКПП",
+              "km": "60000",
+              "months": "36",
+              "note": "руководство Changan (локальный PDF); тяжёлые условия — 60 000 км"
+            },
+            {
+              "item": "Масло раздаточной коробки (4WD)",
+              "km": "60000",
+              "months": "36",
+              "note": "руководство Changan (локальный PDF)"
+            }
+          ],
           "fluids": [
             {
               "name": "Топливо (Euro VI)",
@@ -10148,8 +11527,65 @@ window.AUTO_DATA = {
           "note": "Тип привода ГРМ по открытым источникам не найден.",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
+        "torque": [
+          {
+            "part": "Колёсные гайки",
+            "value": "100–120 Н·м",
+            "note": "руководство Changan (локальный PDF)"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах 245/55R19 (19×7,5J)",
+            "value": "230 кПа без нагрузки / 230 кПа с полной нагрузкой, перед и зад",
+            "note": "руководство Changan (локальный PDF); при >160 км/ч 250 кПа; запаска T155/85R18, T175/80R19 — 420 кПа"
+          },
+          {
+            "param": "Давление в шинах 255/55R19 (19×7J)",
+            "value": "230 кПа без нагрузки / 230 кПа с полной нагрузкой, перед и зад",
+            "note": "руководство Changan (локальный PDF); при >160 км/ч 250 кПа; запаска T155/85R18, T175/80R19 — 420 кПа"
+          },
+          {
+            "param": "Давление в шинах 255/50R20 (20×7,5J)",
+            "value": "230 кПа без нагрузки / 230 кПа с полной нагрузкой, перед и зад",
+            "note": "руководство Changan (локальный PDF); при >160 км/ч 250 кПа; запаска T155/85R18, T175/80R19 — 420 кПа"
+          },
+          {
+            "param": "Давление в шинах 265/45R21 (21×9J)",
+            "value": "210 кПа без нагрузки / 230 кПа с полной нагрузкой, перед и зад",
+            "note": "руководство Changan (локальный PDF); при >160 км/ч 250 кПа; запаска T155/85R18, T175/80R19 — 420 кПа"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "−0,65° ± 0,5° (разница L/R ±0,7°)",
+            "note": "руководство Changan (локальный PDF), без нагрузки"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "0,14° ± 0,2°",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Продольный наклон шкворня (кастер)",
+            "value": "2,58° ± 0,75°",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Поперечный наклон шкворня",
+            "value": "11,07° ± 0,75°",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Развал задних колёс",
+            "value": "−0,82° ± 0,65° (разница L/R ±0,75°)",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Схождение задних колёс",
+            "value": "0,26° ± 0,2°",
+            "note": "руководство Changan (локальный PDF)"
+          }
+        ],
         "electric": [],
         "parts": [],
         "faults": [
@@ -10176,6 +11612,16 @@ window.AUTO_DATA = {
             "title": "Тест-драйв Changan UNI-K — itc.ua (интернет, 22.12.2026)",
             "page": "https://itc.ua/articles/test-drajv-changan-uni-k-bogatstvo-za-nebolshye-dengy/",
             "note": "обзор"
+          },
+          {
+            "title": "Руководство по эксплуатации Changan UNI-K (локальный PDF), «Регламент ТО», стр. 279–281; шины и углы стр. 270–271 (интернет, 22.12.2026)",
+            "page": "279",
+            "note": "интервалы, давление, углы"
+          },
+          {
+            "title": "Changan UNI-K — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/changan/uni-k/",
+            "note": "годы"
           }
         ]
       }
@@ -10184,7 +11630,7 @@ window.AUTO_DATA = {
       "id": "changan-uni-v-1",
       "make": "Changan",
       "model": "UNI-V (I)",
-      "years": "",
+      "years": "2021–н.в. (1 поколение; в РФ с 11.2021)",
       "engine": "1.5T (JL473ZQ7)",
       "engineCode": "JL473ZQ7",
       "fuel": "Бензин",
@@ -10288,18 +11734,81 @@ window.AUTO_DATA = {
           ]
         },
         "timing": {
-          "type": "",
+          "type": "Цепь",
           "interval": "",
           "interference": "",
           "steps": [],
-          "note": "Тип привода ГРМ по открытым источникам не найден.",
+          "note": "drom.ru (техразбор CS55 Plus/UNI-S): JL473ZQ7 — цепной привод ГРМ, фазовращатели на обоих валах (интернет, 22.12.2026)",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
+        "torque": [
+          {
+            "part": "Колёсные гайки",
+            "value": "100–120 Н·м",
+            "note": "руководство Changan (локальный PDF)"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах 215/55R17 (17×7J)",
+            "value": "230 кПа без нагрузки / 250 кПа с полной нагрузкой, перед и зад",
+            "note": "руководство Changan (локальный PDF); при >160 км/ч 250 кПа; запаска T125/70 R16 — 420 кПа"
+          },
+          {
+            "param": "Давление в шинах 235/45R18 (18×8J)",
+            "value": "230 кПа без нагрузки / 250 кПа с полной нагрузкой, перед и зад",
+            "note": "руководство Changan (локальный PDF); при >160 км/ч 250 кПа; запаска T125/70 R16 — 420 кПа"
+          },
+          {
+            "param": "Давление в шинах 235/40R19 (19×8J)",
+            "value": "230 кПа без нагрузки / 250 кПа с полной нагрузкой, перед и зад",
+            "note": "руководство Changan (локальный PDF); при >160 км/ч 250 кПа; запаска T125/70 R16 — 420 кПа"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "−0,27° ± 0,75°",
+            "note": "руководство Changan (локальный PDF), без нагрузки"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "0,08° ± 0,2° (на сторону 0,04° ± 0,2°)",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Продольный наклон шкворня (кастер)",
+            "value": "5,86° ± 0,75°",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Поперечный наклон шкворня",
+            "value": "13,14° ± 0,75°",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Развал задних колёс",
+            "value": "−1,1° ± 0,75°",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Схождение задних колёс",
+            "value": "0,2° ± 0,2° (на сторону 0,1° ± 0,2°)",
+            "note": "руководство Changan (локальный PDF)"
+          }
+        ],
         "electric": [],
         "parts": [],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Перегрев двигателя",
+            "cause": "отказ вентилятора охлаждения (единичный случай на 8600 км, CS55 Plus с тем же JL473ZQ7)",
+            "check": "вентилятор, его цепь (drom.ru)"
+          },
+          {
+            "symptom": "Рывки/сбои 7DCT",
+            "cause": "недолив жидкости в «роботе» с завода (жалобы владельцев CS55 Plus)",
+            "check": "уровень жидкости DCT (drom.ru)"
+          }
+        ],
         "labor": [],
         "notes": "Годы выпуска не вносил. Значения из раздела «Заправочные жидкости и объёмы».",
         "sources": [
@@ -10317,6 +11826,16 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Changan UNI-V (I) — технические характеристики двигателя (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, PDF (текст) из папки «Книги по авто»"
+          },
+          {
+            "title": "Техразбор Changan CS55 Plus/UNI-S — drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/info/misc/97854/",
+            "note": "JL473ZQ7: цепь ГРМ. Неисправности перенесены с Changan CS55 Plus/UNI-S (тот же мотор JL473ZQ7 и 7DCT), drom.ru; для UNI-V отдельного разбора не найдено."
+          },
+          {
+            "title": "Changan UNI-V — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/changan/uni-v/",
+            "note": "годы"
           }
         ]
       }
@@ -10325,7 +11844,7 @@ window.AUTO_DATA = {
       "id": "changan-uni-v-3",
       "make": "Changan",
       "model": "UNI-V (III)",
-      "years": "",
+      "years": "2025–н.в. (1 поколение, 2-й рестайлинг; в РФ с 04.2025)",
       "engine": "",
       "engineCode": "JL473ZQ7 / JL484ZQ1",
       "fuel": "Бензин",
@@ -10417,18 +11936,76 @@ window.AUTO_DATA = {
           ]
         },
         "timing": {
-          "type": "",
+          "type": "Цепь",
           "interval": "",
           "interference": "",
           "steps": [],
-          "note": "Тип привода ГРМ по открытым источникам не найден.",
+          "note": "Для 1.5T JL473ZQ7 — цепь (drom.ru, техразбор CS55 Plus/UNI-S). Тип привода 2.0T JL484ZQ1 не найден.",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
+        "torque": [
+          {
+            "part": "Колёсные гайки",
+            "value": "100–120 Н·м",
+            "note": "руководство Changan (локальный PDF)"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах 215/55R17 (17×7J)",
+            "value": "230 кПа без нагрузки / 250 кПа с полной нагрузкой, перед и зад",
+            "note": "руководство Changan (локальный PDF); при >160 км/ч 250 кПа; запаска T125/70D16 и T125/80D17 — 420 кПа"
+          },
+          {
+            "param": "Давление в шинах 235/45R18 (18×8J)",
+            "value": "230 кПа без нагрузки / 250 кПа с полной нагрузкой, перед и зад",
+            "note": "руководство Changan (локальный PDF); при >160 км/ч 250 кПа; запаска T125/70D16 и T125/80D17 — 420 кПа"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "−0,27° ± 0,75° (разница L/R ≤ 0,75°)",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "0,08° ± 0,2° (на сторону 0,04° ± 0,2°)",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Продольный наклон шкворня (кастер)",
+            "value": "5,86° ± 0,75°",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Поперечный наклон шкворня",
+            "value": "13,14° ± 0,75°",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Развал задних колёс",
+            "value": "−1,02° ± 0,75°",
+            "note": "руководство Changan (локальный PDF)"
+          },
+          {
+            "param": "Схождение задних колёс",
+            "value": "0,02° ± 0,2° (на сторону 0,01° ± 0,2°)",
+            "note": "руководство Changan (локальный PDF)"
+          }
+        ],
         "electric": [],
         "parts": [],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Перегрев двигателя",
+            "cause": "отказ вентилятора охлаждения (единичный случай на 8600 км, CS55 Plus с тем же JL473ZQ7)",
+            "check": "вентилятор, его цепь (drom.ru)"
+          },
+          {
+            "symptom": "Рывки/сбои 7DCT",
+            "cause": "недолив жидкости в «роботе» с завода (жалобы владельцев CS55 Plus)",
+            "check": "уровень жидкости DCT (drom.ru)"
+          }
+        ],
         "labor": [],
         "notes": "Годы выпуска не вносил. Двигатели по кодам JL473ZQ7 и JL484ZQ1 из раздела «Моторное масло».",
         "sources": [
@@ -10446,6 +12023,16 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Changan UNI-V (III) — технические характеристики двигателя (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, PDF (текст) из папки «Книги по авто»"
+          },
+          {
+            "title": "Техразбор Changan CS55 Plus/UNI-S — drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/info/misc/97854/",
+            "note": "JL473ZQ7: цепь ГРМ. Неисправности перенесены с Changan CS55 Plus/UNI-S (тот же мотор JL473ZQ7 и 7DCT), drom.ru; для UNI-V отдельного разбора не найдено."
+          },
+          {
+            "title": "Changan UNI-V — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/changan/uni-v/",
+            "note": "годы: 2-й рестайлинг с 04.2025; руководство (III) содержит 2.0T JL484ZQ1, появившийся с этим обновлением — привязка по этому признаку"
           }
         ]
       }
@@ -10560,7 +12147,13 @@ window.AUTO_DATA = {
             "note": "руководство Toyota Alphard (58209); зазор иридиевых свечей не регулировать"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Toyota Alphard 2018 (3-е поколение, AH30; отдельно 2AR-FE/2GR-FE и 2GR-FKS)",
+            "src": "https://www.startmycar.com/toyota/alphard/info/fusebox/2018",
+            "note": "startmycar.com, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -10786,7 +12379,13 @@ window.AUTO_DATA = {
             "note": "руководство Toyota Fortuner (0k416)"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Toyota Hilux 8 / Fortuner (2015–2024)",
+            "src": "https://fuseandrelay.com/toyota/hilux-8g-fortuner.html",
+            "note": "fuseandrelay.com, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -10980,7 +12579,18 @@ window.AUTO_DATA = {
             "note": "руководство Toyota Hiace 2019, 7GR-FKS"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Toyota Hiace 2020 (6-е поколение, H300; моторные блоки 1GD-FTV и 7GR-FKS)",
+            "src": "https://www.startmycar.com/toyota/hiace/info/fusebox/2020/6th-gen_us",
+            "note": "startmycar.com, справочный сайт; страница открыта 22.12.2026"
+          },
+          {
+            "title": "Предохранители Toyota Hiace 2022 (H300, Европа)",
+            "src": "https://www.startmycar.com/toyota/hiace/info/fusebox/2022/eu",
+            "note": "startmycar.com, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -11187,7 +12797,13 @@ window.AUTO_DATA = {
             "note": "руководство Toyota Hilux (0k375), 2TR-FE"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Toyota Hilux 8 / Fortuner (2015–2024)",
+            "src": "https://fuseandrelay.com/toyota/hilux-8g-fortuner.html",
+            "note": "fuseandrelay.com, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -11382,7 +12998,13 @@ window.AUTO_DATA = {
             "note": "руководство Toyota Land Cruiser 200 (60r60), бензиновые моторы"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Toyota Land Cruiser 200 (2008–2018)",
+            "src": "https://fuse-box.info/toyota/toyota-land-cruiser-200-j200-v8-2008-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; для рестайлинга 2019–2021 сверять с крышкой блока"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -11587,7 +13209,13 @@ window.AUTO_DATA = {
             "note": "руководство Toyota Land Cruiser 300 (60s18)"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Toyota Land Cruiser 300 (2021–2026)",
+            "src": "https://fuseandrelay.com/toyota/land-cruiser-300.html",
+            "note": "fuseandrelay.com, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -11596,7 +13224,38 @@ window.AUTO_DATA = {
             "note": "руководство Toyota Land Cruiser 300 (60s18)"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "3.5 V35A-FTS: стук, неровная работа, не заводится или глохнет",
+            "cause": "Производственный дефект — стружка после механообработки в двигателе (машины РФ 26.04.2021–08.02.2022)",
+            "check": "Проверка VIN по отзывной кампании, замена двигателя по отзыву (autonews.ru, апрель 2025)"
+          },
+          {
+            "symptom": "3.3 дизель: повышенный расход масла (до 1,7 л между ТО), риск отказа мотора при тяжёлой работе",
+            "cause": "Перегрев внутри «горячего развала» под длительной нагрузкой",
+            "check": "Контроль уровня масла; при тяжёлой буксировке — доп. охлаждение (unsealed4x4.com.au, обзор)"
+          },
+          {
+            "symptom": "3.3 дизель: провал тяги на 2200–2500 об/мин под нагрузкой",
+            "cause": "Программа ЭБУ при переключении между турбинами",
+            "check": "Обновление ПО у дилера (unsealed4x4.com.au)"
+          },
+          {
+            "symptom": "3.3 дизель: аварийный режим, дым, ошибки сажевого фильтра/EGR",
+            "cause": "Неполная регенерация DPF при городской езде, загрязнение EGR",
+            "check": "Регулярные поездки по трассе, чистка впуска (unsealed4x4.com.au)"
+          },
+          {
+            "symptom": "3.3 дизель: ошибка «седьмой» форсунки (для регенерации DPF), аварийный режим",
+            "cause": "Неисправность форсунки дожига",
+            "check": "Чистка/замена, перепрошивка ЭБУ у дилера (unsealed4x4.com.au)"
+          },
+          {
+            "symptom": "АКПП-10: аварийный режим при буксировке тяжёлого прицепа на затяжных подъёмах",
+            "cause": "Перегрев коробки",
+            "check": "Дополнительный радиатор АКПП (unsealed4x4.com.au)"
+          }
+        ],
         "labor": [],
         "notes": "Годы выпуска и трансмиссии не вносил: в OCR значения читаются неполно.",
         "sources": [
@@ -11619,6 +13278,16 @@ window.AUTO_DATA = {
             "title": "Toyota Land Cruiser 300 2021– — drom.ru (интернет, 22.12.2026)",
             "page": "https://www.drom.ru/catalog/toyota/land_cruiser/g_2021_13355/",
             "note": "каталог drom.ru: годы, мощность и КПП для рынка РФ"
+          },
+          {
+            "title": "autonews.ru — Toyota отзывает Land Cruiser 300 в России (замена двигателя 3.5) (интернет, 22.12.2026)",
+            "page": "https://www.autonews.ru/news/67ed2f849a79477dd17d1e93",
+            "note": "новости; отзывная кампания"
+          },
+          {
+            "title": "unsealed4x4.com.au — LandCruiser 300 problems (интернет, 22.12.2026)",
+            "page": "https://unsealed4x4.com.au/?p=179290",
+            "note": "обзор (EN)"
           }
         ]
       }
@@ -11631,7 +13300,7 @@ window.AUTO_DATA = {
       "engine": "Smartstream G1.6 T-GDi / G2.0 / D1.6",
       "engineCode": "G1.6 T-GDi, G2.0, D1.6",
       "fuel": "Бензин",
-      "power": "",
+      "power": "150 л.с. / 2.0 MPI (G4NL); 190 л.с. / 2.5 GDI (G4KN) — рынок РФ 2021–2022 (drom.ru); 180 л.с. / 1.6 T-GDi (G4FP) — рестайлинг NQ5 с 11.2024, Корея (drom.ru); D1.6 — мощность не найдена",
       "transmission": "МКПП / АКПП / DCT",
       "sections": {
         "service": {
@@ -11911,6 +13580,16 @@ window.AUTO_DATA = {
             "title": "Kia Sportage — частые проблемы (интернет, 22.12.2026)",
             "page": "https://www.wheelstreet.lt/ru/straipsniai/kia-sportage-daznos-problemos",
             "note": "обзор (по выдаче поиска)"
+          },
+          {
+            "title": "drom.ru — Kia Sportage NQ5 рестайлинг с 11.2024, модификации (Корея) (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/kia/sportage/g_2024_21534/",
+            "note": "каталог; мощности"
+          },
+          {
+            "title": "drom.ru — Kia Sportage NQ5 2021–2022, модификации (рынок РФ) (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/kia/sportage/g_2021_13525/",
+            "note": "каталог; мощности"
           }
         ]
       }
@@ -12550,7 +14229,7 @@ window.AUTO_DATA = {
           ]
         },
         "timing": {
-          "type": "",
+          "type": "Цепь",
           "interval": "не регламентирована",
           "interference": "",
           "steps": [],
@@ -12564,10 +14243,38 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации K8 2025"
           }
         ],
-        "adjust": [],
-        "electric": [],
+        "adjust": [
+          {
+            "param": "Давление в шинах",
+            "value": "2,3 / 2,3 бар (230 кПа) спереди/сзади, 245/45 R18 и 245/40 R19, при номинальной и максимальной нагрузке",
+            "note": "руководство по эксплуатации K8 2025 (GL3), PDF стр. 560"
+          }
+        ],
+        "electric": [
+          {
+            "title": "퓨즈/릴레이 라벨 — Kia K8 GL3 2025 (руководство владельца, кор.)",
+            "src": "https://ownersmanual.kia.com/full_webhelp/GL3/2025/ko_KR/topics/chapter8_17_3.html",
+            "note": "ownersmanual.kia.com, руководство (Корея); этикетки салонного и моторного блоков картинками; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "G3.5: неровный ХХ, глохнет, провалы",
+            "cause": "Отказ форсунки непосредственного впрыска",
+            "check": "Диагностика форсунок (motorreviewer.com)"
+          },
+          {
+            "symptom": "G3.5 GDi (G6DT): нагар во впуске",
+            "cause": "Непосредственный впрыск",
+            "check": "Осмотр впуска (motorreviewer.com)"
+          },
+          {
+            "symptom": "G3.5: неисправности системы терморегулирования ITMS",
+            "cause": "Сложный и дорогой узел",
+            "check": "Диагностика системы охлаждения (motorreviewer.com)"
+          }
+        ],
         "labor": [],
         "notes": "Годы выпуска и мощность не вносил.",
         "sources": [
@@ -12585,6 +14292,11 @@ window.AUTO_DATA = {
             "title": "drom.ru — Kia K8, характеристики поколения (интернет, 22.12.2026)",
             "page": "https://www.drom.ru/catalog/kia/k8/g_2024_23406/",
             "note": "каталог (Корея)"
+          },
+          {
+            "title": "motorreviewer.com — Hyundai/Kia Smartstream G3.5 (G6DT/G6DU) (интернет, 22.12.2026)",
+            "page": "https://www.motorreviewer.com/engine.php?engine_id=248",
+            "note": "справочник (EN): привод ГРМ, применяемость (K8), проблемы"
           }
         ]
       }
@@ -12777,7 +14489,44 @@ window.AUTO_DATA = {
             "note": "fuse-box.info, схемы по руководству (EN)"
           }
         ],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр (элемент)",
+            "oem": "26320-3CKB0",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2019 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "28113-A9100",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2019 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-A9000",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2019 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Свечи зажигания",
+            "oem": "18849-11070",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2019 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Колодки тормозные передние",
+            "oem": "58101-A9A00 (заменён на 58101-A9A30)",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2019 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Колодки тормозные задние",
+            "oem": "58302-A9A00",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2019 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "D4HB: Металлическая стружка в топливе, отказ форсунок",
@@ -12832,6 +14581,11 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia D4HB — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/d4hb/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "kiapartsnow.com — 2019 Kia Sedona, фильтры/свечи/колодки (интернет, 22.12.2026)",
+            "page": "https://www.kiapartsnow.com/oem-2019-kia-sedona-oil_filter.html",
+            "note": "каталог OEM (США); соседние страницы air_filter, cabin_air_filter, spark_plug, brake_pad_set"
           }
         ]
       }
@@ -13090,7 +14844,48 @@ window.AUTO_DATA = {
             "note": "mann-filter.com, каталог"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "1.0 MPI (G3LA): шумность и вибрации",
+            "cause": "Главная жалоба владельцев, причина не указана",
+            "check": "Осмотр опор двигателя (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.0 MPI (G3LA): подтёки масла",
+            "cause": "Твердеют прокладки от высокой температуры; мотор не терпит перегрева",
+            "check": "Осмотр уплотнений, чистота радиаторов (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.0 MPI (G3LA): растяжение цепи ГРМ к 100–120 тыс. км",
+            "cause": "Агрессивная езда",
+            "check": "Шум цепи, проверка фаз (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.0 MPI (G3LA): отказ клапана продувки адсорбера, износ опор",
+            "cause": "Слабые узлы",
+            "check": "Диагностика EVAP, осмотр опор (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): перегрев, подтёки масла",
+            "cause": "Мотор не терпит перегрева; при грязных радиаторах дубеют прокладки и сальники",
+            "check": "Чистота радиаторов, осмотр уплотнений (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): растяжение тонкой цепи ГРМ к ~100 тыс. км",
+            "cause": "Очень агрессивная езда",
+            "check": "Шум цепи, проверка фаз (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): расход масла на 200–250 тыс. км",
+            "cause": "Деформация цилиндров в алюминиевом блоке open-deck",
+            "check": "Замер расхода, компрессия (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): отказ клапана продувки адсорбера, износ опор двигателя",
+            "cause": "Слабые узлы, причина не указана",
+            "check": "Диагностика EVAP, осмотр опор (mymotorlist.com)"
+          }
+        ],
         "labor": [],
         "notes": "Годы выпуска, мощность, ГУР, охлаждающая и тормозная жидкости не вносил: в извлечённом тексте таблица неполная.",
         "sources": [
@@ -13123,6 +14918,16 @@ window.AUTO_DATA = {
             "title": "MANN W 7023 / CU 18 009 — применяемость, коды моторов, мощность (интернет, 22.12.2026)",
             "page": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/w7023_mann-filter.html",
             "note": "каталог"
+          },
+          {
+            "title": "mymotorlist.com — Hyundai G3LA (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/hyundai/g3la/",
+            "note": "справочник/обзор (EN), применяемость Picanto JA"
+          },
+          {
+            "title": "mymotorlist.com — Hyundai G4LA (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/hyundai/g4la/",
+            "note": "справочник/обзор (EN), применяемость Picanto JA, Rio YB"
           }
         ]
       }
@@ -13135,7 +14940,7 @@ window.AUTO_DATA = {
       "engine": "1.6 T-GDI / 1.6 MPI / 2.0 MPI",
       "engineCode": "1.6 T-GDI, 1.6 MPI, 2.0 MPI",
       "fuel": "Бензин",
-      "power": "",
+      "power": "123 л.с. / 1.6 MPI (G4FG); 150 л.с. / 2.0 MPI (G4NA); 200 л.с. / 1.6 T-GDI (G4FJ, DCT) — рынок РФ 2018–2022 (drom.ru)",
       "transmission": "",
       "sections": {
         "service": {
@@ -13319,6 +15124,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Kia Soul SK3 (рус.): шины и колёса (интернет, 22.12.2026)",
             "page": "https://ownersmanual.kia.com/full_webhelp/SK3/2022/ru_RU/topics/chapter9_6.html",
             "note": ""
+          },
+          {
+            "title": "drom.ru — Kia Soul SK3 2018–2022, модификации (рынок РФ) (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/kia/soul/g_2018_9405/",
+            "note": "каталог; мощности"
           }
         ]
       }
@@ -13432,7 +15242,13 @@ window.AUTO_DATA = {
           "note": "Nu 2.0 MPI (G4NA) — цепь, гидрокомпенсаторы; Gamma 1.6 T-GDI (G4FJ) — цепь, без гидрокомпенсаторов (mymotorlist.com). Для 1.6 T-GDI/2.4/2.0 T-GDI проверка зазоров на 90 000 км (руководство).",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Колёсные гайки",
+            "value": "107–127 (11–13 кгс·м)",
+            "note": "руководство по эксплуатации Optima 2020 (JF), раздел «Шины и диски»"
+          }
+        ],
         "adjust": [
           {
             "param": "Зазоры клапанов",
@@ -13647,7 +15463,44 @@ window.AUTO_DATA = {
           }
         ],
         "electric": [],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр (элемент)",
+            "oem": "26320-3LTA0",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia K900 2019–2020 (США), только 3.3 T-GDI (Lambda 2); для 3.8 GDI и 5.0 GDI не проверено — сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр (левый / правый)",
+            "oem": "28127-B1000 / 28128-B1000",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia K900 2019–2020 (США), только 3.3 T-GDI (Lambda 2); для 3.8 GDI и 5.0 GDI не проверено — сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-J5000",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia K900 2019–2020 (США), только 3.3 T-GDI (Lambda 2); для 3.8 GDI и 5.0 GDI не проверено — сверять по VIN"
+          },
+          {
+            "part": "Свечи зажигания (6 шт.)",
+            "oem": "18852-09070",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia K900 2019–2020 (США), только 3.3 T-GDI (Lambda 2); для 3.8 GDI и 5.0 GDI не проверено — сверять по VIN"
+          },
+          {
+            "part": "Колодки тормозные передние",
+            "oem": "58101-J6A20",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia K900 2019–2020 (США), только 3.3 T-GDI (Lambda 2); для 3.8 GDI и 5.0 GDI не проверено — сверять по VIN"
+          },
+          {
+            "part": "Колодки тормозные задние",
+            "oem": "58302-J6A00",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia K900 2019–2020 (США), только 3.3 T-GDI (Lambda 2); для 3.8 GDI и 5.0 GDI не проверено — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "G8BE: Нагар на впускных клапанах",
@@ -13687,6 +15540,11 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia G8BE — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/g8be/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "kiapartsnow.com — Kia K900 2019–2021, фильтры/свечи/колодки (интернет, 22.12.2026)",
+            "page": "https://www.kiapartsnow.com/oem-2021-kia-k900-oil_filter.html",
+            "note": "каталог OEM (США)"
           }
         ]
       }
@@ -14284,7 +16142,7 @@ window.AUTO_DATA = {
       "engine": "2.0 MPI / 2.4 GDI / 2.0 TCI",
       "engineCode": "2.0 MPI, 2.4 GDI, 2.0 TCI",
       "fuel": "Бензин",
-      "power": "",
+      "power": "150 л.с. / 2.0 MPI (G4NA); 184 л.с. / 2.4 GDI (G4KJ); 185 л.с. / 2.0 CRDi (D4HA) — рынок РФ, рестайлинг 2018–2022 (drom.ru)",
       "transmission": "",
       "sections": {
         "service": {
@@ -14522,6 +16380,11 @@ window.AUTO_DATA = {
             "title": "Kia Soul II с пробегом (мотор G4NA) (интернет, 22.12.2026)",
             "page": "https://www.kolesa.ru/article/kia-soul-ii-s-probegom-xorosie-prostye-motory-vecnaia-xodovaia-cast-i-ne-idealnye-roboty",
             "note": "обзор"
+          },
+          {
+            "title": "drom.ru — Kia Sportage QL 2018–2022, модификации (рынок РФ) (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/kia/sportage/g_2018_8385/",
+            "note": "каталог; мощности"
           }
         ]
       }
@@ -15080,8 +16943,39 @@ window.AUTO_DATA = {
             "note": "руководство (график ТО), wikimotors.ru, mymotorlist.com"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Kia Ceed CD (3-е поколение, 2018–н.в.)",
+            "src": "https://fuseandrelay.com/kia/ceed-3.html",
+            "note": "fuseandrelay.com, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Масляный фильтр (1.6 MPI/GDI Gamma, 1.4 CVVT)",
+            "oem": "26300-35530 / 26300-35531",
+            "analog": "WIX WL7512",
+            "note": "wixfilters.com, каталог фильтров: WL7512 — Cee'd JD: 1.4 G4FA, 1.6 G4FC, 1.6 GDI G4FD (05/12→); Cee'd CD: 1.6 G4FG (03/18→); OE-номера из кросс-листа WIX — сверять по VIN"
+          },
+          {
+            "part": "Масляный фильтр (Kappa: 1.0 T-GDI, 1.4 MPI, 1.0/1.2 MPI)",
+            "oem": "26300-02502 / 26300-03000 (также 26300-02503, 26300-03001)",
+            "analog": "WIX WL7520",
+            "note": "wixfilters.com, каталог фильтров: WL7520 — Cee'd CD: 1.0 T-GDI G3LC/G3LE, 1.4 G4LC (03/18→); OE-номера из кросс-листа WIX — сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-F2000",
+            "analog": "WIX WP2046",
+            "note": "wixfilters.com, каталог фильтров: WP2046 — Cee'd JD (05/12→) и Cee'd CD (03/18→), все моторы; OE-номера из кросс-листа WIX — сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "28113-F2000 / 28113-Q5000",
+            "analog": "WIX WA9873",
+            "note": "wixfilters.com, каталог фильтров: WA9873 — Cee'd CD: 1.0 T-GDI, 1.4 G4LC, 1.4 T-GDI, 1.6 G4FG, 1.6 T-GDI, 1.6 CRDi (03/18→); OE-номера из кросс-листа WIX — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "G4FG: Задиры цилиндров, рост расхода масла, стук",
@@ -15166,6 +17060,26 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia G3LC — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/g3lc/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "wixfilters.com — WL7512 (масляный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-ap/catalog/results/product.html/wl7512_wix.html",
+            "note": "каталог фильтров, применяемость"
+          },
+          {
+            "title": "wixfilters.com — WL7520 (масляный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-mea/catalog/results/product.html/wl7520_wix.html",
+            "note": "каталог фильтров, применяемость"
+          },
+          {
+            "title": "wixfilters.com — WP2046 (салонный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-ph/catalog/results/product.html/wp2046_wix.html",
+            "note": "каталог фильтров, применяемость"
+          },
+          {
+            "title": "wixfilters.com — WA9873 (воздушный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-eu/catalog/results/product.html/wa9873_wix.html",
+            "note": "каталог фильтров"
           }
         ]
       }
@@ -15648,7 +17562,43 @@ window.AUTO_DATA = {
             "note": "Rio IV YB: G3LC, G4LB, G4LC; mann-filter.com, каталог"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "1.4 MPI (G4LC): расход масла после ~150 тыс. км",
+            "cause": "Износ поршней и колец",
+            "check": "Замер расхода масла, компрессия (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.4 MPI (G4LC): шум цепи ГРМ",
+            "cause": "Растяжение цепи при агрессивной езде",
+            "check": "Проверка растяжения цепи / ошибки фаз (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.4 MPI (G4LC): вибрации, стук форсунок, ранний отказ помпы, подтёки масла и антифриза",
+            "cause": "Жалобы владельцев, причина не указана",
+            "check": "Осмотр опор, помпы, уплотнений (mymotorlist.com, форумы)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): перегрев, подтёки масла",
+            "cause": "Мотор не терпит перегрева; при грязных радиаторах дубеют прокладки и сальники",
+            "check": "Чистота радиаторов, осмотр уплотнений (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): растяжение тонкой цепи ГРМ к ~100 тыс. км",
+            "cause": "Очень агрессивная езда",
+            "check": "Шум цепи, проверка фаз (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): расход масла на 200–250 тыс. км",
+            "cause": "Деформация цилиндров в алюминиевом блоке open-deck",
+            "check": "Замер расхода, компрессия (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): отказ клапана продувки адсорбера, износ опор двигателя",
+            "cause": "Слабые узлы, причина не указана",
+            "check": "Диагностика EVAP, осмотр опор (mymotorlist.com)"
+          }
+        ],
         "labor": [],
         "notes": "Годы выпуска и мощность не вносил. Таблица внесена полностью, сверено по PDF 22.12.2026, по изображению страниц.",
         "sources": [
@@ -15686,6 +17636,16 @@ window.AUTO_DATA = {
             "title": "MANN W 7023 — применяемость, коды моторов (интернет, 22.12.2026)",
             "page": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/w7023_mann-filter.html",
             "note": "каталог"
+          },
+          {
+            "title": "mymotorlist.com — Hyundai G4LC (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/hyundai/g4lc/",
+            "note": "справочник/обзор (EN), применяемость Rio YB"
+          },
+          {
+            "title": "mymotorlist.com — Hyundai G4LA (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/hyundai/g4la/",
+            "note": "справочник/обзор (EN), применяемость Picanto JA, Rio YB"
           }
         ]
       }
@@ -15838,7 +17798,20 @@ window.AUTO_DATA = {
             "note": "fuse-box.info, схемы по руководству (EN)"
           }
         ],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр (Kappa: 1.0 T-GDI, 1.4 MPI, 1.0/1.2 MPI)",
+            "oem": "26300-02502 / 26300-03000 (также 26300-02503, 26300-03001)",
+            "analog": "WIX WL7520",
+            "note": "wixfilters.com, каталог фильтров: WL7520 — Picanto III JA: 1.0 MPI G3LA (11/18→), 1.0 T-GDi G3LC, 1.2 G4LA (03/17→); OE-номера из кросс-листа WIX — сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-G6000",
+            "analog": "WIX WP2192",
+            "note": "wixfilters.com, каталог фильтров: WP2192 — Picanto III JA 1.0 T-GDi G3LC и 1.2 G4LA (03/17→); 1.0 MPI в списке нет; OE-номера из кросс-листа WIX — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "G3LA: Шум и вибрации",
@@ -15898,6 +17871,16 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia G3LC — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/g3lc/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "wixfilters.com — WL7520 (масляный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-mea/catalog/results/product.html/wl7520_wix.html",
+            "note": "каталог фильтров, применяемость Picanto JA"
+          },
+          {
+            "title": "wixfilters.com — WP2192 (салонный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-au/catalog/results/product.html/wp2192_wix.html",
+            "note": "каталог фильтров, применяемость Picanto JA"
           }
         ]
       }
@@ -16592,7 +18575,44 @@ window.AUTO_DATA = {
           }
         ],
         "electric": [],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр (элемент)",
+            "oem": "26320-3LTA0",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia K900 2019–2020 (США), только 3.3 T-GDI (Lambda 2); для 3.8 GDI и 5.0 GDI не проверено — сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр (левый / правый)",
+            "oem": "28127-B1000 / 28128-B1000",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia K900 2019–2020 (США), только 3.3 T-GDI (Lambda 2); для 3.8 GDI и 5.0 GDI не проверено — сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-J5000",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia K900 2019–2020 (США), только 3.3 T-GDI (Lambda 2); для 3.8 GDI и 5.0 GDI не проверено — сверять по VIN"
+          },
+          {
+            "part": "Свечи зажигания (6 шт.)",
+            "oem": "18852-09070",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia K900 2019–2020 (США), только 3.3 T-GDI (Lambda 2); для 3.8 GDI и 5.0 GDI не проверено — сверять по VIN"
+          },
+          {
+            "part": "Колодки тормозные передние",
+            "oem": "58101-J6A20",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia K900 2019–2020 (США), только 3.3 T-GDI (Lambda 2); для 3.8 GDI и 5.0 GDI не проверено — сверять по VIN"
+          },
+          {
+            "part": "Колодки тормозные задние",
+            "oem": "58302-J6A00",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia K900 2019–2020 (США), только 3.3 T-GDI (Lambda 2); для 3.8 GDI и 5.0 GDI не проверено — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "G8BE: Нагар на впускных клапанах",
@@ -16632,6 +18652,11 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia G8BE — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/g8be/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "kiapartsnow.com — Kia K900 2019–2021, фильтры/свечи/колодки (интернет, 22.12.2026)",
+            "page": "https://www.kiapartsnow.com/oem-2021-kia-k900-oil_filter.html",
+            "note": "каталог OEM (США)"
           }
         ]
       }
@@ -16800,7 +18825,44 @@ window.AUTO_DATA = {
             "note": "fuse-box.info, схемы по руководству (EN)"
           }
         ],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр (элемент)",
+            "oem": "26320-3CAA0",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2017 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "28113-A9100",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2017 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-A9000",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2017 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Свечи зажигания",
+            "oem": "18846-11070",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2017 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Колодки тормозные передние",
+            "oem": "58101-A9A00 (заменён на 58101-A9A30)",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2017 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Колодки тормозные задние",
+            "oem": "58302-A9A00",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2017 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "D4HB: Металлическая стружка в топливе, отказ форсунок",
@@ -16855,6 +18917,11 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia D4HB — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/d4hb/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "kiapartsnow.com — 2017 Kia Sedona, фильтры/свечи/колодки (интернет, 22.12.2026)",
+            "page": "https://www.kiapartsnow.com/oem-2017-kia-sedona-oil_filter.html",
+            "note": "каталог OEM (США); соседние страницы air_filter, cabin_air_filter, spark_plug, brake_pad_set"
           }
         ]
       }
@@ -17114,7 +19181,32 @@ window.AUTO_DATA = {
             "note": "fuse-box.info, схемы по руководству (EN)"
           }
         ],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр (1.6 MPI/GDI Gamma, 1.4 CVVT)",
+            "oem": "26300-35530 / 26300-35531",
+            "analog": "WIX WL7512",
+            "note": "wixfilters.com, каталог фильтров: WL7512 — Cee'd JD: 1.4 G4FA, 1.6 G4FC, 1.6 GDI G4FD (05/12→); Cee'd CD: 1.6 G4FG (03/18→); OE-номера из кросс-листа WIX — сверять по VIN"
+          },
+          {
+            "part": "Масляный фильтр (Kappa: 1.0 T-GDI, 1.4 MPI, 1.0/1.2 MPI)",
+            "oem": "26300-02502 / 26300-03000 (также 26300-02503, 26300-03001)",
+            "analog": "WIX WL7520",
+            "note": "wixfilters.com, каталог фильтров: WL7520 — Cee'd JD: 1.0 T-GDI G3LC, 1.4 MPI G4LC (05/15→); OE-номера из кросс-листа WIX — сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-F2000",
+            "analog": "WIX WP2046",
+            "note": "wixfilters.com, каталог фильтров: WP2046 — Cee'd JD (05/12→) и Cee'd CD (03/18→), все моторы; OE-номера из кросс-листа WIX — сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр (1.6 T-GDI GT)",
+            "oem": "28113-A5800",
+            "analog": "WIX WA9762",
+            "note": "wixfilters.com, каталог фильтров: WA9762 — Cee'd JD 1.6 GT G4FJ (06/13→07/18) и 1.6 CRDi; для MPI/GDI не найден; OE-номера из кросс-листа WIX — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "G4FG: Задиры цилиндров, рост расхода масла, стук",
@@ -17209,6 +19301,26 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia G3LC — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/g3lc/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "wixfilters.com — WL7512 (масляный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-ap/catalog/results/product.html/wl7512_wix.html",
+            "note": "каталог фильтров, применяемость"
+          },
+          {
+            "title": "wixfilters.com — WL7520 (масляный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-mea/catalog/results/product.html/wl7520_wix.html",
+            "note": "каталог фильтров, применяемость"
+          },
+          {
+            "title": "wixfilters.com — WP2046 (салонный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-ph/catalog/results/product.html/wp2046_wix.html",
+            "note": "каталог фильтров, применяемость"
+          },
+          {
+            "title": "wixfilters.com — WA9762 (воздушный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-au/catalog/results/product.html/wa9762_wix.html",
+            "note": "каталог фильтров"
           }
         ]
       }
@@ -17993,7 +20105,7 @@ window.AUTO_DATA = {
       "engine": "2.0 MPI / 2.4 GDI",
       "engineCode": "2.0 MPI, 2.4 GDI",
       "fuel": "Бензин",
-      "power": "",
+      "power": "150 л.с. / 2.0 MPI (G4NA); 184 л.с. / 2.4 GDI (G4KJ) — рынок РФ (drom.ru)",
       "transmission": "",
       "sections": {
         "service": {
@@ -18190,6 +20302,11 @@ window.AUTO_DATA = {
             "title": "Kia Soul II с пробегом (мотор G4NA) (интернет, 22.12.2026)",
             "page": "https://www.kolesa.ru/article/kia-soul-ii-s-probegom-xorosie-prostye-motory-vecnaia-xodovaia-cast-i-ne-idealnye-roboty",
             "note": "обзор"
+          },
+          {
+            "title": "drom.ru — Kia Sportage QL 2018–2022, модификации (рынок РФ) (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/kia/sportage/g_2018_8385/",
+            "note": "каталог; мощности"
           }
         ]
       }
@@ -18530,7 +20647,20 @@ window.AUTO_DATA = {
             "note": "fuse-box.info, схемы по руководству (EN)"
           }
         ],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр (Kappa: 1.0 T-GDI, 1.4 MPI, 1.0/1.2 MPI)",
+            "oem": "26300-02502 / 26300-03000 (также 26300-02503, 26300-03001)",
+            "analog": "WIX WL7520",
+            "note": "wixfilters.com, каталог фильтров: WL7520 — Picanto III JA: 1.0 MPI G3LA (11/18→), 1.0 T-GDi G3LC, 1.2 G4LA (03/17→); OE-номера из кросс-листа WIX — сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-G6000",
+            "analog": "WIX WP2192",
+            "note": "wixfilters.com, каталог фильтров: WP2192 — Picanto III JA 1.0 T-GDi G3LC и 1.2 G4LA (03/17→); 1.0 MPI в списке нет; OE-номера из кросс-листа WIX — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "G3LA: Шум и вибрации",
@@ -18590,6 +20720,16 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia G3LC — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/g3lc/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "wixfilters.com — WL7520 (масляный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-mea/catalog/results/product.html/wl7520_wix.html",
+            "note": "каталог фильтров, применяемость Picanto JA"
+          },
+          {
+            "title": "wixfilters.com — WP2192 (салонный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-au/catalog/results/product.html/wp2192_wix.html",
+            "note": "каталог фильтров, применяемость Picanto JA"
           }
         ]
       }
@@ -19030,7 +21170,43 @@ window.AUTO_DATA = {
             "note": "Rio IV YB: G3LC, G4LB, G4LC; mann-filter.com, каталог"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "1.4 MPI (G4LC): расход масла после ~150 тыс. км",
+            "cause": "Износ поршней и колец",
+            "check": "Замер расхода масла, компрессия (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.4 MPI (G4LC): шум цепи ГРМ",
+            "cause": "Растяжение цепи при агрессивной езде",
+            "check": "Проверка растяжения цепи / ошибки фаз (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.4 MPI (G4LC): вибрации, стук форсунок, ранний отказ помпы, подтёки масла и антифриза",
+            "cause": "Жалобы владельцев, причина не указана",
+            "check": "Осмотр опор, помпы, уплотнений (mymotorlist.com, форумы)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): перегрев, подтёки масла",
+            "cause": "Мотор не терпит перегрева; при грязных радиаторах дубеют прокладки и сальники",
+            "check": "Чистота радиаторов, осмотр уплотнений (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): растяжение тонкой цепи ГРМ к ~100 тыс. км",
+            "cause": "Очень агрессивная езда",
+            "check": "Шум цепи, проверка фаз (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): расход масла на 200–250 тыс. км",
+            "cause": "Деформация цилиндров в алюминиевом блоке open-deck",
+            "check": "Замер расхода, компрессия (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): отказ клапана продувки адсорбера, износ опор двигателя",
+            "cause": "Слабые узлы, причина не указана",
+            "check": "Диагностика EVAP, осмотр опор (mymotorlist.com)"
+          }
+        ],
         "labor": [],
         "notes": "Значения совпадают с Rio 2019 по тексту. Годы выпуска и мощность не вносил; дизель не вносил (в тексте не разобран).",
         "sources": [
@@ -19063,6 +21239,16 @@ window.AUTO_DATA = {
             "title": "MANN W 7023 — применяемость, коды моторов (интернет, 22.12.2026)",
             "page": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/w7023_mann-filter.html",
             "note": "каталог"
+          },
+          {
+            "title": "mymotorlist.com — Hyundai G4LC (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/hyundai/g4lc/",
+            "note": "справочник/обзор (EN), применяемость Rio YB"
+          },
+          {
+            "title": "mymotorlist.com — Hyundai G4LA (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/hyundai/g4la/",
+            "note": "справочник/обзор (EN), применяемость Picanto JA, Rio YB"
           }
         ]
       }
@@ -19158,7 +21344,13 @@ window.AUTO_DATA = {
           "note": "Lambda II 3.3 MPI — цепь (в графике ТО замены нет, есть проверка клапанного зазора на 90 000 км — значит, без гидрокомпенсаторов); D4HB 2.2 CRDi — цепь, гидрокомпенсаторы, ресурс цепи около 200 тыс. км (mymotorlist.com).",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Колёсные гайки",
+            "value": "88–107 (9–11 кгс·м)",
+            "note": "руководство по эксплуатации Carnival 2018 (YP), стр. 8-09"
+          }
+        ],
         "adjust": [
           {
             "param": "Зазоры клапанов",
@@ -19173,7 +21365,44 @@ window.AUTO_DATA = {
             "note": "fuse-box.info, схемы по руководству (EN)"
           }
         ],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр (элемент)",
+            "oem": "26320-3CKB0",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2019 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "28113-A9100",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2019 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-A9000",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2019 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Свечи зажигания",
+            "oem": "18849-11070",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2019 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Колодки тормозные передние",
+            "oem": "58101-A9A00 (заменён на 58101-A9A30)",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2019 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          },
+          {
+            "part": "Колодки тормозные задние",
+            "oem": "58302-A9A00",
+            "analog": "",
+            "note": "kiapartsnow.com, каталог: Kia Sedona 2019 (США), 3.3 Lambda 2; применяемость к 3.3 MPI и дизелю R2.2 не проверена — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "D4HB: Металлическая стружка в топливе, отказ форсунок",
@@ -19223,6 +21452,11 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia D4HB — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/d4hb/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "kiapartsnow.com — 2019 Kia Sedona, фильтры/свечи/колодки (интернет, 22.12.2026)",
+            "page": "https://www.kiapartsnow.com/oem-2019-kia-sedona-oil_filter.html",
+            "note": "каталог OEM (США); соседние страницы air_filter, cabin_air_filter, spark_plug, brake_pad_set"
           }
         ]
       }
@@ -19470,7 +21704,26 @@ window.AUTO_DATA = {
             "note": "fuse-box.info, схемы по руководству (EN)"
           }
         ],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр (1.6 MPI/GDI Gamma, 1.4 CVVT)",
+            "oem": "26300-35530 / 26300-35531",
+            "analog": "WIX WL7512",
+            "note": "wixfilters.com, каталог фильтров: WL7512 — Cee'd JD: 1.4 G4FA, 1.6 G4FC, 1.6 GDI G4FD (05/12→); Cee'd CD: 1.6 G4FG (03/18→); OE-номера из кросс-листа WIX — сверять по VIN"
+          },
+          {
+            "part": "Масляный фильтр (Kappa: 1.0 T-GDI, 1.4 MPI, 1.0/1.2 MPI)",
+            "oem": "26300-02502 / 26300-03000 (также 26300-02503, 26300-03001)",
+            "analog": "WIX WL7520",
+            "note": "wixfilters.com, каталог фильтров: WL7520 — Cee'd JD: 1.0 T-GDI G3LC, 1.4 MPI G4LC (05/15→); OE-номера из кросс-листа WIX — сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-F2000",
+            "analog": "WIX WP2046",
+            "note": "wixfilters.com, каталог фильтров: WP2046 — Cee'd JD (05/12→) и Cee'd CD (03/18→), все моторы; OE-номера из кросс-листа WIX — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "G4FG: Задиры цилиндров, рост расхода масла, стук",
@@ -19565,6 +21818,21 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia G3LC — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/g3lc/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "wixfilters.com — WL7512 (масляный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-ap/catalog/results/product.html/wl7512_wix.html",
+            "note": "каталог фильтров, применяемость"
+          },
+          {
+            "title": "wixfilters.com — WL7520 (масляный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-mea/catalog/results/product.html/wl7520_wix.html",
+            "note": "каталог фильтров, применяемость"
+          },
+          {
+            "title": "wixfilters.com — WP2046 (салонный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-ph/catalog/results/product.html/wp2046_wix.html",
+            "note": "каталог фильтров, применяемость"
           }
         ]
       }
@@ -19816,8 +22084,39 @@ window.AUTO_DATA = {
             "note": "руководство (график ТО), wikimotors.ru, mymotorlist.com"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Kia Ceed CD (3-е поколение, 2018–н.в.)",
+            "src": "https://fuseandrelay.com/kia/ceed-3.html",
+            "note": "fuseandrelay.com, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Масляный фильтр (1.6 MPI/GDI Gamma, 1.4 CVVT)",
+            "oem": "26300-35530 / 26300-35531",
+            "analog": "WIX WL7512",
+            "note": "wixfilters.com, каталог фильтров: WL7512 — Cee'd JD: 1.4 G4FA, 1.6 G4FC, 1.6 GDI G4FD (05/12→); Cee'd CD: 1.6 G4FG (03/18→); OE-номера из кросс-листа WIX — сверять по VIN"
+          },
+          {
+            "part": "Масляный фильтр (Kappa: 1.0 T-GDI, 1.4 MPI, 1.0/1.2 MPI)",
+            "oem": "26300-02502 / 26300-03000 (также 26300-02503, 26300-03001)",
+            "analog": "WIX WL7520",
+            "note": "wixfilters.com, каталог фильтров: WL7520 — Cee'd CD: 1.0 T-GDI G3LC/G3LE, 1.4 G4LC (03/18→); OE-номера из кросс-листа WIX — сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-F2000",
+            "analog": "WIX WP2046",
+            "note": "wixfilters.com, каталог фильтров: WP2046 — Cee'd JD (05/12→) и Cee'd CD (03/18→), все моторы; OE-номера из кросс-листа WIX — сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "28113-F2000 / 28113-Q5000",
+            "analog": "WIX WA9873",
+            "note": "wixfilters.com, каталог фильтров: WA9873 — Cee'd CD: 1.0 T-GDI, 1.4 G4LC, 1.4 T-GDI, 1.6 G4FG, 1.6 T-GDI, 1.6 CRDi (03/18→); OE-номера из кросс-листа WIX — сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "G4FG: Задиры цилиндров, рост расхода масла, стук",
@@ -19902,6 +22201,26 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia G3LC — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/g3lc/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "wixfilters.com — WL7512 (масляный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-ap/catalog/results/product.html/wl7512_wix.html",
+            "note": "каталог фильтров, применяемость"
+          },
+          {
+            "title": "wixfilters.com — WL7520 (масляный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-mea/catalog/results/product.html/wl7520_wix.html",
+            "note": "каталог фильтров, применяемость"
+          },
+          {
+            "title": "wixfilters.com — WP2046 (салонный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-ph/catalog/results/product.html/wp2046_wix.html",
+            "note": "каталог фильтров, применяемость"
+          },
+          {
+            "title": "wixfilters.com — WA9873 (воздушный) (интернет, 22.12.2026)",
+            "page": "https://www.wixfilters.com/en-eu/catalog/results/product.html/wa9873_wix.html",
+            "note": "каталог фильтров"
           }
         ]
       }
@@ -20293,7 +22612,13 @@ window.AUTO_DATA = {
           "note": "Nu 2.0 MPI (G4NA) — цепь, гидрокомпенсаторы; Gamma 1.6 T-GDI (G4FJ) — цепь, без гидрокомпенсаторов (mymotorlist.com). Для 1.6 T-GDI/2.4/2.0 T-GDI проверка зазоров на 90 000 км (руководство).",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Колёсные гайки",
+            "value": "88–107 (9–11 кгс·м)",
+            "note": "руководство по эксплуатации Optima 2016 (JF), раздел «Шины и диски»"
+          }
+        ],
         "adjust": [
           {
             "param": "Зазоры клапанов",
@@ -20493,7 +22818,13 @@ window.AUTO_DATA = {
           "note": "Nu 2.0 MPI (G4NA) — цепь, гидрокомпенсаторы; Gamma 1.6 T-GDI (G4FJ) — цепь, без гидрокомпенсаторов (mymotorlist.com). Для 1.6 T-GDI/2.4/2.0 T-GDI проверка зазоров на 90 000 км (руководство).",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Колёсные гайки",
+            "value": "107–127 (11–13 кгс·м)",
+            "note": "руководство по эксплуатации Optima 2019 (JF), раздел «Шины и диски»"
+          }
+        ],
         "adjust": [
           {
             "param": "Зазоры клапанов",
@@ -20838,7 +23169,48 @@ window.AUTO_DATA = {
             "note": "mann-filter.com, каталог"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "1.0 MPI (G3LA): шумность и вибрации",
+            "cause": "Главная жалоба владельцев, причина не указана",
+            "check": "Осмотр опор двигателя (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.0 MPI (G3LA): подтёки масла",
+            "cause": "Твердеют прокладки от высокой температуры; мотор не терпит перегрева",
+            "check": "Осмотр уплотнений, чистота радиаторов (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.0 MPI (G3LA): растяжение цепи ГРМ к 100–120 тыс. км",
+            "cause": "Агрессивная езда",
+            "check": "Шум цепи, проверка фаз (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.0 MPI (G3LA): отказ клапана продувки адсорбера, износ опор",
+            "cause": "Слабые узлы",
+            "check": "Диагностика EVAP, осмотр опор (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): перегрев, подтёки масла",
+            "cause": "Мотор не терпит перегрева; при грязных радиаторах дубеют прокладки и сальники",
+            "check": "Чистота радиаторов, осмотр уплотнений (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): растяжение тонкой цепи ГРМ к ~100 тыс. км",
+            "cause": "Очень агрессивная езда",
+            "check": "Шум цепи, проверка фаз (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): расход масла на 200–250 тыс. км",
+            "cause": "Деформация цилиндров в алюминиевом блоке open-deck",
+            "check": "Замер расхода, компрессия (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): отказ клапана продувки адсорбера, износ опор двигателя",
+            "cause": "Слабые узлы, причина не указана",
+            "check": "Диагностика EVAP, осмотр опор (mymotorlist.com)"
+          }
+        ],
         "labor": [],
         "notes": "Годы выпуска, мощность и трансмиссии не вносил. Значения совпадают с Picanto 2022 по тексту.",
         "sources": [
@@ -20871,6 +23243,16 @@ window.AUTO_DATA = {
             "title": "MANN W 7023 / CU 18 009 — применяемость, коды моторов, мощность (интернет, 22.12.2026)",
             "page": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/w7023_mann-filter.html",
             "note": "каталог"
+          },
+          {
+            "title": "mymotorlist.com — Hyundai G3LA (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/hyundai/g3la/",
+            "note": "справочник/обзор (EN), применяемость Picanto JA"
+          },
+          {
+            "title": "mymotorlist.com — Hyundai G4LA (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/hyundai/g4la/",
+            "note": "справочник/обзор (EN), применяемость Picanto JA, Rio YB"
           }
         ]
       }
@@ -21114,7 +23496,43 @@ window.AUTO_DATA = {
             "note": "Rio IV YB: G3LC, G4LB, G4LC; mann-filter.com, каталог"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "1.4 MPI (G4LC): расход масла после ~150 тыс. км",
+            "cause": "Износ поршней и колец",
+            "check": "Замер расхода масла, компрессия (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.4 MPI (G4LC): шум цепи ГРМ",
+            "cause": "Растяжение цепи при агрессивной езде",
+            "check": "Проверка растяжения цепи / ошибки фаз (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.4 MPI (G4LC): вибрации, стук форсунок, ранний отказ помпы, подтёки масла и антифриза",
+            "cause": "Жалобы владельцев, причина не указана",
+            "check": "Осмотр опор, помпы, уплотнений (mymotorlist.com, форумы)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): перегрев, подтёки масла",
+            "cause": "Мотор не терпит перегрева; при грязных радиаторах дубеют прокладки и сальники",
+            "check": "Чистота радиаторов, осмотр уплотнений (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): растяжение тонкой цепи ГРМ к ~100 тыс. км",
+            "cause": "Очень агрессивная езда",
+            "check": "Шум цепи, проверка фаз (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): расход масла на 200–250 тыс. км",
+            "cause": "Деформация цилиндров в алюминиевом блоке open-deck",
+            "check": "Замер расхода, компрессия (mymotorlist.com)"
+          },
+          {
+            "symptom": "1.2 MPI (G4LA): отказ клапана продувки адсорбера, износ опор двигателя",
+            "cause": "Слабые узлы, причина не указана",
+            "check": "Диагностика EVAP, осмотр опор (mymotorlist.com)"
+          }
+        ],
         "labor": [],
         "notes": "Значения по объёмам в тексте разбиты по колонкам, сверить. Трансмиссии не вносил. Годы выпуска и мощность не вносил.",
         "sources": [
@@ -21147,6 +23565,16 @@ window.AUTO_DATA = {
             "title": "MANN W 7023 — применяемость, коды моторов (интернет, 22.12.2026)",
             "page": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/w7023_mann-filter.html",
             "note": "каталог"
+          },
+          {
+            "title": "mymotorlist.com — Hyundai G4LC (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/hyundai/g4lc/",
+            "note": "справочник/обзор (EN), применяемость Rio YB"
+          },
+          {
+            "title": "mymotorlist.com — Hyundai G4LA (интернет, 22.12.2026)",
+            "page": "https://mymotorlist.com/engines/hyundai/g4la/",
+            "note": "справочник/обзор (EN), применяемость Picanto JA, Rio YB"
           }
         ]
       }
@@ -21159,7 +23587,7 @@ window.AUTO_DATA = {
       "engine": "1.6 T-GDI / 1.6 MPI / 2.0 MPI",
       "engineCode": "1.6 T-GDI, 1.6 MPI, 2.0 MPI",
       "fuel": "Бензин",
-      "power": "",
+      "power": "123 л.с. / 1.6 MPI (G4FG); 150 л.с. / 2.0 MPI (G4NA); 200 л.с. / 1.6 T-GDI (G4FJ, DCT) — рынок РФ 2018–2022 (drom.ru)",
       "transmission": "МКПП",
       "sections": {
         "service": {
@@ -21349,6 +23777,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Kia Soul SK3 (рус.): шины и колёса (интернет, 22.12.2026)",
             "page": "https://ownersmanual.kia.com/full_webhelp/SK3/2022/ru_RU/topics/chapter9_6.html",
             "note": ""
+          },
+          {
+            "title": "drom.ru — Kia Soul SK3 2018–2022, модификации (рынок РФ) (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/kia/soul/g_2018_9405/",
+            "note": "каталог; мощности"
           }
         ]
       }
@@ -21924,7 +24357,26 @@ window.AUTO_DATA = {
             "note": "fuse-box.info, схемы по руководству (EN)"
           }
         ],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр",
+            "oem": "26300-02502 / 26300-02503 / 26300-03000 / 26300-03001",
+            "analog": "Filtron OP 595/2",
+            "note": "filtron.eu, каталог (OP 595/2): применяемость Cee'd II (JD) 1.4 MPI G4LC, с 05/15 (для 1.4 CVVT G4FA и 1.6 G4FC в этом каталоге не указан); сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "28113-3X000",
+            "analog": "Filtron AP 122/9",
+            "note": "filtron.eu, каталог: Cee'd II (JD) 1.4 CVVT G4FA, 1.4 MPI G4LC, 1.6 MPi G4FC, 1.6 GDI G4FD; сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-F2000 / 97133-1E100 / 97133-2H001",
+            "analog": "Filtron K 1314",
+            "note": "filtron.eu, каталог: Cee'd II (JD) все бензиновые 1.0–1.6, с 05/12; сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "G4FG: Задиры цилиндров, рост расхода масла, стук",
@@ -22014,6 +24466,21 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia G4FJ — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/g4fj/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "Filtron AP 122/9 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/ap122/9_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron K 1314 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/k1314_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron OP 595/2 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/op595/2_filtron.html",
+            "note": "каталог"
           }
         ]
       }
@@ -22788,7 +25255,13 @@ window.AUTO_DATA = {
           "note": "G4LE — цепь, гидрокомпенсаторы; замена цепи у части владельцев около 200 тыс. км (mymotorlist.com). Ремень гибридного стартер-генератора (HSG) — замена 105 000 км / 48 мес (руководство).",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Гайки крепления колёс",
+            "value": "108–127 (11–13 кгс·м)",
+            "note": "руководство по эксплуатации Kia Niro 2017 (DE), раздел «Если спустило колесо»"
+          }
+        ],
         "adjust": [
           {
             "param": "Зазоры клапанов",
@@ -23343,7 +25816,26 @@ window.AUTO_DATA = {
             "note": "fuse-box.info, схемы по руководству (EN)"
           }
         ],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр",
+            "oem": "26300-02502 / 26300-02503 / 26300-03000 / 26300-03001",
+            "analog": "Filtron OP 595/2",
+            "note": "filtron.eu, каталог (OP 595/2): применяемость Picanto II (TA) 1.0 G3LA, 1.2 G4LA, 05/11–03/17; сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "28113-04000 / 28113-1Y100",
+            "analog": "Filtron AP 122/5",
+            "note": "filtron.eu, каталог: Picanto II (TA) 1.0 G3LA, 1.2 G4LA, 2011–2017; сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-07010 / 97133-0X900",
+            "analog": "Filtron K 1287",
+            "note": "filtron.eu, каталог: Picanto II (TA) 1.0 G3LA, 1.2 G4LA, 2011–2017; сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "G3LA: Шум и вибрации",
@@ -23398,6 +25890,21 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia G4LA — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/g4la/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "Filtron OP 595/2 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/op595/2_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron AP 122/5 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/ap122/5_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron K 1287 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/k1287_filtron.html",
+            "note": "каталог"
           }
         ]
       }
@@ -23410,7 +25917,7 @@ window.AUTO_DATA = {
       "engine": "1.25 / 1.4 (с DPF)",
       "engineCode": "1.25, 1.4",
       "fuel": "Бензин",
-      "power": "",
+      "power": "84–85 л.с. / 1.25 (G4LA, Kappa); 109 л.с. / 1.4 (G4FA, Gamma) — Европа",
       "transmission": "",
       "sections": {
         "service": {
@@ -23526,8 +26033,53 @@ window.AUTO_DATA = {
             "note": "ownersmanual.kia.com, англ."
           }
         ],
-        "parts": [],
-        "faults": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр",
+            "oem": "26300-02502 / 26300-02503 / 26300-03000 / 26300-03001",
+            "analog": "Filtron OP 595/2",
+            "note": "filtron.eu, каталог (OP 595/2): применяемость Rio III (UB) 1.25 G4LA и 1.2 CVVT G4LA, 09/11–12/17; сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр (1.4 G4FA)",
+            "oem": "28113-B2000",
+            "analog": "Filtron AP 122/8",
+            "note": "filtron.eu, каталог: Rio III (UB) 1.4 G4FA, 1.6 G4FC, с 09/11; для 1.25 не указан; сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-2E210 / P8790-1F200",
+            "analog": "Filtron K 1232",
+            "note": "filtron.eu, каталог: Rio III (UB) 1.25 G4LA, 1.4 G4FA, 1.6 G4FC, с 09/11; сверять по VIN"
+          }
+        ],
+        "faults": [
+          {
+            "symptom": "Горят лампы ABS/ESP/TPMS, запах гари из моторного отсека",
+            "cause": "Короткое замыкание в гидроблоке ABS/ESP (отзывная кампания, ~2015–2017)",
+            "check": "У дилера по VIN — выполнена ли отзывная кампания (замена предохранителя блока ABS)"
+          },
+          {
+            "symptom": "Лампа ESP, откат назад при трогании на подъёме",
+            "cause": "Отказ ESP / системы помощи при трогании на подъёме",
+            "check": "Лампа ESP должна гаснуть; проверить удержание на подъёме; считать ошибки сканером"
+          },
+          {
+            "symptom": "Стук/скрип в районе торпедо и рулевой колонки на неровностях",
+            "cause": "Не указана",
+            "check": "Тест-драйв по плохой дороге с выключенной аудиосистемой"
+          },
+          {
+            "symptom": "Металлический шум цепи первые секунды после холодного пуска (80–150 тыс. км)",
+            "cause": "Растяжение цепи ГРМ, износ натяжителя; ускоряется при редкой замене масла (1.25 Kappa и 1.4 Gamma)",
+            "check": "Послушать холодный пуск, история замены масла"
+          },
+          {
+            "symptom": "Расход масла между ТО, сизый дым",
+            "cause": "1.4 Gamma — овализация цилиндров (особенно после перегрева); 1.25 Kappa — кольца, маслосъёмные колпачки или клапан вентиляции картера (после ~100 тыс. км)",
+            "check": "Уровень по щупу, дым из выхлопа, история перегрева"
+          }
+        ],
         "labor": [],
         "notes": "Трансмиссии и охлаждающая жидкость не вносил: в тексте не разобраны. Годы выпуска и мощность не вносил.",
         "sources": [
@@ -23545,6 +26097,31 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Kia Rio UB 2017 (en_GB): регламент ТО (интернет, 22.12.2026)",
             "page": "https://ownersmanual.kia.com/full_webhelp/UB/2017/en_GB/index.html",
             "note": ""
+          },
+          {
+            "title": "auto-data.net — Kia Rio III (UB) 2015: 1.2 (84 Hp) G4LA, 1.4 (109 Hp) G4FA (интернет, 22.12.2026)",
+            "page": "https://www.auto-data.net/en/kia-rio-iii-hatchback-ub-facelift-2015-1.4-109hp-23730",
+            "note": "мощность; справочник характеристик"
+          },
+          {
+            "title": "araclo.com — Kia Rio III (UB) хронические проблемы (интернет, 22.12.2026)",
+            "page": "https://www.araclo.com/vehicles/kia-rio/ub-makyajli/1-4-cvvt/kronik-sorunlar",
+            "note": "faults; сайт-агрегатор"
+          },
+          {
+            "title": "Filtron OP 595/2 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/op595/2_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron AP 122/8 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/ap122/8_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron K 1232 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/k1232_filtron.html",
+            "note": "каталог"
           }
         ]
       }
@@ -23782,7 +26359,43 @@ window.AUTO_DATA = {
             "note": "Rio IV YB: G3LC, G4LB, G4LC; mann-filter.com, каталог"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Горит лампа подушек безопасности",
+            "cause": "Неисправность блока управления SRS (отзывная кампания, авто 2017–2019)",
+            "check": "Лампа должна гаснуть через несколько секунд; у дилера по VIN — выполнен ли отзыв"
+          },
+          {
+            "symptom": "Детский замок задних дверей включён, но дверь открывается изнутри",
+            "cause": "Неисправность троса замка (отзывная кампания, 2017)",
+            "check": "Проверить замок; у дилера по VIN — замена троса"
+          },
+          {
+            "symptom": "Глухой стук спереди на неровностях, износ внутреннего края передних шин",
+            "cause": "Ранний износ стоек стабилизатора и верхних опор амортизаторов",
+            "check": "На подъёмнике проверить стойки стабилизатора и опоры; осмотреть шины"
+          },
+          {
+            "symptom": "Металлический стук со стороны турбины при сбросе газа/на низких оборотах, позже потеря мощности",
+            "cause": "Люфт привода (актуатора) клапана турбокомпрессора, 1.0 T-GDI",
+            "check": "На прогретом моторе несколько раз резко нажать и отпустить газ, слушать турбину"
+          },
+          {
+            "symptom": "Неровный ХХ, вялая реакция на газ, рост расхода (80–120 тыс. км)",
+            "cause": "Нагар на впускных клапанах (особенность непосредственного впрыска), 1.0 T-GDI",
+            "check": "Вибрации на ХХ после пуска, реакция при трогании"
+          },
+          {
+            "symptom": "Металлический шум цепи при холодном пуске (100–200 тыс. км)",
+            "cause": "Растяжение цепи ГРМ (1.2 Kappa)",
+            "check": "Послушать первые секунды холодного пуска"
+          },
+          {
+            "symptom": "Расход масла после ~100 тыс. км, сизый дым",
+            "cause": "Кольца, маслосъёмные колпачки или клапан вентиляции картера (1.2 Kappa)",
+            "check": "Уровень по щупу, дым из выхлопа"
+          }
+        ],
         "labor": [],
         "notes": "Трансмиссии и охлаждающая жидкость не вносил. Годы выпуска и мощность не вносил.",
         "sources": [
@@ -23815,6 +26428,11 @@ window.AUTO_DATA = {
             "title": "MANN W 7023 — применяемость, коды моторов (интернет, 22.12.2026)",
             "page": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/w7023_mann-filter.html",
             "note": "каталог"
+          },
+          {
+            "title": "araclo.com — Kia Rio IV (YB) хронические проблемы (1.2 MPI, 1.0 T-GDI) (интернет, 22.12.2026)",
+            "page": "https://www.araclo.com/vehicles/kia-rio/yb/1-2-mpi/kronik-sorunlar",
+            "note": "сайт-агрегатор; 1.0 T-GDI: https://www.araclo.com/vehicles/kia-rio/yb-makyajli/1-0-t-gdi/kronik-sorunlar"
           }
         ]
       }
@@ -24058,7 +26676,43 @@ window.AUTO_DATA = {
             "note": "Rio IV YB: G3LC, G4LB, G4LC; mann-filter.com, каталог"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Горит лампа подушек безопасности",
+            "cause": "Неисправность блока управления SRS (отзывная кампания, авто 2017–2019)",
+            "check": "Лампа должна гаснуть через несколько секунд; у дилера по VIN — выполнен ли отзыв"
+          },
+          {
+            "symptom": "Детский замок задних дверей включён, но дверь открывается изнутри",
+            "cause": "Неисправность троса замка (отзывная кампания, 2017)",
+            "check": "Проверить замок; у дилера по VIN — замена троса"
+          },
+          {
+            "symptom": "Глухой стук спереди на неровностях, износ внутреннего края передних шин",
+            "cause": "Ранний износ стоек стабилизатора и верхних опор амортизаторов",
+            "check": "На подъёмнике проверить стойки стабилизатора и опоры; осмотреть шины"
+          },
+          {
+            "symptom": "Металлический стук со стороны турбины при сбросе газа/на низких оборотах, позже потеря мощности",
+            "cause": "Люфт привода (актуатора) клапана турбокомпрессора, 1.0 T-GDI",
+            "check": "На прогретом моторе несколько раз резко нажать и отпустить газ, слушать турбину"
+          },
+          {
+            "symptom": "Неровный ХХ, вялая реакция на газ, рост расхода (80–120 тыс. км)",
+            "cause": "Нагар на впускных клапанах (особенность непосредственного впрыска), 1.0 T-GDI",
+            "check": "Вибрации на ХХ после пуска, реакция при трогании"
+          },
+          {
+            "symptom": "Металлический шум цепи при холодном пуске (100–200 тыс. км)",
+            "cause": "Растяжение цепи ГРМ (1.2 Kappa)",
+            "check": "Послушать первые секунды холодного пуска"
+          },
+          {
+            "symptom": "Расход масла после ~100 тыс. км, сизый дым",
+            "cause": "Кольца, маслосъёмные колпачки или клапан вентиляции картера (1.2 Kappa)",
+            "check": "Уровень по щупу, дым из выхлопа"
+          }
+        ],
         "labor": [],
         "notes": "Трансмиссии и охлаждающая жидкость не вносил. Годы выпуска и мощность не вносил.",
         "sources": [
@@ -24091,6 +26745,11 @@ window.AUTO_DATA = {
             "title": "MANN W 7023 — применяемость, коды моторов (интернет, 22.12.2026)",
             "page": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/w7023_mann-filter.html",
             "note": "каталог"
+          },
+          {
+            "title": "araclo.com — Kia Rio IV (YB) хронические проблемы (1.2 MPI, 1.0 T-GDI) (интернет, 22.12.2026)",
+            "page": "https://www.araclo.com/vehicles/kia-rio/yb/1-2-mpi/kronik-sorunlar",
+            "note": "сайт-агрегатор; 1.0 T-GDI: https://www.araclo.com/vehicles/kia-rio/yb-makyajli/1-0-t-gdi/kronik-sorunlar"
           }
         ]
       }
@@ -25373,7 +28032,13 @@ window.AUTO_DATA = {
           "note": "G3LA, G4LA, G3LC — цепь, гидрокомпенсаторы (mymotorlist.com); в графике ТО тем не менее указана проверка клапанного зазора на 90 000 км.",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Гайки крепления колёс",
+            "value": "108–127 (11–13 кгс·м)",
+            "note": "руководство по эксплуатации Kia Picanto 2017 (JA), раздел «Если спустило колесо»"
+          }
+        ],
         "adjust": [
           {
             "param": "Зазоры клапанов",
@@ -25388,7 +28053,20 @@ window.AUTO_DATA = {
             "note": "fuse-box.info, схемы по руководству (EN)"
           }
         ],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр",
+            "oem": "26300-02502 / 26300-02503 / 26300-03000 / 26300-03001",
+            "analog": "Filtron OP 595/2",
+            "note": "filtron.eu, каталог (OP 595/2): применяемость Picanto III (JA) 1.0 G3LA, 1.0 T-GDi G3LC, 1.2 G4LA, с 03/17; сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-G6000",
+            "analog": "Filtron K 1420 (угольный K 1420A)",
+            "note": "filtron.eu, каталог: Picanto III (JA) 1.0 G3LA, 1.0 T-GDi G3LC, 1.2 G4LA/G4LF, с 03/17; сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "G3LA: Шум и вибрации",
@@ -25448,6 +28126,16 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia G3LC — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/g3lc/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "Filtron OP 595/2 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/op595/2_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron K 1420 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/k1420_filtron.html",
+            "note": "каталог"
           }
         ]
       }
@@ -25984,7 +28672,26 @@ window.AUTO_DATA = {
             "note": "fuse-box.info, схемы по руководству (EN)"
           }
         ],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр",
+            "oem": "26300-02502 / 26300-02503 / 26300-03000 / 26300-03001",
+            "analog": "Filtron OP 595/2",
+            "note": "filtron.eu, каталог (OP 595/2): применяемость Picanto II (TA) 1.0 G3LA, 1.2 G4LA, 05/11–03/17; сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "28113-04000 / 28113-1Y100",
+            "analog": "Filtron AP 122/5",
+            "note": "filtron.eu, каталог: Picanto II (TA) 1.0 G3LA, 1.2 G4LA, 2011–2017; сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-07010 / 97133-0X900",
+            "analog": "Filtron K 1287",
+            "note": "filtron.eu, каталог: Picanto II (TA) 1.0 G3LA, 1.2 G4LA, 2011–2017; сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "G3LA: Шум и вибрации",
@@ -26039,6 +28746,21 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia G4LA — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/g4la/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "Filtron OP 595/2 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/op595/2_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron AP 122/5 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/ap122/5_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron K 1287 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/k1287_filtron.html",
+            "note": "каталог"
           }
         ]
       }
@@ -26303,7 +29025,23 @@ window.AUTO_DATA = {
             "note": "mann-filter.com, каталог"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Неверная высота ближнего света, замечания на техосмотре",
+            "cause": "Регулировка фар / дефекты передней оптики",
+            "check": "Проверить светотеневую границу обеих фар у стены"
+          },
+          {
+            "symptom": "Металлический шум цепи дольше нескольких секунд после холодного пуска (100–150 тыс. км)",
+            "cause": "Износ цепи ГРМ и натяжителя (1.0 Kappa MPI)",
+            "check": "Холодный пуск; при продолжающемся шуме — проверить цепь"
+          },
+          {
+            "symptom": "Следы масла под двигателем",
+            "cause": "Течь моторного масла (стык двигателя и КПП, поддон)",
+            "check": "Осмотреть стык двигатель–КПП и поддон"
+          }
+        ],
         "labor": [],
         "notes": "Значения совпадают с Picanto 2019. Трансмиссии не вносил. Годы выпуска и мощность не вносил.",
         "sources": [
@@ -26336,6 +29074,11 @@ window.AUTO_DATA = {
             "title": "MANN W 7023 / CU 18 009 — применяемость, коды моторов, мощность (интернет, 22.12.2026)",
             "page": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/w7023_mann-filter.html",
             "note": "каталог"
+          },
+          {
+            "title": "araclo.com — Kia Picanto JA 1.0 MPI хронические проблемы (интернет, 22.12.2026)",
+            "page": "https://www.araclo.com/vehicles/kia-picanto/ja/1-0-mpi/kronik-sorunlar",
+            "note": "сайт-агрегатор"
           }
         ]
       }
@@ -26348,7 +29091,7 @@ window.AUTO_DATA = {
       "engine": "1.25 / 1.4",
       "engineCode": "1.25, 1.4",
       "fuel": "Бензин",
-      "power": "",
+      "power": "84–85 л.с. / 1.25 (G4LA, Kappa); 109 л.с. / 1.4 (G4FA, Gamma) — Европа",
       "transmission": "",
       "sections": {
         "service": {
@@ -26458,8 +29201,53 @@ window.AUTO_DATA = {
             "note": "ownersmanual.kia.com, англ."
           }
         ],
-        "parts": [],
-        "faults": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр",
+            "oem": "26300-02502 / 26300-02503 / 26300-03000 / 26300-03001",
+            "analog": "Filtron OP 595/2",
+            "note": "filtron.eu, каталог (OP 595/2): применяемость Rio III (UB) 1.25 G4LA и 1.2 CVVT G4LA, 09/11–12/17; сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр (1.4 G4FA)",
+            "oem": "28113-B2000",
+            "analog": "Filtron AP 122/8",
+            "note": "filtron.eu, каталог: Rio III (UB) 1.4 G4FA, 1.6 G4FC, с 09/11; для 1.25 не указан; сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-2E210 / P8790-1F200",
+            "analog": "Filtron K 1232",
+            "note": "filtron.eu, каталог: Rio III (UB) 1.25 G4LA, 1.4 G4FA, 1.6 G4FC, с 09/11; сверять по VIN"
+          }
+        ],
+        "faults": [
+          {
+            "symptom": "Горят лампы ABS/ESP/TPMS, запах гари из моторного отсека",
+            "cause": "Короткое замыкание в гидроблоке ABS/ESP (отзывная кампания, ~2015–2017)",
+            "check": "У дилера по VIN — выполнена ли отзывная кампания (замена предохранителя блока ABS)"
+          },
+          {
+            "symptom": "Лампа ESP, откат назад при трогании на подъёме",
+            "cause": "Отказ ESP / системы помощи при трогании на подъёме",
+            "check": "Лампа ESP должна гаснуть; проверить удержание на подъёме; считать ошибки сканером"
+          },
+          {
+            "symptom": "Стук/скрип в районе торпедо и рулевой колонки на неровностях",
+            "cause": "Не указана",
+            "check": "Тест-драйв по плохой дороге с выключенной аудиосистемой"
+          },
+          {
+            "symptom": "Металлический шум цепи первые секунды после холодного пуска (80–150 тыс. км)",
+            "cause": "Растяжение цепи ГРМ, износ натяжителя; ускоряется при редкой замене масла (1.25 Kappa и 1.4 Gamma)",
+            "check": "Послушать холодный пуск, история замены масла"
+          },
+          {
+            "symptom": "Расход масла между ТО, сизый дым",
+            "cause": "1.4 Gamma — овализация цилиндров (особенно после перегрева); 1.25 Kappa — кольца, маслосъёмные колпачки или клапан вентиляции картера (после ~100 тыс. км)",
+            "check": "Уровень по щупу, дым из выхлопа, история перегрева"
+          }
+        ],
         "labor": [],
         "notes": "Таблица в тексте обрывается: 1.4 и трансмиссии не вносились. Годы выпуска и мощность не вносил.",
         "sources": [
@@ -26477,6 +29265,31 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Kia Rio UB 2017 (en_GB): регламент ТО (интернет, 22.12.2026)",
             "page": "https://ownersmanual.kia.com/full_webhelp/UB/2017/en_GB/index.html",
             "note": ""
+          },
+          {
+            "title": "auto-data.net — Kia Rio III (UB) 2015: 1.2 (84 Hp) G4LA, 1.4 (109 Hp) G4FA (интернет, 22.12.2026)",
+            "page": "https://www.auto-data.net/en/kia-rio-iii-hatchback-ub-facelift-2015-1.4-109hp-23730",
+            "note": "мощность; справочник характеристик"
+          },
+          {
+            "title": "araclo.com — Kia Rio III (UB) хронические проблемы (интернет, 22.12.2026)",
+            "page": "https://www.araclo.com/vehicles/kia-rio/ub-makyajli/1-4-cvvt/kronik-sorunlar",
+            "note": "faults; сайт-агрегатор"
+          },
+          {
+            "title": "Filtron OP 595/2 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/op595/2_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron AP 122/8 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/ap122/8_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron K 1232 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/k1232_filtron.html",
+            "note": "каталог"
           }
         ]
       }
@@ -26489,7 +29302,7 @@ window.AUTO_DATA = {
       "engine": "1.25 / 1.4",
       "engineCode": "1.25, 1.4",
       "fuel": "Бензин",
-      "power": "",
+      "power": "84–85 л.с. / 1.25 (G4LA, Kappa); 109 л.с. / 1.4 (G4FA, Gamma) — Европа",
       "transmission": "",
       "sections": {
         "service": {
@@ -26599,8 +29412,53 @@ window.AUTO_DATA = {
             "note": "ownersmanual.kia.com, англ."
           }
         ],
-        "parts": [],
-        "faults": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр",
+            "oem": "26300-02502 / 26300-02503 / 26300-03000 / 26300-03001",
+            "analog": "Filtron OP 595/2",
+            "note": "filtron.eu, каталог (OP 595/2): применяемость Rio III (UB) 1.25 G4LA и 1.2 CVVT G4LA, 09/11–12/17; сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр (1.4 G4FA)",
+            "oem": "28113-B2000",
+            "analog": "Filtron AP 122/8",
+            "note": "filtron.eu, каталог: Rio III (UB) 1.4 G4FA, 1.6 G4FC, с 09/11; для 1.25 не указан; сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-2E210 / P8790-1F200",
+            "analog": "Filtron K 1232",
+            "note": "filtron.eu, каталог: Rio III (UB) 1.25 G4LA, 1.4 G4FA, 1.6 G4FC, с 09/11; сверять по VIN"
+          }
+        ],
+        "faults": [
+          {
+            "symptom": "Горят лампы ABS/ESP/TPMS, запах гари из моторного отсека",
+            "cause": "Короткое замыкание в гидроблоке ABS/ESP (отзывная кампания, ~2015–2017)",
+            "check": "У дилера по VIN — выполнена ли отзывная кампания (замена предохранителя блока ABS)"
+          },
+          {
+            "symptom": "Лампа ESP, откат назад при трогании на подъёме",
+            "cause": "Отказ ESP / системы помощи при трогании на подъёме",
+            "check": "Лампа ESP должна гаснуть; проверить удержание на подъёме; считать ошибки сканером"
+          },
+          {
+            "symptom": "Стук/скрип в районе торпедо и рулевой колонки на неровностях",
+            "cause": "Не указана",
+            "check": "Тест-драйв по плохой дороге с выключенной аудиосистемой"
+          },
+          {
+            "symptom": "Металлический шум цепи первые секунды после холодного пуска (80–150 тыс. км)",
+            "cause": "Растяжение цепи ГРМ, износ натяжителя; ускоряется при редкой замене масла (1.25 Kappa и 1.4 Gamma)",
+            "check": "Послушать холодный пуск, история замены масла"
+          },
+          {
+            "symptom": "Расход масла между ТО, сизый дым",
+            "cause": "1.4 Gamma — овализация цилиндров (особенно после перегрева); 1.25 Kappa — кольца, маслосъёмные колпачки или клапан вентиляции картера (после ~100 тыс. км)",
+            "check": "Уровень по щупу, дым из выхлопа, история перегрева"
+          }
+        ],
         "labor": [],
         "notes": "Таблица в тексте обрывается: 1.4 и трансмиссии не вносились. Значения совпадают с Rio 2016 (UB). Годы выпуска и мощность не вносил.",
         "sources": [
@@ -26618,6 +29476,31 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Kia Rio UB 2017 (en_GB): регламент ТО (интернет, 22.12.2026)",
             "page": "https://ownersmanual.kia.com/full_webhelp/UB/2017/en_GB/index.html",
             "note": ""
+          },
+          {
+            "title": "auto-data.net — Kia Rio III (UB) 2015: 1.2 (84 Hp) G4LA, 1.4 (109 Hp) G4FA (интернет, 22.12.2026)",
+            "page": "https://www.auto-data.net/en/kia-rio-iii-hatchback-ub-facelift-2015-1.4-109hp-23730",
+            "note": "мощность; справочник характеристик"
+          },
+          {
+            "title": "araclo.com — Kia Rio III (UB) хронические проблемы (интернет, 22.12.2026)",
+            "page": "https://www.araclo.com/vehicles/kia-rio/ub-makyajli/1-4-cvvt/kronik-sorunlar",
+            "note": "faults; сайт-агрегатор"
+          },
+          {
+            "title": "Filtron OP 595/2 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/op595/2_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron AP 122/8 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/ap122/8_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron K 1232 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/k1232_filtron.html",
+            "note": "каталог"
           }
         ]
       }
@@ -27251,7 +30134,7 @@ window.AUTO_DATA = {
       "engine": "2.0 MPI / 2.4 GDI / дизель 2.0 TCI",
       "engineCode": "2.0 MPI, 2.4 GDI, 2.0 TCI",
       "fuel": "Бензин",
-      "power": "",
+      "power": "150 л.с. / 2.0 бензин (G4NA); 185 л.с. / 2.0 CRDi дизель; 177 л.с. / 1.6 T-GDI (рынок РФ, drom.ru); 2.4 GDI для РФ в каталоге drom не указан",
       "transmission": "",
       "sections": {
         "service": {
@@ -27484,6 +30367,11 @@ window.AUTO_DATA = {
             "title": "Kia Soul II с пробегом (мотор G4NA) (интернет, 22.12.2026)",
             "page": "https://www.kolesa.ru/article/kia-soul-ii-s-probegom-xorosie-prostye-motory-vecnaia-xodovaia-cast-i-ne-idealnye-roboty",
             "note": "обзор"
+          },
+          {
+            "title": "drom.ru — Kia Sportage QL (03.2016–01.2019), комплектации и характеристики (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/kia/sportage/g_2016_3817/",
+            "note": "каталог характеристик"
           }
         ]
       }
@@ -27496,7 +30384,7 @@ window.AUTO_DATA = {
       "engine": "2.0 MPI / 2.4 GDI / дизель 2.0 TCI",
       "engineCode": "2.0 MPI, 2.4 GDI, 2.0 TCI",
       "fuel": "Бензин",
-      "power": "",
+      "power": "150 л.с. / 2.0 бензин (G4NA); 185 л.с. / 2.0 CRDi дизель; 177 л.с. / 1.6 T-GDI (рынок РФ, drom.ru); 2.4 GDI для РФ в каталоге drom не указан",
       "transmission": "",
       "sections": {
         "service": {
@@ -27711,6 +30599,11 @@ window.AUTO_DATA = {
             "title": "Kia Soul II с пробегом (мотор G4NA) (интернет, 22.12.2026)",
             "page": "https://www.kolesa.ru/article/kia-soul-ii-s-probegom-xorosie-prostye-motory-vecnaia-xodovaia-cast-i-ne-idealnye-roboty",
             "note": "обзор"
+          },
+          {
+            "title": "drom.ru — Kia Sportage QL (03.2016–01.2019), комплектации и характеристики (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/kia/sportage/g_2016_3817/",
+            "note": "каталог характеристик"
           }
         ]
       }
@@ -28151,9 +31044,49 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации Ceed 2025"
           }
         ],
-        "adjust": [],
-        "electric": [],
-        "parts": [],
+        "adjust": [
+          {
+            "param": "Давление в шинах 5-дв./универсал (нормальная нагрузка, перед / зад)",
+            "value": "195/65R15 и 205/55R16, 225/45R17: 2,2 / 2,2 бар (220 кПа); 225/40R18: 2,4 / 2,4 бар",
+            "note": "руководство Kia Ceed 2025 (CD), стр. 9-9 (PDF 717)"
+          },
+          {
+            "param": "Давление в шинах 5-дв./универсал (макс. нагрузка, перед / зад)",
+            "value": "195/65R15: 2,35 / 2,5 бар; 205/55R16, 225/45R17, 225/40R18: 2,35–2,5 / 2,75 бар",
+            "note": "руководство Kia Ceed 2025, стр. 9-9; для скорости >160 км/ч — 2,75 бар"
+          },
+          {
+            "param": "Давление в шинах кроссовер (XCeed): нормальная нагрузка",
+            "value": "205/60R16: 2,5 / 2,5 бар; 235/45R18: 2,3 / 2,3 бар",
+            "note": "руководство Kia Ceed 2025, стр. 9-10"
+          },
+          {
+            "param": "Давление в компактном запасном колесе",
+            "value": "4,2 бар (420 кПа)",
+            "note": "руководство Kia Ceed 2025, стр. 9-9"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Предохранители и реле Kia Ceed CD (3-е поколение, 2018–н.в.)",
+            "src": "https://fuseandrelay.com/kia/ceed-3.html",
+            "note": "fuseandrelay.com, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Масляный фильтр",
+            "oem": "26300-02502 / 26300-02503 / 26300-03000 / 26300-03001",
+            "analog": "Filtron OP 595/2",
+            "note": "filtron.eu, каталог (OP 595/2): применяемость Cee'd III (CD) 1.0 T-GDI G3LC/G3LE/G3LF, 1.4 G4LC; для 1.5 T-GDi и 1.6 MPI не указан; сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "97133-F2000 / 97133-1E100 / 97133-2H001",
+            "analog": "Filtron K 1314",
+            "note": "filtron.eu, каталог: Cee'd III (CD) 1.0 T-GDI, 1.5 T-GDI G4LH, 1.6 G4FG; сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "G4LH: Шум/вибрации",
@@ -28198,6 +31131,16 @@ window.AUTO_DATA = {
             "title": "Engine Hyundai-Kia G4LH — mymotorlist (интернет, 22.12.2026)",
             "page": "https://mymotorlist.com/engines/kia/g4lh/",
             "note": "справочник/обзор (EN)"
+          },
+          {
+            "title": "Filtron K 1314 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/k1314_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron OP 595/2 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/op595/2_filtron.html",
+            "note": "каталог"
           }
         ]
       }
@@ -28394,7 +31337,13 @@ window.AUTO_DATA = {
             "note": "verticalauto.ru (статья дилера, моторы Гранты/Весты)"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Лада Приора",
+            "src": "https://predohraniteli.info/view-lada-priora",
+            "note": "predohraniteli.info, справочный сайт; страница открыта 22.12.2026; блоки разных лет/климата — выбирать по году"
+          }
+        ],
         "parts": [
           {
             "part": "Воздушный фильтр",
@@ -28666,7 +31615,13 @@ window.AUTO_DATA = {
             "note": "motorist.expert, обзор; значения зазоров в мм в открытых источниках не нашёл"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Лада Ларгус",
+            "src": "https://predohraniteli.info/view-opisanie-predohraniteley-lada-largus",
+            "note": "predohraniteli.info, справочный сайт; страница открыта 22.12.2026; несколько вариантов моторного блока; рестайлинг 2021 сверять с крышкой"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -28997,7 +31952,13 @@ window.AUTO_DATA = {
             "note": "motorist.expert, обзор; значения в мм не нашёл"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Lada XRAY",
+            "src": "https://predohraniteli.info/view-lada-xray",
+            "note": "predohraniteli.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -29123,11 +32084,96 @@ window.AUTO_DATA = {
       "engine": "SQRE4T15C / 626DHA / 730DHE",
       "engineCode": "SQRE4T15C",
       "fuel": "Бензин",
-      "power": "",
+      "power": "108 кВт (SQRE4T15C), 210 Н·м",
       "transmission": "DCT / ... (см. таблицу)",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276; тяжёлые условия — чаще"
+            },
+            {
+              "item": "Воздушный фильтр (воздухоочиститель)",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Салонный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Топливный фильтр",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276; внешний (если есть); встроенный в насос — необслуживаемый"
+            },
+            {
+              "item": "Свечи зажигания",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Охлаждающая жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Рабочая жидкость КПП (626DHA / 730DHE)",
+              "km": "60000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Масло раздаточной коробки",
+              "km": "50000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Масло заднего дифференциала",
+              "km": "50000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Цепь ГРМ",
+              "km": "",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276; обслуживание не требуется (кроме неисправности)"
+            },
+            {
+              "item": "Фильтр адсорбера (для некоторых исполнений)",
+              "km": "60000",
+              "months": "36",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Очистка дроссельной заслонки",
+              "km": "15000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276; рекомендация"
+            },
+            {
+              "item": "Проверка углов установки колёс",
+              "km": "20000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            }
+          ],
           "fluids": [
             {
               "name": "Моторное масло (SQRE4T15C)",
@@ -29181,10 +32227,89 @@ window.AUTO_DATA = {
           "note": "ACTECO SQRE4T15C / SQRF4J16 / SQRF4J20: цепной привод ГРМ с автоматическим натяжителем (favorit-motors.ru, обзор моторов Chery; avtogermes.ru). SQRE4T15C — гидрокомпенсаторы, по выдаче поиска (autohints/carsart).",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
-        "electric": [],
-        "parts": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "180 ± 18 (M14); малоразмерная запаска 110 ± 10",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8 «Диски колёс и шины»"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "220 / 220 кПа; запаска малоразмерная 420 кПа",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8; холодные шины, снаряжённый автомобиль"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-25′ ± 45′",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "4°14′ ± 60′",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Поперечный наклон оси поворота",
+            "value": "11°30′ ± 60′",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "5′ ± 3′ (одна сторона)",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Задние колёса (многорычажная): развал / схождение",
+            "value": "-42′ ± 30′ / 5′ ± 5′ (одна сторона)",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Задние колёса (балка): развал / схождение",
+            "value": "-1°20′ ± 30′ / 0°10′ ± 20′ (одна сторона)",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8 «Углы установки колёс»"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Omoda C5 — предохранители и реле",
+            "src": "https://fuseandrelay.com/other/omoda-c5.html",
+            "note": "fuseandrelay.com, схемы блоков предохранителей и реле; выпуск 2022–2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Салонный фильтр",
+            "oem": "T21-8107011 (у Masuma T21-8107011-A) / 301000772AA",
+            "analog": "Masuma MC-C0268; Japanparts FAA-DR01",
+            "note": "masuma.parts (Omoda C5 1.5T CVT с 10.2022, 1.6T AWD с 03.2023), japanparts.eu каталог Omoda/Jaecoo; каталог; сверять по VIN"
+          },
+          {
+            "part": "Тормозные колодки передние",
+            "oem": "T15-3501080 / 3370100084",
+            "analog": "Japanparts PA-0163AF",
+            "note": "каталог Japanparts Omoda/Jaecoo (OMODA C5, передняя ось); сверять по VIN"
+          },
+          {
+            "part": "Тормозные колодки задние",
+            "oem": "3370200159",
+            "analog": "Japanparts PP-0023AF",
+            "note": "каталог Japanparts Omoda/Jaecoo (OMODA C5, задняя ось); сверять по VIN"
+          },
+          {
+            "part": "Масляный фильтр",
+            "oem": "",
+            "analog": "Japanparts FO-279JM",
+            "note": "каталог Japanparts Omoda/Jaecoo (OMODA C5, мотор не указан); у Japanparts наружный D 76,5 мм, а фильтр мотора F4J16 (Masuma MFC-C014) — 56×127 мм: размеры расходятся, сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "",
+            "analog": "Japanparts FA-0321JM",
+            "note": "каталог Japanparts Omoda/Jaecoo (OMODA C5, мотор не указан); сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Подтёки масла/антифриза",
@@ -29209,6 +32334,21 @@ window.AUTO_DATA = {
             "title": "Обзор двигателей Chery Tiggo — Favorit Motors (интернет, 22.12.2026)",
             "page": "https://favorit-motors.ru/articles/dvigateli-avtomobiley/obzor-dvigateley-chery-tiggo-kakoy-vybrat/",
             "note": "сервис/дилер"
+          },
+          {
+            "title": "Masuma MC-C0268 — салонный фильтр Omoda C5 (интернет, 22.12.2026)",
+            "page": "https://masuma.parts/product/cabin-air-filter-masuma-mc-c0268-75778/",
+            "note": "каталог"
+          },
+          {
+            "title": "Japanparts — каталог Omoda/Jaecoo (PDF) (интернет, 22.12.2026)",
+            "page": "https://japanparts.it/media/5f5dhjsk/omoda-jaecoo-japan-eng.pdf",
+            "note": "каталог"
+          },
+          {
+            "title": "Руководство по эксплуатации Omoda C5 New Generation — разд. 8 «Технические характеристики двигателя» (интернет, 22.12.2026)",
+            "page": "",
+            "note": "текст совпадает с руководством Omoda C5"
           }
         ]
       }
@@ -29217,7 +32357,7 @@ window.AUTO_DATA = {
       "id": "omoda-c5",
       "make": "Omoda",
       "model": "C5",
-      "years": "",
+      "years": "2022–н.в.",
       "engine": "SQRE4T15C / 626DHA / 730DHE",
       "engineCode": "SQRE4T15C",
       "fuel": "Бензин",
@@ -29225,7 +32365,92 @@ window.AUTO_DATA = {
       "transmission": "DCT / ... (см. таблицу)",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276; тяжёлые условия — чаще"
+            },
+            {
+              "item": "Воздушный фильтр (воздухоочиститель)",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Салонный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Топливный фильтр",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276; внешний (если есть); встроенный в насос — необслуживаемый"
+            },
+            {
+              "item": "Свечи зажигания",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Охлаждающая жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Рабочая жидкость КПП (626DHA / 730DHE)",
+              "km": "60000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Масло раздаточной коробки",
+              "km": "50000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Масло заднего дифференциала",
+              "km": "50000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Цепь ГРМ",
+              "km": "",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276; обслуживание не требуется (кроме неисправности)"
+            },
+            {
+              "item": "Фильтр адсорбера (для некоторых исполнений)",
+              "km": "60000",
+              "months": "36",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            },
+            {
+              "item": "Очистка дроссельной заслонки",
+              "km": "15000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276; рекомендация"
+            },
+            {
+              "item": "Проверка углов установки колёс",
+              "km": "20000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C5, разд. 7 «Регламент ТО», стр. 273–276"
+            }
+          ],
           "fluids": [
             {
               "name": "Моторное масло (SQRE4T15C)",
@@ -29279,10 +32504,89 @@ window.AUTO_DATA = {
           "note": "ACTECO SQRE4T15C / SQRF4J16 / SQRF4J20: цепной привод ГРМ с автоматическим натяжителем (favorit-motors.ru, обзор моторов Chery; avtogermes.ru). SQRE4T15C — гидрокомпенсаторы, по выдаче поиска (autohints/carsart).",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
-        "electric": [],
-        "parts": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "180 ± 18 (M14); малоразмерная запаска 110 ± 10",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8 «Диски колёс и шины»"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "220 / 220 кПа; запаска малоразмерная 420 кПа",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8; холодные шины, снаряжённый автомобиль"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-25′ ± 45′",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "4°14′ ± 60′",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Поперечный наклон оси поворота",
+            "value": "11°30′ ± 60′",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "5′ ± 3′ (одна сторона)",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Задние колёса (многорычажная): развал / схождение",
+            "value": "-42′ ± 30′ / 5′ ± 5′ (одна сторона)",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Задние колёса (балка): развал / схождение",
+            "value": "-1°20′ ± 30′ / 0°10′ ± 20′ (одна сторона)",
+            "note": "руководство по эксплуатации Omoda C5, разд. 8 «Углы установки колёс»"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Omoda C5 — предохранители и реле",
+            "src": "https://fuseandrelay.com/other/omoda-c5.html",
+            "note": "fuseandrelay.com, схемы блоков предохранителей и реле; выпуск 2022–2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Салонный фильтр",
+            "oem": "T21-8107011 (у Masuma T21-8107011-A) / 301000772AA",
+            "analog": "Masuma MC-C0268; Japanparts FAA-DR01",
+            "note": "masuma.parts (Omoda C5 1.5T CVT с 10.2022, 1.6T AWD с 03.2023), japanparts.eu каталог Omoda/Jaecoo; каталог; сверять по VIN"
+          },
+          {
+            "part": "Тормозные колодки передние",
+            "oem": "T15-3501080 / 3370100084",
+            "analog": "Japanparts PA-0163AF",
+            "note": "каталог Japanparts Omoda/Jaecoo (OMODA C5, передняя ось); сверять по VIN"
+          },
+          {
+            "part": "Тормозные колодки задние",
+            "oem": "3370200159",
+            "analog": "Japanparts PP-0023AF",
+            "note": "каталог Japanparts Omoda/Jaecoo (OMODA C5, задняя ось); сверять по VIN"
+          },
+          {
+            "part": "Масляный фильтр",
+            "oem": "",
+            "analog": "Japanparts FO-279JM",
+            "note": "каталог Japanparts Omoda/Jaecoo (OMODA C5, мотор не указан); у Japanparts наружный D 76,5 мм, а фильтр мотора F4J16 (Masuma MFC-C014) — 56×127 мм: размеры расходятся, сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр",
+            "oem": "",
+            "analog": "Japanparts FA-0321JM",
+            "note": "каталог Japanparts Omoda/Jaecoo (OMODA C5, мотор не указан); сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Подтёки масла/антифриза",
@@ -29312,6 +32616,21 @@ window.AUTO_DATA = {
             "title": "Обзор двигателей Chery Tiggo — Favorit Motors (интернет, 22.12.2026)",
             "page": "https://favorit-motors.ru/articles/dvigateli-avtomobiley/obzor-dvigateley-chery-tiggo-kakoy-vybrat/",
             "note": "сервис/дилер"
+          },
+          {
+            "title": "Годы выпуска: Omoda C5 — производство с 02.2022, в РФ с 10.2022 (en.wikipedia.org) (интернет, 22.12.2026)",
+            "page": "https://en.wikipedia.org/wiki/Omoda_C5",
+            "note": "Википедия / новости"
+          },
+          {
+            "title": "Masuma MC-C0268 — салонный фильтр Omoda C5 (интернет, 22.12.2026)",
+            "page": "https://masuma.parts/product/cabin-air-filter-masuma-mc-c0268-75778/",
+            "note": "каталог"
+          },
+          {
+            "title": "Japanparts — каталог Omoda/Jaecoo (PDF) (интернет, 22.12.2026)",
+            "page": "https://japanparts.it/media/5f5dhjsk/omoda-jaecoo-japan-eng.pdf",
+            "note": "каталог"
           }
         ]
       }
@@ -29320,7 +32639,7 @@ window.AUTO_DATA = {
       "id": "omoda-c7",
       "make": "Omoda",
       "model": "C7",
-      "years": "",
+      "years": "2025–н.в.",
       "engine": "SQRF4J16C / SQRF4J16",
       "engineCode": "SQRF4J16C",
       "fuel": "Бензин",
@@ -29328,7 +32647,92 @@ window.AUTO_DATA = {
       "transmission": "",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda C7, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Воздушный фильтр (воздухоочиститель)",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda C7, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Салонный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda C7, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Топливный фильтр",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C7, разд. 7 «Регламент ТО»; внешний (если есть); встроенный в насос — необслуживаемый"
+            },
+            {
+              "item": "Свечи зажигания",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C7, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Охлаждающая жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Omoda C7, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Omoda C7, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Рабочая жидкость КПП и наружный фильтр",
+              "km": "60000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C7, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Масло раздаточной коробки (Fu Zhen AWD)",
+              "km": "50000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C7, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Масло заднего дифференциала (Fu Zhen AWD)",
+              "km": "50000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C7, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Масло раздаточной коробки и заднего дифференциала (BorgWarner AWD)",
+              "km": "160000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C7, разд. 7 «Регламент ТО»; тяжёлые условия — 38000 км"
+            },
+            {
+              "item": "Жидкость муфты заднего привода (BorgWarner AWD)",
+              "km": "60000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C7, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Цепь ГРМ",
+              "km": "",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda C7; обслуживание не требуется"
+            },
+            {
+              "item": "Фильтр адсорбера (для некоторых исполнений)",
+              "km": "60000",
+              "months": "36",
+              "note": "руководство по эксплуатации Omoda C7, разд. 7 «Регламент ТО»"
+            }
+          ],
           "fluids": [
             {
               "name": "Моторное масло (SQRF4J16C), при температуре ≥ -30 °C",
@@ -29352,10 +32756,35 @@ window.AUTO_DATA = {
           "note": "ACTECO SQRE4T15C / SQRF4J16 / SQRF4J20: цепной привод ГРМ с автоматическим натяжителем (favorit-motors.ru, обзор моторов Chery; avtogermes.ru). SQRE4T15C — гидрокомпенсаторы, по выдаче поиска (autohints/carsart).",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
-        "electric": [],
-        "parts": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "180 ± 18 (M14); малоразмерная запаска 110 ± 10",
+            "note": "руководство по эксплуатации Omoda C7, разд. 8, стр. 278"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "250 / 250 кПа; запаска: полноразмерная 300, малоразмерная 420 кПа",
+            "note": "руководство по эксплуатации Omoda C7, разд. 8, стр. 278; холодные шины"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Omoda C7 — предохранители и реле",
+            "src": "https://fuseandrelay.com/other/omoda-c7.html",
+            "note": "fuseandrelay.com, схемы блоков предохранителей и реле; модель с 2025"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Масляный фильтр (мотор SQRF4J16)",
+            "oem": "F4J16-1012030",
+            "analog": "Masuma MFC-C014",
+            "note": "masuma.parts: OEM Chery F4J16-1012030, применяемость в каталоге — Exeed TXL с мотором F4J16; для этой модели сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Перегрев",
@@ -29395,6 +32824,11 @@ window.AUTO_DATA = {
             "title": "Обзор двигателей Chery Tiggo — Favorit Motors (интернет, 22.12.2026)",
             "page": "https://favorit-motors.ru/articles/dvigateli-avtomobiley/obzor-dvigateley-chery-tiggo-kakoy-vybrat/",
             "note": "сервис/дилер"
+          },
+          {
+            "title": "Годы выпуска: старт продаж Omoda C7 в РФ — 2025 (mobile-review.com, новость) (интернет, 22.12.2026)",
+            "page": "https://mobile-review.com/all/news/startovali-prodazhi-flagmanskogo-krossovera-omoda-c7/",
+            "note": "Википедия / новости"
           }
         ]
       }
@@ -29403,7 +32837,7 @@ window.AUTO_DATA = {
       "id": "omoda-s5-gt",
       "make": "Omoda",
       "model": "S5 GT",
-      "years": "",
+      "years": "2023–н.в.",
       "engine": "SQRE4T15C / SQRF4J16",
       "engineCode": "SQRE4T15C, SQRF4J16",
       "fuel": "Бензин",
@@ -29411,7 +32845,74 @@ window.AUTO_DATA = {
       "transmission": "",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda S5 GT, разд. 7 «Регламент ТО»; тяжёлые условия 5000 км / 6 мес; только масла Castrol SN/SP 5W-30 и Fuchs C5 0W-20 допускают 15000 км / 1 год"
+            },
+            {
+              "item": "Воздушный фильтр (воздухоочиститель)",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda S5 GT, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Салонный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda S5 GT, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Топливный фильтр",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda S5 GT, разд. 7 «Регламент ТО»; внешний; встроенный в насос — необслуживаемый"
+            },
+            {
+              "item": "Свечи зажигания",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda S5 GT, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Omoda S5 GT, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Жидкость ГУР (для некоторых исполнений)",
+              "km": "30000",
+              "months": "24",
+              "note": "руководство по эксплуатации Omoda S5 GT, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Рабочая жидкость АКПП (DCT)",
+              "km": "60000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda S5 GT, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Рабочая жидкость и внешний фильтр CVT",
+              "km": "40000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda S5 GT, разд. 7 «Регламент ТО»; первая замена через 40000 км, далее замена не требуется"
+            },
+            {
+              "item": "Цепь ГРМ",
+              "km": "",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda S5 GT, разд. 7 «Регламент ТО»; обслуживание не требуется. В таблице есть и «ремень ГРМ — 100000 км / 3 года» для некоторых исполнений (общая строка)"
+            },
+            {
+              "item": "Фильтр адсорбера (для некоторых исполнений)",
+              "km": "60000",
+              "months": "36",
+              "note": "руководство по эксплуатации Omoda S5 GT, разд. 7 «Регламент ТО»"
+            }
+          ],
           "fluids": [
             {
               "name": "Моторное масло (SQRE4T15C)",
@@ -29465,10 +32966,54 @@ window.AUTO_DATA = {
           "note": "ACTECO SQRE4T15C / SQRF4J16 / SQRF4J20: цепной привод ГРМ с автоматическим натяжителем (favorit-motors.ru, обзор моторов Chery; avtogermes.ru). SQRE4T15C — гидрокомпенсаторы, по выдаче поиска (autohints/carsart).",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "110 ± 10",
+            "note": "руководство по эксплуатации Omoda S5 GT, разд. 8, стр. 243 (PDF стр. 257)"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "220 / 220 кПа; запаска 420 кПа",
+            "note": "руководство по эксплуатации Omoda S5 GT, стр. 243; холодные шины"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-0°36′ ± 30′",
+            "note": "руководство по эксплуатации Omoda S5 GT, разд. 8 «Углы установки колёс», стр. 242"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "3°12′ ± 45′",
+            "note": "руководство по эксплуатации Omoda S5 GT, разд. 8 «Углы установки колёс», стр. 242"
+          },
+          {
+            "param": "Поперечный наклон оси поворота",
+            "value": "13°23′ ± 45′",
+            "note": "руководство по эксплуатации Omoda S5 GT, разд. 8 «Углы установки колёс», стр. 242"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "-0°06′ ± 6′ (одна сторона)",
+            "note": "руководство по эксплуатации Omoda S5 GT, разд. 8 «Углы установки колёс», стр. 242"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-1°27′ ± 30′ / 0°10′ ± 20′ (одна сторона)",
+            "note": "руководство по эксплуатации Omoda S5 GT, разд. 8 «Углы установки колёс», стр. 242"
+          }
+        ],
         "electric": [],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр (мотор SQRF4J16)",
+            "oem": "F4J16-1012030",
+            "analog": "Masuma MFC-C014",
+            "note": "masuma.parts: OEM Chery F4J16-1012030, применяемость в каталоге — Exeed TXL с мотором F4J16; для этой модели сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Подтёки масла/антифриза",
@@ -29498,6 +33043,11 @@ window.AUTO_DATA = {
             "title": "Обзор двигателей Chery Tiggo — Favorit Motors (интернет, 22.12.2026)",
             "page": "https://favorit-motors.ru/articles/dvigateli-avtomobiley/obzor-dvigateley-chery-tiggo-kakoy-vybrat/",
             "note": "сервис/дилер"
+          },
+          {
+            "title": "Годы выпуска: старт продаж Omoda S5 GT в РФ — 09.2023 (vokrugsveta.ru, новость) (интернет, 22.12.2026)",
+            "page": "https://www.vokrugsveta.ru/articles/ot-kaliningrada-do-irkutska-omoda-obyavlyaet-o-starte-prodazh-na-rossiiskom-rynke-sedana-s5-gt-id911503",
+            "note": "Википедия / новости"
           }
         ]
       }
@@ -29506,7 +33056,7 @@ window.AUTO_DATA = {
       "id": "omoda-s5",
       "make": "Omoda",
       "model": "S5",
-      "years": "",
+      "years": "2023–н.в.",
       "engine": "SQRE4G15C / SQRE4T15C / SQRE4T15B",
       "engineCode": "SQRE4G15C, SQRE4T15C, SQRE4T15B",
       "fuel": "Бензин",
@@ -29514,7 +33064,74 @@ window.AUTO_DATA = {
       "transmission": "",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda S5, разд. 7 «Регламент ТО» (текст PDF); тяжёлые условия — чаще"
+            },
+            {
+              "item": "Воздушный фильтр (воздухоочиститель)",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda S5, разд. 7 «Регламент ТО» (текст PDF)"
+            },
+            {
+              "item": "Салонный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda S5, разд. 7 «Регламент ТО» (текст PDF)"
+            },
+            {
+              "item": "Свечи зажигания",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda S5, разд. 7 «Регламент ТО» (текст PDF)"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Omoda S5, разд. 7 «Регламент ТО» (текст PDF)"
+            },
+            {
+              "item": "Масло МКПП (516MHA / 517MHC)",
+              "km": "30000",
+              "months": "12",
+              "note": "руководство по эксплуатации Omoda S5, разд. 7 «Регламент ТО» (текст PDF)"
+            },
+            {
+              "item": "Жидкость CVT (018CHA / 025CHA)",
+              "km": "40000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda S5, разд. 7 «Регламент ТО» (текст PDF); первая замена через 40000 км, далее замена не требуется"
+            },
+            {
+              "item": "Жидкость ГУР",
+              "km": "30000",
+              "months": "24",
+              "note": "руководство по эксплуатации Omoda S5, разд. 7 «Регламент ТО» (текст PDF)"
+            },
+            {
+              "item": "Цепь ГРМ",
+              "km": "",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda S5, разд. 7 «Регламент ТО» (текст PDF); обслуживание не требуется. В таблице есть и общая строка «ремень ГРМ — 3 года / 100000 км» для некоторых исполнений"
+            },
+            {
+              "item": "Фильтр адсорбера (для некоторых исполнений)",
+              "km": "60000",
+              "months": "36",
+              "note": "руководство по эксплуатации Omoda S5, разд. 7 «Регламент ТО» (текст PDF)"
+            },
+            {
+              "item": "Проверка углов установки колёс",
+              "km": "20000",
+              "months": "",
+              "note": "руководство по эксплуатации Omoda S5, разд. 7 «Регламент ТО» (текст PDF)"
+            }
+          ],
           "fluids": [
             {
               "name": "Моторное масло (SQRE4G15C / SQRE4T15C / SQRE4T15B)",
@@ -29562,9 +33179,52 @@ window.AUTO_DATA = {
           "note": "ACTECO SQRE4T15C / SQRF4J16 / SQRF4J20: цепной привод ГРМ с автоматическим натяжителем (favorit-motors.ru, обзор моторов Chery; avtogermes.ru). SQRE4T15C — гидрокомпенсаторы, по выдаче поиска (autohints/carsart).",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
-        "electric": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "110 ± 10",
+            "note": "руководство по эксплуатации Omoda S5, разд. 8, печ. стр. 259–260"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "220 / 220 кПа; запаска 420 кПа",
+            "note": "руководство по эксплуатации Omoda S5, разд. 8, печ. стр. 259–260"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-0°45′ ± 30′ (SQRE4G15C) / -0°36′ ± 30′ (SQRE4T15C/B)",
+            "note": "руководство по эксплуатации Omoda S5, разд. 8, печ. стр. 259–260"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "3°12′ ± 45′",
+            "note": "руководство по эксплуатации Omoda S5, разд. 8, печ. стр. 259–260"
+          },
+          {
+            "param": "Поперечный наклон оси поворота",
+            "value": "13°23′ ± 45′",
+            "note": "руководство по эксплуатации Omoda S5, разд. 8, печ. стр. 259–260"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "-0°06′ ± 3′ (одна сторона)",
+            "note": "руководство по эксплуатации Omoda S5, разд. 8, печ. стр. 259–260"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-1°27′ ± 30′ / 0°10′ ± 20′ (одна сторона)",
+            "note": "руководство по эксплуатации Omoda S5, разд. 8, печ. стр. 259–260"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Omoda S5 / O5 (Chery Arrizo 5 Plus) — предохранители и реле",
+            "src": "https://fuseandrelay.com/other/omoda-s5-o5.html",
+            "note": "fuseandrelay.com, схемы блоков предохранителей и реле; 2021–н.в."
+          }
+        ],
         "parts": [],
         "faults": [
           {
@@ -29595,6 +33255,11 @@ window.AUTO_DATA = {
             "title": "Обзор двигателей Chery Tiggo — Favorit Motors (интернет, 22.12.2026)",
             "page": "https://favorit-motors.ru/articles/dvigateli-avtomobiley/obzor-dvigateley-chery-tiggo-kakoy-vybrat/",
             "note": "сервис/дилер"
+          },
+          {
+            "title": "Годы выпуска: старт продаж Omoda S5 в РФ — 05.2023 (mobile-review.com, новость) (интернет, 22.12.2026)",
+            "page": "https://mobile-review.com/all/news/v-rossii-startovali-prodazhi-sedana-omoda-s5/",
+            "note": "Википедия / новости"
           }
         ]
       }
@@ -29798,7 +33463,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Outlander Sport / ASX (2011–2019)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-outlander-sport-2011-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -30167,7 +33838,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Outlander Sport / ASX / RVR (2019–2024)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-outlander-sport-asx-rvr-2019-2023-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -30471,7 +34148,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Eclipse Cross (2018–2025)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-eclipse-cross-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -30498,7 +34181,33 @@ window.AUTO_DATA = {
             "note": "OEM: motorhunter.ru; NGK — руководство Eclipse Cross; тип детали по номеру сверен на emex.ru (каталог)"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Стук в передней подвеске",
+            "cause": "Износ стоек стабилизатора (бывали замены по гарантии на ~10 тыс. км), передних амортизаторов к ~120 тыс. км",
+            "check": "Осмотр стоек стабилизатора и амортизаторов на подъёмнике"
+          },
+          {
+            "symptom": "Ошибка датчика давления в шинах (TPMS)",
+            "cause": "Отказ/повреждение датчиков TPMS, в т.ч. при шиномонтаже",
+            "check": "Считать ошибки TPMS, проверить датчики"
+          },
+          {
+            "symptom": "Check Engine после заправки зимой, ошибка P0171",
+            "cause": "Бедная смесь; владельцы связывают с качеством топлива",
+            "check": "Считать ошибки, проверить топливоподачу и подсос воздуха"
+          },
+          {
+            "symptom": "Расход масла 0,5–1 л на 5000–7000 км",
+            "cause": "Особенность 1.5 турбо 4B40 по отзыву владельца",
+            "check": "Контроль уровня масла между заменами"
+          },
+          {
+            "symptom": "Рывки/«поддёргивания» вариатора",
+            "cause": "Отмечено владельцами, причина не установлена",
+            "check": "Тест-драйв, состояние и уровень жидкости CVT, ошибки"
+          }
+        ],
         "labor": [],
         "notes": "Двигатель назван по типу автомобиля, код не вносил. Годы выпуска и мощность не вносил.",
         "sources": [
@@ -30521,6 +34230,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Mitsubishi (PDF, папка «Книги по авто») (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, свечи NGK/DENSO, колёсные гайки, давление в шинах"
+          },
+          {
+            "title": "drom.ru — Mitsubishi Eclipse Cross, отзывы владельцев: поломки (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/reviews/mitsubishi/eclipse_cross/5kopeek/breakages/",
+            "note": "отзывы владельцев"
           }
         ]
       }
@@ -30641,7 +34355,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi L200 V рестайлинг (2020–2023)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-l200-2020-2023-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -30860,7 +34580,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi L200 V рестайлинг (2020–2023)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-l200-2020-2023-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -31152,7 +34878,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Lancer X (2007–2017)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-lancer-2008-2017-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -31543,7 +35275,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Outlander III (2013–2021)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-outlander-2014-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -31987,7 +35725,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Outlander III (2013–2021)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-outlander-2014-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -32405,7 +36149,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Pajero / Shogun IV (V80; 2006–2017)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-pajero-v80-2006-2015-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; после 2017 то же поколение — сверять с крышкой блока"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -32710,7 +36460,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Pajero Sport III (2015–2019)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-pajero-sport-2015-2019-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; для рестайлинга 2019+ сверять с крышкой блока"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -33026,7 +36782,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Outlander Sport / ASX / RVR (2019–2024)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-outlander-sport-asx-rvr-2019-2023-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -33383,7 +37145,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Outlander Sport / ASX / RVR (2019–2024)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-outlander-sport-asx-rvr-2019-2023-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -33687,7 +37455,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Eclipse Cross (2018–2025)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-eclipse-cross-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -33714,7 +37488,33 @@ window.AUTO_DATA = {
             "note": "OEM: motorhunter.ru; NGK — руководство Eclipse Cross; тип детали по номеру сверен на emex.ru (каталог)"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Стук в передней подвеске",
+            "cause": "Износ стоек стабилизатора (бывали замены по гарантии на ~10 тыс. км), передних амортизаторов к ~120 тыс. км",
+            "check": "Осмотр стоек стабилизатора и амортизаторов на подъёмнике"
+          },
+          {
+            "symptom": "Ошибка датчика давления в шинах (TPMS)",
+            "cause": "Отказ/повреждение датчиков TPMS, в т.ч. при шиномонтаже",
+            "check": "Считать ошибки TPMS, проверить датчики"
+          },
+          {
+            "symptom": "Check Engine после заправки зимой, ошибка P0171",
+            "cause": "Бедная смесь; владельцы связывают с качеством топлива",
+            "check": "Считать ошибки, проверить топливоподачу и подсос воздуха"
+          },
+          {
+            "symptom": "Расход масла 0,5–1 л на 5000–7000 км",
+            "cause": "Особенность 1.5 турбо 4B40 по отзыву владельца",
+            "check": "Контроль уровня масла между заменами"
+          },
+          {
+            "symptom": "Рывки/«поддёргивания» вариатора",
+            "cause": "Отмечено владельцами, причина не установлена",
+            "check": "Тест-драйв, состояние и уровень жидкости CVT, ошибки"
+          }
+        ],
         "labor": [],
         "notes": "Годы выпуска и мощность не вносил.",
         "sources": [
@@ -33737,6 +37537,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Mitsubishi (PDF, папка «Книги по авто») (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, свечи NGK/DENSO, колёсные гайки, давление в шинах"
+          },
+          {
+            "title": "drom.ru — Mitsubishi Eclipse Cross, отзывы владельцев: поломки (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/reviews/mitsubishi/eclipse_cross/5kopeek/breakages/",
+            "note": "отзывы владельцев"
           }
         ]
       }
@@ -33928,7 +37733,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Eclipse Cross (2018–2025)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-eclipse-cross-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -34236,7 +38047,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi L200 IV (2005–2015)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-l200-2005-2015-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -34528,7 +38345,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi L200 IV (2005–2015)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-l200-2005-2015-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -34784,7 +38607,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi L200 V (2017–2019)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-l200-2017-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; 2015–2016 то же поколение — сверять с крышкой"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -35091,7 +38920,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Lancer X (2007–2017)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-lancer-2008-2017-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -35518,7 +39353,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Outlander III (2013–2021)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-outlander-2014-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -35998,7 +39839,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Outlander III (2013–2021)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-outlander-2014-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -36247,7 +40094,7 @@ window.AUTO_DATA = {
           ]
         },
         "timing": {
-          "type": "",
+          "type": "Цепь",
           "interval": "",
           "interference": "",
           "steps": [],
@@ -36268,7 +40115,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Outlander PHEV (2014–2022)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-outlander-phev-2014-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания 4B11 PHEV",
@@ -36277,7 +40130,18 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»)"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Недозаряд 12-вольтовой АКБ, автомобиль может остановиться",
+            "cause": "Несогласованность ЭБУ двигателя и блока управления PHEV (2014–2015)",
+            "check": "У дилера: обновление ПО блоков и замена свечей (сервисная кампания R30331 11); работы с ВВ-системой — только допущенным персоналом"
+          },
+          {
+            "symptom": "Риск выделения сероводорода/утечки кислоты из АКБ 12 В в багажнике",
+            "cause": "Вместо штатной AGM-батареи установлена обычная (отзыв 2013–2020 PHEV, Австралия)",
+            "check": "Проверить, что 12-вольтовая АКБ — AGM; отзыв по VIN"
+          }
+        ],
         "labor": [],
         "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
@@ -36295,6 +40159,16 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Mitsubishi (PDF, папка «Книги по авто») (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, свечи NGK/DENSO, колёсные гайки, давление в шинах"
+          },
+          {
+            "title": "Wikipedia (en): Mitsubishi 4B1 engine (интернет, 22.12.2026)",
+            "page": "https://en.wikipedia.org/wiki/Mitsubishi_4B1_engine",
+            "note": "4B11 — цепь ГРМ; версия PHEV ограничена 4500 об/мин"
+          },
+          {
+            "title": "HELLA Tech World — Outlander III: battery insufficiently charged (интернет, 22.12.2026)",
+            "page": "https://www.hella.com/techworld/ae/bi/mitsubishi-outlander-iii-battery-is-insufficiently-charged-and-vehicle-can-come-to-a-standstill-as-a-result/",
+            "note": "сервисная информация"
           }
         ]
       }
@@ -36540,7 +40414,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Pajero / Shogun IV (V80; 2006–2017)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-pajero-v80-2006-2015-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; после 2017 то же поколение — сверять с крышкой блока"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -36947,7 +40827,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Pajero / Shogun IV (V80; 2006–2017)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-pajero-v80-2006-2015-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; после 2017 то же поколение — сверять с крышкой блока"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -37354,7 +41240,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Pajero / Shogun IV (V80; 2006–2017)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-pajero-v80-2006-2015-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; после 2017 то же поколение — сверять с крышкой блока"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -37690,7 +41582,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Pajero / Shogun IV (V80; 2006–2017)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-pajero-v80-2006-2015-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; после 2017 то же поколение — сверять с крышкой блока"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -37994,7 +41892,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Pajero / Shogun IV (V80; 2006–2017)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-pajero-v80-2006-2015-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; после 2017 то же поколение — сверять с крышкой блока"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -38298,7 +42202,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Pajero / Shogun IV (V80; 2006–2017)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-pajero-v80-2006-2015-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; после 2017 то же поколение — сверять с крышкой блока"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -38661,7 +42571,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Pajero Sport II (2008–2016)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-pajero-sport-2008-2016-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -39019,7 +42935,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Pajero Sport II (2008–2016)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-pajero-sport-2008-2016-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -39341,7 +43263,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Pajero Sport III (2015–2019)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-pajero-sport-2015-2019-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; для рестайлинга 2019+ сверять с крышкой блока"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -39663,7 +43591,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Pajero Sport III (2015–2019)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-pajero-sport-2015-2019-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; для рестайлинга 2019+ сверять с крышкой блока"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -39985,7 +43919,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Pajero Sport III (2015–2019)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-pajero-sport-2015-2019-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; для рестайлинга 2019+ сверять с крышкой блока"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -40369,7 +44309,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Outlander III (2013–2021)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-outlander-2014-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -40662,7 +44608,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi L200 V (2017–2019)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-l200-2017-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; 2015–2016 то же поколение — сверять с крышкой"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -40870,7 +44822,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi L200 V (2017–2019)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-l200-2017-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; 2015–2016 то же поколение — сверять с крышкой"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -41077,7 +45035,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi L200 V рестайлинг (2020–2023)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-l200-2020-2023-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -41196,7 +45160,14 @@ window.AUTO_DATA = {
       "transmission": "DCT / МКПП",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Салонный фильтр",
+              "km": "5000",
+              "months": "6",
+              "note": "руководство по эксплуатации JAC J7 Plus, раздел о замене фильтра кондиционера; остальные интервалы — по «Руководству по гарантии и ТО», которого нет"
+            }
+          ],
           "fluids": [
             {
               "name": "Топливный бак",
@@ -41245,7 +45216,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации JAC J7 Plus, стр. 226 (PDF, текст); затягивать по диагонали"
           }
         ],
-        "adjust": [],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "230 / 230 кПа (215/50R17 и 225/45ZR18)",
+            "note": "руководство по эксплуатации JAC J7 Plus, «Технические параметры», стр. 273; без нагрузки"
+          }
+        ],
         "electric": [],
         "parts": [],
         "faults": [],
@@ -41338,7 +45315,43 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации JAC JS6 2026, стр. 246 (PDF, текст)"
           }
         ],
-        "adjust": [],
+        "adjust": [
+          {
+            "param": "Обороты холостого хода",
+            "value": "700 ± 30 об/мин",
+            "note": "руководство по эксплуатации JAC JS6 2026, «Технические параметры»"
+          },
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "230 / 230 кПа; запаска T155/80R17 — 420 кПа",
+            "note": "руководство по эксплуатации JAC JS6 2026, стр. 300–301"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "15′ ± 30′",
+            "note": "руководство по эксплуатации JAC JS6 2026, стр. 301"
+          },
+          {
+            "param": "Поперечный наклон шкворня",
+            "value": "13°20′ ± 30′",
+            "note": "руководство по эксплуатации JAC JS6 2026, стр. 301"
+          },
+          {
+            "param": "Продольный наклон шкворня",
+            "value": "4°33′ ± 30′",
+            "note": "руководство по эксплуатации JAC JS6 2026, стр. 301"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "4′ ± 3′",
+            "note": "руководство по эксплуатации JAC JS6 2026, стр. 301"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-1°10′ ± 30′ / 4′ ± 5′",
+            "note": "руководство по эксплуатации JAC JS6 2026, стр. 301"
+          }
+        ],
         "electric": [],
         "parts": [],
         "faults": [],
@@ -41371,11 +45384,24 @@ window.AUTO_DATA = {
       "engine": "1.5 TGDI",
       "engineCode": "",
       "fuel": "Бензин",
-      "power": "",
+      "power": "135 кВт / 5500 об/мин (номинальная), 128 кВт (макс. полезная); 300 Н·м / 1800–3500",
       "transmission": "DCT / МКПП",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Салонный фильтр",
+              "km": "5000",
+              "months": "6",
+              "note": "руководство по эксплуатации JAC JS8, раздел о замене фильтра кондиционера"
+            },
+            {
+              "item": "Охлаждающая жидкость",
+              "km": "80000",
+              "months": "48",
+              "note": "руководство по эксплуатации JAC JS8, раздел «Охлаждающая жидкость»; остальное — по «Руководству по гарантии и ТО»"
+            }
+          ],
           "fluids": [
             {
               "name": "Топливный бак",
@@ -41429,8 +45455,25 @@ window.AUTO_DATA = {
           "note": "Тип привода ГРМ по открытым источникам не найден.",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
+        "torque": [
+          {
+            "part": "Колёсные гайки",
+            "value": "100–120",
+            "note": "руководство по эксплуатации JAC JS8, раздел о замене колеса"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Обороты холостого хода",
+            "value": "700 ± 30 об/мин",
+            "note": "руководство по эксплуатации JAC JS8, «Технические параметры», стр. 291"
+          },
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "230 / 230 кПа (235/50R19)",
+            "note": "руководство по эксплуатации JAC JS8, стр. 291"
+          }
+        ],
         "electric": [],
         "parts": [],
         "faults": [],
@@ -41608,7 +45651,18 @@ window.AUTO_DATA = {
             "note": ""
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Subaru Forester SJ (2013–2018)",
+            "src": "https://fuse-box.info/subaru/subaru-forester-sj-2013-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; поколение по VIN: SJ до конца 2018"
+          },
+          {
+            "title": "Предохранители Subaru Forester SK (2019–2024)",
+            "src": "https://fuse-box.info/subaru/subaru-forester-sk-2019-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026; если автомобиль уже SK (с конца 2018)"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -41865,7 +45919,13 @@ window.AUTO_DATA = {
             "note": ""
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Subaru Forester SK (2019–2024)",
+            "src": "https://fuse-box.info/subaru/subaru-forester-sk-2019-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -42098,8 +46158,25 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации, раздел «Технические характеристики»"
           }
         ],
-        "adjust": [],
-        "electric": [],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад), 225/60R17",
+            "value": "230 / 220 кПа (2,3 / 2,2 кгс/см²)",
+            "note": "Subaru Полное руководство Forester 2020, раздел TPMS — приведено как пример для 225/60R17; точное значение — табличка на средней стойке водителя"
+          },
+          {
+            "param": "Давление во временном запасном колесе 185/65R17",
+            "value": "290 кПа (2,9 кгс/см²)",
+            "note": "руководство Forester 2020, стр. 12-9 (PDF 549)"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Предохранители Subaru Forester SK (2019–2024)",
+            "src": "https://fuse-box.info/subaru/subaru-forester-sk-2019-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -42332,8 +46409,25 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации, раздел «Технические характеристики»"
           }
         ],
-        "adjust": [],
-        "electric": [],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад), 225/60R17",
+            "value": "230 / 220 кПа (2,3 / 2,2 кгс/см²)",
+            "note": "перенесено из руководств Forester 2020 (пример в разделе TPMS) и Forester 2025 (таблица); собственного руководства 2021 нет (PDF «Forester 2021» — это XV). Сверять по табличке на стойке"
+          },
+          {
+            "param": "Давление во временном запасном колесе 185/65R17",
+            "value": "290 кПа (2,9 кгс/см²)",
+            "note": "руководства Forester 2020 и 2022–2023"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Предохранители Subaru Forester SK (2019–2024)",
+            "src": "https://fuse-box.info/subaru/subaru-forester-sk-2019-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -42571,8 +46665,25 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации, раздел «Технические характеристики»"
           }
         ],
-        "adjust": [],
-        "electric": [],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад), 225/60R17",
+            "value": "230 / 220 кПа (2,3 / 2,2 кгс/см²)",
+            "note": "Subaru Полное руководство Forester 2022-2023, раздел TPMS — пример для 225/60R17; точное значение — табличка на средней стойке"
+          },
+          {
+            "param": "Давление во временном запасном колесе 185/65R17",
+            "value": "290 кПа (2,9 кгс/см²)",
+            "note": "руководство Forester 2022-2023, технические характеристики"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Предохранители Subaru Forester SK (2019–2024)",
+            "src": "https://fuse-box.info/subaru/subaru-forester-sk-2019-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -42793,7 +46904,18 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации, раздел «Технические характеристики»"
           }
         ],
-        "adjust": [],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад), 225/55R18",
+            "value": "230 / 220 кПа (2,3 / 2,2 кгс/см², 33 / 32 psi)",
+            "note": "Subaru Полное руководство Forester 2025, стр. 527 (информация для рынка Ближнего Востока); руководство; давление для нормальной нагрузки, при полной загрузке — по табличке на средней стойке водителя"
+          },
+          {
+            "param": "Давление в неполноразмерном запасном колесе",
+            "value": "420 кПа (T145/80D17) / 290 кПа (185/65R17)",
+            "note": "руководство Forester 2025, технические характеристики"
+          }
+        ],
         "electric": [],
         "parts": [
           {
@@ -42896,7 +47018,7 @@ window.AUTO_DATA = {
       "engine": "2.0 L / 2.5 L",
       "engineCode": "FB20 / FB25",
       "fuel": "Бензин",
-      "power": "",
+      "power": "152 hp (154 л.с.) / 2.0 FB20; 182 hp (185 л.с.) / 2.5 FB25 (США, media.subaru.com); 156 л.с. (115 кВт) / 2.0 — рынок Ближнего Востока (руководство)",
       "transmission": "Вариатор Lineartronic (CVT)",
       "sections": {
         "service": {
@@ -43015,8 +47137,20 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации, раздел «Технические характеристики»"
           }
         ],
-        "adjust": [],
-        "electric": [],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад), 225/60R17 и 225/55R18",
+            "value": "230 / 220 кПа (2,3 / 2,2 кгс/см², 33 / 32 psi)",
+            "note": "Subaru Полное руководство Crosstrek 2025, стр. 531 (рынок Ближнего Востока); руководство; давление для нормальной нагрузки, при полной загрузке — по табличке на средней стойке водителя"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Предохранители Subaru Crosstrek / XV (2023–2025)",
+            "src": "https://fuse-box.info/subaru/subaru-crosstrek-xv-2023-2025-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -43106,6 +47240,11 @@ window.AUTO_DATA = {
             "title": "Вторичный рынок: как выбрать Subaru Forester и XV — auto.mail.ru (интернет, 22.12.2026)",
             "page": "https://auto.mail.ru/article/68520-vtorichnyij-ryinok-kak-vyibrat-subaru-forester-i-x/",
             "note": "обзор, типовые неисправности FB20/FB25 и вариатора"
+          },
+          {
+            "title": "Subaru of America — 2025 Crosstrek Press Kit (интернет, 22.12.2026)",
+            "page": "https://media.subaru.com/newsrelease.do?id=2241",
+            "note": "пресс-релиз производителя; мощность 2.0 и 2.5"
           }
         ]
       }
@@ -43242,8 +47381,35 @@ window.AUTO_DATA = {
             "note": "Service Bulletin 02-189-22: Legacy/Outback 2020–22 MY, TR580; для 2013–19 TR580 — 31 Н·м, 2015–19 TR690 — 39,2 Н·м"
           }
         ],
-        "adjust": [],
-        "electric": [],
+        "adjust": [
+          {
+            "param": "Давление в шинах 225/60R18 (перед / зад)",
+            "value": "230 / 220 кПа (2,3 / 2,2 кгс/см²)",
+            "note": "Subaru Полное руководство Outback 2022, стр. 574 (модели с обычным запасным колесом); руководство; давление для нормальной нагрузки, при полной загрузке — по табличке на средней стойке водителя"
+          },
+          {
+            "param": "Давление в шинах 215/60R17 и во временном запасном колесе",
+            "value": "290 кПа (2,9 кгс/см²)",
+            "note": "руководство Outback 2022, стр. 574 (модели с временным запасным колесом)"
+          },
+          {
+            "param": "Зазор педали тормоза (до пола)",
+            "value": "не менее 68 мм при усилии 490 Н",
+            "note": "руководство Outback 2022, стр. 574"
+          },
+          {
+            "param": "Свободный ход педали тормоза",
+            "value": "0,4–1,8 мм",
+            "note": "руководство Outback 2022, стр. 574"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Предохранители Subaru Legacy / Outback BT (2020–2025)",
+            "src": "https://fuse-box.info/subaru/subaru-legacy-outback-2020-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -43469,8 +47635,35 @@ window.AUTO_DATA = {
             "note": "Service Bulletin 02-189-22: Legacy/Outback 2020–22 MY, TR580; для 2013–19 TR580 — 31 Н·м, 2015–19 TR690 — 39,2 Н·м"
           }
         ],
-        "adjust": [],
-        "electric": [],
+        "adjust": [
+          {
+            "param": "Давление в шинах 225/60R18 (перед / зад)",
+            "value": "230 / 220 кПа (2,3 / 2,2 кгс/см²)",
+            "note": "Subaru Полное руководство Outback 2023, стр. 573 (модели с обычным запасным колесом); руководство; давление для нормальной нагрузки, при полной загрузке — по табличке на средней стойке водителя"
+          },
+          {
+            "param": "Давление в шинах 215/60R17 и во временном запасном колесе",
+            "value": "290 кПа (2,9 кгс/см²)",
+            "note": "руководство Outback 2023, стр. 573 (модели с временным запасным колесом)"
+          },
+          {
+            "param": "Зазор педали тормоза (до пола)",
+            "value": "не менее 68 мм при усилии 490 Н",
+            "note": "руководство Outback 2023, стр. 574"
+          },
+          {
+            "param": "Свободный ход педали тормоза",
+            "value": "0,4–1,8 мм",
+            "note": "руководство Outback 2023, стр. 574"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Предохранители Subaru Legacy / Outback BT (2020–2025)",
+            "src": "https://fuse-box.info/subaru/subaru-legacy-outback-2020-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -43947,11 +48140,11 @@ window.AUTO_DATA = {
           ]
         },
         "timing": {
-          "type": "",
+          "type": "Цепь",
           "interval": "",
           "interference": "",
           "steps": [],
-          "note": "В графике ТО руководства WRX 2018 есть пункт «Ремень привода распредвала (ремень ГРМ) — заменять каждые 105000 км» без разделения по моторам; ремень у EJ25 (STI). Тип привода FA20 по открытым источникам не проверен.",
+          "note": "",
           "images": []
         },
         "torque": [
@@ -43966,8 +48159,40 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации, раздел «Технические характеристики»"
           }
         ],
-        "adjust": [],
-        "electric": [],
+        "adjust": [
+          {
+            "param": "Схождение передних колёс",
+            "value": "0 мм, суммарный угол 0°",
+            "note": "Subaru WRX 2018 руководство, стр. 12-9 «Углы установки колёс»"
+          },
+          {
+            "param": "Схождение задних колёс",
+            "value": "3 мм, суммарный угол 0°16′",
+            "note": "руководство WRX 2018, стр. 12-9"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "−0°45′",
+            "note": "руководство WRX 2018, стр. 12-9; в таблице две колонки (WRX / STI), значение напечатано одно на обе"
+          },
+          {
+            "param": "Развал задних колёс",
+            "value": "−1°40′",
+            "note": "руководство WRX 2018, стр. 12-9; одно значение на WRX и STI"
+          },
+          {
+            "param": "Давление во временном запасном колесе",
+            "value": "420 кПа (T145/70D17, T135/70D18); 230 кПа (205/50R17); 260 кПа (205/45R18)",
+            "note": "руководство WRX 2018, стр. 12-8; давление основных шин — табличка на средней стойке"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Предохранители Subaru WRX (2015–2018)",
+            "src": "https://fuse-box.info/subaru/subaru-wrx-2015-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -44022,6 +48247,11 @@ window.AUTO_DATA = {
             "title": "Subaru FA engine — Википедия (интернет, 22.12.2026)",
             "page": "https://en.wikipedia.org/wiki/Subaru_FA_engine",
             "note": "мощность FA20DIT"
+          },
+          {
+            "title": "Wikipedia (en): Subaru FA engine; prospeedracing.com.au — цепь ГРМ 13143AA110 для WRX 2015–21 (FA20) (интернет, 22.12.2026)",
+            "page": "https://www.prospeedracing.com.au/products/subaru-genuine-timing-chain-single-subaru-wrx-15-21-brz-12-21-toyota-86-12-21-fa20-13143aa110",
+            "note": "timing.type: FA20DIT (WRX) — цепь; EJ257 (STI) — ремень (parts.subaru.com, ремень 13028AA250 для STI 2015)"
           }
         ]
       }
@@ -44165,8 +48395,25 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации, раздел «Технические характеристики»"
           }
         ],
-        "adjust": [],
-        "electric": [],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад), 225/60R17 и 225/55R18",
+            "value": "230 / 220 кПа (2,3 / 2,2 кгс/см²)",
+            "note": "Subaru XV 2020 руководство, «Информация для моделей, предназначенных для России»; руководство; давление для нормальной нагрузки, при полной загрузке — по табличке на средней стойке водителя"
+          },
+          {
+            "param": "Давление во временном запасном колесе",
+            "value": "290 кПа (2,9 кгс/см²)",
+            "note": "Subaru XV 2020 руководство, технические характеристики"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Предохранители Subaru Crosstrek / XV GT (2018–2023)",
+            "src": "https://fuse-box.info/subaru/subaru-crosstrek-xv-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -44393,8 +48640,25 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации, раздел «Технические характеристики»"
           }
         ],
-        "adjust": [],
-        "electric": [],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад), 225/60R17 и 225/55R18",
+            "value": "230 / 220 кПа (2,3 / 2,2 кгс/см²)",
+            "note": "Subaru Полное руководство XV 2021, «Информация для моделей, предназначенных для России»; руководство; давление для нормальной нагрузки, при полной загрузке — по табличке на средней стойке водителя"
+          },
+          {
+            "param": "Давление во временном запасном колесе",
+            "value": "290 кПа (2,9 кгс/см²)",
+            "note": "Subaru Полное руководство XV 2021, технические характеристики"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Предохранители Subaru Crosstrek / XV GT (2018–2023)",
+            "src": "https://fuse-box.info/subaru/subaru-crosstrek-xv-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Свечи зажигания",
@@ -44625,8 +48889,21 @@ window.AUTO_DATA = {
             "note": "mymotorlist.com"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Nissan Terrano (в т.ч. 3-е поколение 2013–2021)",
+            "src": "https://fuseandrelay.com/nissan/terrano.html",
+            "note": "fuseandrelay.com, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Масляный фильтр (1.6 H4M)",
+            "oem": "",
+            "analog": "Filtron OP 643/3",
+            "note": "filtron.eu, каталог: Nissan Terrano III (D10) 1.6 H4M, 75/84 кВт, с 03/14; для 2.0 F4R и дизеля K9K не проверялся; OE-номер на странице не указан; сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Обрыв ремня ГРМ с ремонтом головки",
@@ -44706,6 +48983,11 @@ window.AUTO_DATA = {
             "title": "Nissan Terrano D10 — drom.ru (интернет, 22.12.2026)",
             "page": "https://www.drom.ru/catalog/nissan/terrano/",
             "note": "каталог drom.ru: годы, мощность и КПП для рынка РФ"
+          },
+          {
+            "title": "Filtron OP 643/3 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/op643/3_filtron.html",
+            "note": "каталог"
           }
         ]
       }
@@ -44714,7 +48996,7 @@ window.AUTO_DATA = {
       "id": "uaz-buhanka-sgr",
       "make": "УАЗ",
       "model": "Буханка СГР",
-      "years": "",
+      "years": "1965–н.в. (УАЗ-452/СГР; ЗМЗ-409 — с 2009)",
       "engine": "ЗМЗ-409 / УМЗ-4216",
       "engineCode": "ЗМЗ-40911 / ЗМЗ-409055",
       "fuel": "Бензин",
@@ -45083,6 +49365,11 @@ window.AUTO_DATA = {
             "title": "Предохранители и реле УАЗ 2206 «Буханка» (интернет, 22.12.2026)",
             "page": "https://fuseandrelay.com/other/uaz.html",
             "note": "справочный сайт; блок F1–F3 для ЗМЗ-4091/40911"
+          },
+          {
+            "title": "Википедия: УАЗ-452 (интернет, 22.12.2026)",
+            "page": "https://ru.wikipedia.org/wiki/УАЗ-452",
+            "note": "серийный выпуск с 1965; ЗМЗ-409 (112 л.с.) на фургонах с 2009; модернизация 2011 (ABS, ГУР, Евро-4)"
           }
         ]
       }
@@ -45091,7 +49378,7 @@ window.AUTO_DATA = {
       "id": "uaz-patriot-pickup",
       "make": "УАЗ",
       "model": "Патриот и Пикап",
-      "years": "",
+      "years": "Патриот: 2005–н.в.; Пикап: 2008–н.в.",
       "engine": "УМЗ-4216 / ЗМЗ-409",
       "engineCode": "ЗМЗ-409051",
       "fuel": "Бензин",
@@ -45538,6 +49825,11 @@ window.AUTO_DATA = {
             "title": "Предохранители и реле УАЗ Патриот (типы блоков 2005–2011, 2012–2014, с 2014) (интернет, 22.12.2026)",
             "page": "https://fuseandrelay.com/other/uaz-patriot.html",
             "note": "справочный сайт"
+          },
+          {
+            "title": "Википедия: УАЗ Патриот (разделы Пикап, Профи) (интернет, 22.12.2026)",
+            "page": "https://ru.wikipedia.org/wiki/УАЗ_Патриот",
+            "note": "Патриот с 17.08.2005; Пикап с 2008; Профи с 2017; рестайлинги 10.2014, 10.2016, 10.2018 (ЗМЗ-409051 150 л.с.)"
           }
         ]
       }
@@ -45546,7 +49838,7 @@ window.AUTO_DATA = {
       "id": "uaz-profi-polutorka",
       "make": "УАЗ",
       "model": "Профи Полуторка",
-      "years": "",
+      "years": "2017–н.в.",
       "engine": "ЗМЗ-409 / 2.7",
       "engineCode": "ЗМЗ-409051",
       "fuel": "Бензин",
@@ -45820,7 +50112,13 @@ window.AUTO_DATA = {
             "note": "заводское руководство ЗМЗ-409.10; в руководстве Хантер 2023 для ремня вентилятора/ГУР: 5–8 мм при 4 кгс"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Руководство по эксплуатации УАЗ Профи Полуторка 2024, раздел «Блоки реле и предохранителей» (стр. PDF 126–129)",
+            "src": "https://www.uaz.ru/data/uaz/assets/manual-profi-edition-polutorka-2024.pdf",
+            "note": "uaz.ru, руководство (официальный PDF); страницы сверены по PDF 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -45928,6 +50226,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации УАЗ Профи Полуторка (2023, 2024) (локальная копия PDF с uaz.ru) (интернет, 22.12.2026)",
             "page": "https://www.uaz.ru/owner/manuals",
             "note": "техническая характеристика, регулировочные данные, прил. 2 «Моменты затяжки»"
+          },
+          {
+            "title": "Википедия: УАЗ Патриот (разделы Пикап, Профи) (интернет, 22.12.2026)",
+            "page": "https://ru.wikipedia.org/wiki/УАЗ_Патриот",
+            "note": "Патриот с 17.08.2005; Пикап с 2008; Профи с 2017; рестайлинги 10.2014, 10.2016, 10.2018 (ЗМЗ-409051 150 л.с.)"
           }
         ]
       }
@@ -45936,7 +50239,7 @@ window.AUTO_DATA = {
       "id": "uaz-profi",
       "make": "УАЗ",
       "model": "Профи",
-      "years": "",
+      "years": "2017–н.в.",
       "engine": "ЗМЗ-409 / 550010 (ЗМЗ-КРМЗ)",
       "engineCode": "ЗМЗ-409051",
       "fuel": "Бензин",
@@ -46228,7 +50531,13 @@ window.AUTO_DATA = {
             "note": "заводское руководство ЗМЗ-409.10; в руководстве Хантер 2023 для ремня вентилятора/ГУР: 5–8 мм при 4 кгс"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Руководство по эксплуатации УАЗ Профи 2025, раздел «Блоки реле и предохранителей» (стр. PDF 150–153)",
+            "src": "https://www.uaz.ru/data/uaz/assets/manual-profi-2025.pdf",
+            "note": "uaz.ru, руководство (официальный PDF); страницы сверены по PDF 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -46336,6 +50645,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации УАЗ Профи (2024, 2025) (локальная копия PDF с uaz.ru) (интернет, 22.12.2026)",
             "page": "https://www.uaz.ru/owner/manuals",
             "note": "техническая характеристика, регулировочные данные, прил. 2 «Моменты затяжки»"
+          },
+          {
+            "title": "Википедия: УАЗ Патриот (разделы Пикап, Профи) (интернет, 22.12.2026)",
+            "page": "https://ru.wikipedia.org/wiki/УАЗ_Патриот",
+            "note": "Патриот с 17.08.2005; Пикап с 2008; Профи с 2017; рестайлинги 10.2014, 10.2016, 10.2018 (ЗМЗ-409051 150 л.с.)"
           }
         ]
       }
@@ -46344,7 +50658,7 @@ window.AUTO_DATA = {
       "id": "uaz-profi-4x2",
       "make": "УАЗ",
       "model": "Профи 4x2",
-      "years": "",
+      "years": "2017–н.в. (заднеприводные версии — в первом прайс-листе 2017 г.)",
       "engine": "ЗМЗ-409051 / 550010 / LC6T32",
       "engineCode": "ЗМЗ-409051 / 550010",
       "fuel": "Бензин",
@@ -46611,7 +50925,13 @@ window.AUTO_DATA = {
             "note": "руководство УАЗ Профи 4x2 2024"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Руководство по эксплуатации УАЗ Профи 4x2 2024, раздел «Блоки реле и предохранителей» (стр. PDF 152–155)",
+            "src": "https://www.uaz.ru/data/uaz/assets/manual-profi-4x2-2024.pdf",
+            "note": "uaz.ru, руководство (официальный PDF); страницы сверены по PDF 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -46719,6 +51039,16 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации УАЗ Профи 4x2 (2024) (локальная копия PDF с uaz.ru) (интернет, 22.12.2026)",
             "page": "https://www.uaz.ru/owner/manuals",
             "note": "техническая характеристика, регулировочные данные, прил. 2 «Моменты затяжки»"
+          },
+          {
+            "title": "Википедия: УАЗ Патриот (разделы Пикап, Профи) (интернет, 22.12.2026)",
+            "page": "https://ru.wikipedia.org/wiki/УАЗ_Патриот",
+            "note": "Патриот с 17.08.2005; Пикап с 2008; Профи с 2017; рестайлинги 10.2014, 10.2016, 10.2018 (ЗМЗ-409051 150 л.с.)"
+          },
+          {
+            "title": "kolesa.ru — Стали известны реальные цены УАЗ Профи (интернет, 22.12.2026)",
+            "page": "https://www.kolesa.ru/news/stali-izvestny-realnye-tseny-uaz-profi",
+            "note": "СМИ; старт продаж сентябрь 2017, версии 4x2 в прайсе"
           }
         ]
       }
@@ -46727,7 +51057,7 @@ window.AUTO_DATA = {
       "id": "uaz-hunter",
       "make": "УАЗ",
       "model": "Хантер",
-      "years": "",
+      "years": "2003–н.в.",
       "engine": "ЗМЗ-409 / 2.7",
       "engineCode": "ЗМЗ-40911 / ЗМЗ-409051 (ранее ЗМЗ-40906, 40905)",
       "fuel": "Бензин",
@@ -47108,6 +51438,11 @@ window.AUTO_DATA = {
             "title": "Предохранители и реле УАЗ Хантер (UAZ-315195), 2003–2019 (интернет, 22.12.2026)",
             "page": "https://fuseandrelay.com/other/uaz-hanter.html",
             "note": "справочный сайт"
+          },
+          {
+            "title": "Википедия: УАЗ Хантер (интернет, 22.12.2026)",
+            "page": "https://ru.wikipedia.org/wiki/УАЗ_Хантер",
+            "note": "серийный выпуск с 19.11.2003; в 2014 объявлено о снятии, с 02.2015 выпуск возобновлён; ЗМЗ-40911 до 01.11.2024, затем ЗМЗ-409052 PRO 149,6 л.с."
           }
         ]
       }
@@ -47120,11 +51455,78 @@ window.AUTO_DATA = {
       "engine": "",
       "engineCode": "SQRE4T15C, SQRF4J16",
       "fuel": "Бензин",
-      "power": "",
+      "power": "108 кВт / 5500 об/мин, 210 Н·м (SQRE4T15C); 110 кВт / 5500, 275 Н·м (SQRF4J16)",
       "transmission": "CVT 025CHC / АКПП 730DHB",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Arrizo 6 (скан, PDF стр. 241–244; таблица совпадает с Omoda S5 GT), разд. 7 «Регламент ТО»; общий интервал ТО 12 мес / 10000 км (PDF стр. 241, по картинке)"
+            },
+            {
+              "item": "Воздушный фильтр (воздухоочиститель)",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Arrizo 6 (скан, PDF стр. 241–244; таблица совпадает с Omoda S5 GT), разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Салонный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Arrizo 6 (скан, PDF стр. 241–244; таблица совпадает с Omoda S5 GT), разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Топливный фильтр",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Arrizo 6 (скан, PDF стр. 241–244; таблица совпадает с Omoda S5 GT), разд. 7 «Регламент ТО»; внешний; встроенный в насос — необслуживаемый"
+            },
+            {
+              "item": "Свечи зажигания",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Arrizo 6 (скан, PDF стр. 241–244; таблица совпадает с Omoda S5 GT), разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery Arrizo 6 (скан, PDF стр. 241–244; таблица совпадает с Omoda S5 GT), разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Жидкость ГУР (для некоторых исполнений)",
+              "km": "30000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery Arrizo 6 (скан, PDF стр. 241–244; таблица совпадает с Omoda S5 GT), разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Рабочая жидкость АКПП (DCT)",
+              "km": "60000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Arrizo 6 (скан, PDF стр. 241–244; таблица совпадает с Omoda S5 GT), разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Рабочая жидкость и внешний фильтр CVT",
+              "km": "40000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Arrizo 6 (скан, PDF стр. 241–244; таблица совпадает с Omoda S5 GT), разд. 7 «Регламент ТО»; первая замена через 40000 км, далее замена не требуется"
+            },
+            {
+              "item": "Цепь ГРМ",
+              "km": "",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Arrizo 6 (скан, PDF стр. 241–244; таблица совпадает с Omoda S5 GT), разд. 7 «Регламент ТО»; обслуживание не требуется. В таблице есть и «ремень ГРМ — 100000 км / 3 года» для некоторых исполнений (общая строка)"
+            },
+            {
+              "item": "Фильтр адсорбера (для некоторых исполнений)",
+              "km": "60000",
+              "months": "36",
+              "note": "руководство по эксплуатации Chery Arrizo 6 (скан, PDF стр. 241–244; таблица совпадает с Omoda S5 GT), разд. 7 «Регламент ТО»"
+            }
+          ],
           "fluids": [
             {
               "name": "Моторное масло, SQRE4T15C (замена 15 000 км)",
@@ -47184,10 +51586,54 @@ window.AUTO_DATA = {
           "note": "ACTECO SQRE4T15C / SQRF4J16 / SQRF4J20: цепной привод ГРМ с автоматическим натяжителем (favorit-motors.ru, обзор моторов Chery; avtogermes.ru). SQRE4T15C — гидрокомпенсаторы, по выдаче поиска (autohints/carsart).",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "110 ± 10",
+            "note": "руководство по эксплуатации Chery Arrizo 6 (скан), PDF стр. 255–257; совпадает с текстовым руководством Omoda S5 GT"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "220 / 220 кПа; запаска 420 кПа",
+            "note": "руководство по эксплуатации Chery Arrizo 6 (скан), PDF стр. 255–257; совпадает с текстовым руководством Omoda S5 GT"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-0°36′ ± 30′",
+            "note": "руководство по эксплуатации Chery Arrizo 6 (скан), PDF стр. 255–257; совпадает с текстовым руководством Omoda S5 GT"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "3°12′ ± 45′",
+            "note": "руководство по эксплуатации Chery Arrizo 6 (скан), PDF стр. 255–257; совпадает с текстовым руководством Omoda S5 GT"
+          },
+          {
+            "param": "Поперечный наклон оси поворота",
+            "value": "13°23′ ± 45′",
+            "note": "руководство по эксплуатации Chery Arrizo 6 (скан), PDF стр. 255–257; совпадает с текстовым руководством Omoda S5 GT"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "-0°06′ ± 6′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Arrizo 6 (скан), PDF стр. 255–257; совпадает с текстовым руководством Omoda S5 GT"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-1°27′ ± 30′ / 0°10′ ± 20′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Arrizo 6 (скан), PDF стр. 255–257; совпадает с текстовым руководством Omoda S5 GT"
+          }
+        ],
         "electric": [],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр (мотор SQRF4J16)",
+            "oem": "F4J16-1012030",
+            "analog": "Masuma MFC-C014",
+            "note": "masuma.parts: OEM Chery F4J16-1012030, применяемость в каталоге — Exeed TXL с мотором F4J16; для этой модели сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Подтёки масла/антифриза",
@@ -47220,11 +51666,11 @@ window.AUTO_DATA = {
       "id": "chery-tiggo-4",
       "make": "Chery",
       "model": "Tiggo 4",
-      "years": "",
+      "years": "2019–н.в.",
       "engine": "",
       "engineCode": "SQRE4G15C, SQRE4T15C, SQRG4G15",
       "fuel": "Бензин",
-      "power": "",
+      "power": "83 кВт / 6150, 138 Н·м (E4G15C); 108 кВт / 5500, 210 Н·м (E4T15); 88 кВт / 6300, 148 Н·м (G4G15)",
       "transmission": "МКПП / DCT / CVT",
       "sections": {
         "service": {
@@ -47337,8 +51783,45 @@ window.AUTO_DATA = {
           "note": "SQRE4T15C — цепь, гидрокомпенсаторы (по выдаче поиска; favorit-motors.ru). Для атмосферного SQRE4G15C тип привода не подтверждён: в таблице auto.ru для Tiggo 4 Pro 2020–2024 указан «комплект ремня ГРМ» 100000 км / 3 года.",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "150 ± 15 (M12)",
+            "note": "руководство по эксплуатации Chery Tiggo 4 (скан), PDF стр. 264–266 (печ. 248–250), сверено по картинке"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "220 / 220 кПа; запаска 420 кПа",
+            "note": "руководство по эксплуатации Chery Tiggo 4 (скан), PDF стр. 264–266 (печ. 248–250), сверено по картинке"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-25′ ± 45′",
+            "note": "руководство по эксплуатации Chery Tiggo 4 (скан), PDF стр. 264–266 (печ. 248–250), сверено по картинке"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "4°14′ ± 60′",
+            "note": "руководство по эксплуатации Chery Tiggo 4 (скан), PDF стр. 264–266 (печ. 248–250), сверено по картинке"
+          },
+          {
+            "param": "Поперечный наклон оси поворота",
+            "value": "11°30′ ± 60′",
+            "note": "руководство по эксплуатации Chery Tiggo 4 (скан), PDF стр. 264–266 (печ. 248–250), сверено по картинке"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "5′ ± 3′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Tiggo 4 (скан), PDF стр. 264–266 (печ. 248–250), сверено по картинке"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-42′ ± 30′ / 5′ ± 5′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Tiggo 4 (скан), PDF стр. 264–266 (печ. 248–250), сверено по картинке"
+          }
+        ],
         "electric": [],
         "parts": [],
         "faults": [
@@ -47375,6 +51858,11 @@ window.AUTO_DATA = {
             "title": "Обзор двигателей Chery Tiggo — Favorit Motors (интернет, 22.12.2026)",
             "page": "https://favorit-motors.ru/articles/dvigateli-avtomobiley/obzor-dvigateley-chery-tiggo-kakoy-vybrat/",
             "note": "сервис/дилер"
+          },
+          {
+            "title": "Годы выпуска: в РФ: Tiggo 4 с 02.2019, Tiggo 4 Pro с 09.2022, рестайлинговый Tiggo 4 с 10.2024; к какой версии относится руководство, не установлено (en.wikipedia.org) (интернет, 22.12.2026)",
+            "page": "https://en.wikipedia.org/wiki/Chery_Tiggo_4",
+            "note": "Википедия / новости"
           }
         ]
       }
@@ -47383,11 +51871,11 @@ window.AUTO_DATA = {
       "id": "chery-tiggo-7",
       "make": "Chery",
       "model": "Tiggo 7",
-      "years": "",
+      "years": "2020–н.в.",
       "engine": "",
       "engineCode": "SQRF4J16, SQRE4T15C",
       "fuel": "Бензин",
-      "power": "",
+      "power": "SQRF4J16C: 136,5 кВт (повышенная) / 110 кВт (пониженная) при 5500, 275 Н·м; SQRF4J16F: 108 кВт / 5500, 275 Н·м; SQRE4T15C: 108 кВт / 5500, 210 Н·м",
       "transmission": "АКПП 730DHB / 626DHA",
       "sections": {
         "service": {
@@ -47542,10 +52030,66 @@ window.AUTO_DATA = {
           "note": "SQRF4J16 / SQRE4T15C: цепь. avtogermes.ru: пробегового интервала замены цепи нет, проверка по звуку и через диагностическое окно на больших пробегах.",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
-        "electric": [],
-        "parts": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "M12: 150 ± 12; M14: 180 ± 18",
+            "note": "руководство по эксплуатации Chery Tiggo 7 (скан), PDF стр. 284, 287 (печ. 268, 271), сверено по картинке"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "220 ± 10 / 220 ± 10 кПа; запаска 420 (малоразмерная) / 300 (полноразмерная)",
+            "note": "руководство по эксплуатации Chery Tiggo 7 (скан), PDF стр. 284, 287 (печ. 268, 271), сверено по картинке"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-25′ ± 45′",
+            "note": "руководство по эксплуатации Chery Tiggo 7 (скан), PDF стр. 284, 287 (печ. 268, 271), сверено по картинке"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "4°28′ ± 60′",
+            "note": "руководство по эксплуатации Chery Tiggo 7 (скан), PDF стр. 284, 287 (печ. 268, 271), сверено по картинке"
+          },
+          {
+            "param": "Поперечный наклон оси поворота",
+            "value": "13°43′ ± 60′",
+            "note": "руководство по эксплуатации Chery Tiggo 7 (скан), PDF стр. 284, 287 (печ. 268, 271), сверено по картинке"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "5′ ± 5′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Tiggo 7 (скан), PDF стр. 284, 287 (печ. 268, 271), сверено по картинке"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-42′ ± 30′ / 5′ ± 10′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Tiggo 7 (скан), PDF стр. 284, 287 (печ. 268, 271), сверено по картинке"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Chery Tiggo 7 (II поколение, 2020–2024) — предохранители и реле",
+            "src": "https://fuseandrelay.com/other/chery-tiggo-7.html",
+            "note": "fuseandrelay.com, схемы блоков предохранителей и реле"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Воздушный фильтр (1.6T SQRF4J16)",
+            "oem": "",
+            "analog": "MANN C 27 073",
+            "note": "mann-filter.com: Chery Tiggo 7 Pro 1.6 TGDi с 12.2021 и Omoda 5 1.6T SQRF4J16; каталог; сверять по VIN"
+          },
+          {
+            "part": "Масляный фильтр (мотор SQRF4J16)",
+            "oem": "F4J16-1012030",
+            "analog": "Masuma MFC-C014",
+            "note": "masuma.parts: OEM Chery F4J16-1012030, применяемость в каталоге — Exeed TXL с мотором F4J16; для этой модели сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Подтёки масла/антифриза",
@@ -47575,6 +52119,16 @@ window.AUTO_DATA = {
             "title": "Обзор двигателей Chery Tiggo — Favorit Motors (интернет, 22.12.2026)",
             "page": "https://favorit-motors.ru/articles/dvigateli-avtomobiley/obzor-dvigateley-chery-tiggo-kakoy-vybrat/",
             "note": "сервис/дилер"
+          },
+          {
+            "title": "Годы выпуска: II поколение (T1E) с 2020, в РФ Tiggo 7 Pro с 09.2020, Pro Max с 01.2023; моторы SQRE4T15C / SQRF4J16 соответствуют II поколению (en.wikipedia.org) (интернет, 22.12.2026)",
+            "page": "https://en.wikipedia.org/wiki/Chery_Tiggo_7",
+            "note": "Википедия / новости"
+          },
+          {
+            "title": "MANN-FILTER C 27 073 — применяемость (интернет, 22.12.2026)",
+            "page": "https://www.mann-filter.com/au-en/catalog/search-results/product.html/c27073_mann-filter.html",
+            "note": "каталог"
           }
         ]
       }
@@ -47583,7 +52137,7 @@ window.AUTO_DATA = {
       "id": "livan-s6-pro",
       "make": "Livan",
       "model": "S6 Pro",
-      "years": "",
+      "years": "2023–н.в. (в РФ с 09.2023)",
       "engine": "1.5T",
       "engineCode": "",
       "fuel": "Бензин",
@@ -47591,7 +52145,14 @@ window.AUTO_DATA = {
       "transmission": "DCT 7DCT",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Плановое ТО (индикатор сервиса по умолчанию)",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство Livan S6 Pro: «10000 км или 360 дней осталось до ТО»; полный регламент — в сервисной книжке, в открытом доступе не найден"
+            }
+          ],
           "fluids": [
             {
               "name": "Топливный бак",
@@ -47689,6 +52250,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Livan S6 Pro — технические характеристики двигателя (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, PDF (текст) из папки «Книги по авто»"
+          },
+          {
+            "title": "Livan S6 Pro — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/livan/s6_pro/",
+            "note": "годы"
           }
         ]
       }
@@ -47697,7 +52263,7 @@ window.AUTO_DATA = {
       "id": "livan-x3-pro",
       "make": "Livan",
       "model": "X3 Pro",
-      "years": "",
+      "years": "2022–н.в. (в РФ с 05.2022)",
       "engine": "1.5",
       "engineCode": "JLC-4G15C",
       "fuel": "Бензин",
@@ -47799,6 +52365,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Livan X3 Pro — технические характеристики двигателя (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, PDF (текст) из папки «Книги по авто»"
+          },
+          {
+            "title": "Livan X3 Pro — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/livan/x3_pro/",
+            "note": "годы"
           }
         ]
       }
@@ -47807,7 +52378,7 @@ window.AUTO_DATA = {
       "id": "livan-x6-pro",
       "make": "Livan",
       "model": "X6 Pro",
-      "years": "",
+      "years": "2023–н.в. (в РФ с 09.2023)",
       "engine": "1.5T",
       "engineCode": "",
       "fuel": "Бензин",
@@ -47815,7 +52386,14 @@ window.AUTO_DATA = {
       "transmission": "DCT 7DCT",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Плановое ТО (индикатор сервиса по умолчанию)",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство Livan X6 Pro: «10000 км или 360 дней осталось до ТО»; полный регламент — в сервисной книжке, в открытом доступе не найден"
+            }
+          ],
           "fluids": [
             {
               "name": "Топливный бак",
@@ -47913,6 +52491,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Livan X6 Pro — технические характеристики двигателя (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, PDF (текст) из папки «Книги по авто»"
+          },
+          {
+            "title": "Livan X6 Pro — поколения, drom.ru (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/livan/x6_pro/",
+            "note": "годы"
           }
         ]
       }
@@ -47921,7 +52504,7 @@ window.AUTO_DATA = {
       "id": "jac-rf8",
       "make": "JAC",
       "model": "RF8",
-      "years": "",
+      "years": "2025–н.в.",
       "engine": "PHEV (бензин 1.5T)",
       "engineCode": "",
       "fuel": "Бензин",
@@ -47929,7 +52512,20 @@ window.AUTO_DATA = {
       "transmission": "АКПП",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Охлаждающая жидкость",
+              "km": "80000",
+              "months": "48",
+              "note": "руководство по эксплуатации JAC RF8, раздел «Охлаждающая жидкость»"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации JAC RF8, раздел «Тормозная жидкость»; остальное — по «Руководству по гарантии и ТО»"
+            }
+          ],
           "fluids": [
             {
               "name": "Топливный бак",
@@ -47990,7 +52586,18 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации JAC RF8, стр. 243 (PDF, текст)"
           }
         ],
-        "adjust": [],
+        "adjust": [
+          {
+            "param": "Обороты холостого хода",
+            "value": "750 об/мин",
+            "note": "руководство по эксплуатации JAC RF8, «Технические параметры»"
+          },
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "240 / 260 кПа при половинной / полной нагрузке; запаска 420 кПа",
+            "note": "руководство по эксплуатации JAC RF8, «Технические параметры»"
+          }
+        ],
         "electric": [],
         "parts": [],
         "faults": [],
@@ -48011,6 +52618,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации JAC RF8 — технические характеристики двигателя (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, PDF (текст) из папки «Книги по авто»"
+          },
+          {
+            "title": "Годы выпуска: старт продаж JAC RF8 в РФ — 12.2025 (gazeta.ru, новость) (интернет, 22.12.2026)",
+            "page": "https://www.gazeta.ru/auto/news/2025/12/04/27332425.shtml",
+            "note": "Википедия / новости"
           }
         ]
       }
@@ -48183,8 +52795,38 @@ window.AUTO_DATA = {
             "note": "mymotorlist.com"
           }
         ],
-        "electric": [],
-        "parts": [],
+        "electric": [
+          {
+            "title": "Предохранители и реле Renault Logan 2 / Dacia Logan 2 (2014–2021)",
+            "src": "https://fuseandrelay.com/renault/logan-2.html",
+            "note": "fuseandrelay.com, справочный сайт; страница открыта 22.12.2026; Sandero 2 — та же платформа, сверять с крышкой"
+          },
+          {
+            "title": "Предохранители и реле Renault Logan 2 (рус.)",
+            "src": "https://predohraniteli.info/view-reno-logan-ii",
+            "note": "predohraniteli.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Масляный фильтр",
+            "oem": "",
+            "analog": "Filtron OP 643/3",
+            "note": "filtron.eu, каталог: Logan II / Sandero II 1.6 K7M, 1.6 16V K4M; OE-номер на странице не указан; сверять по VIN"
+          },
+          {
+            "part": "Воздушный фильтр (1.6 K7M)",
+            "oem": "16 54 694 66R",
+            "analog": "Filtron AP 134/10",
+            "note": "filtron.eu, каталог: Renault/Dacia Logan II, Sandero II 1.6 K7M; для K4M/H4M не указан; сверять по VIN"
+          },
+          {
+            "part": "Салонный фильтр",
+            "oem": "",
+            "analog": "Filtron K 1321 (угольный K 1321A)",
+            "note": "filtron.eu, каталог: Logan II / Sandero II 1.2 D4F, 1.6 K7M, 1.6 16V K4M, Sandero II 1.6 H4M; OE-номер в выдаче не показан; сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Обрыв ремня ГРМ с ремонтом головки",
@@ -48264,6 +52906,21 @@ window.AUTO_DATA = {
             "title": "Renault Logan 2 — drom.ru (интернет, 22.12.2026)",
             "page": "https://www.drom.ru/catalog/renault/logan/",
             "note": "каталог drom.ru: годы, мощность и КПП для рынка РФ"
+          },
+          {
+            "title": "Filtron OP 643/3 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/op643/3_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron AP 134/10 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/ap134/10_filtron.html",
+            "note": "каталог"
+          },
+          {
+            "title": "Filtron K 1321 — применяемость и OE-номера (интернет, 22.12.2026)",
+            "page": "https://filtron.eu/en/catalog/search-results/product.html/k1321_filtron.html",
+            "note": "каталог"
           }
         ]
       }
@@ -48272,7 +52929,7 @@ window.AUTO_DATA = {
       "id": "jac-t6",
       "make": "JAC",
       "model": "T6",
-      "years": "",
+      "years": "2018–н.в.",
       "engine": "грузовой",
       "engineCode": "HFC4GA3 (бензин); в руководстве упомянут и дизель HFC4DB2",
       "fuel": "Бензин",
@@ -48325,7 +52982,13 @@ window.AUTO_DATA = {
         ],
         "electric": [],
         "parts": [],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Скрип задней подвески вскоре после покупки",
+            "cause": "Грузовая рессорная задняя подвеска",
+            "check": "Осмотр и обслуживание рессор, втулок (drom.ru, отзыв владельца JAC T6 2021)"
+          }
+        ],
         "labor": [],
         "notes": "Руководство грузового автомобиля, в тексте нет таблицы заправочных объёмов. Охлаждающая, моторное масло, бак не извлечены. Годы выпуска не вносил.",
         "sources": [
@@ -48338,6 +53001,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации JAC T6 (интернет, 22.12.2026)",
             "page": "",
             "note": "стр. 79–84: давление шин (81), моменты (79–80, 83), характеристики (84)"
+          },
+          {
+            "title": "Годы выпуска: годы выпуска в разделе отзывов drom.ru о JAC T6 (2018–2026) (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/reviews/jac/t6/1431976/",
+            "note": "Википедия / новости"
           }
         ]
       }
@@ -48576,7 +53244,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Outlander Sport / ASX (2011–2019)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-outlander-sport-2011-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -49012,7 +53686,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Outlander Sport / ASX (2011–2019)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-outlander-sport-2011-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -49413,7 +54093,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Outlander Sport / ASX (2011–2019)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-outlander-sport-2011-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -49711,7 +54397,13 @@ window.AUTO_DATA = {
             "note": "руководство по эксплуатации (PDF из папки «Книги по авто»); для конкретной машины — табличка на стойке двери"
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "Предохранители Mitsubishi Eclipse Cross (2018–2025)",
+            "src": "https://fuse-box.info/mitsubishi/mitsubishi-eclipse-cross-2018-fuses",
+            "note": "fuse-box.info, справочный сайт; страница открыта 22.12.2026"
+          }
+        ],
         "parts": [
           {
             "part": "Масляный фильтр",
@@ -49738,7 +54430,33 @@ window.AUTO_DATA = {
             "note": "OEM: motorhunter.ru; NGK — руководство Eclipse Cross; тип детали по номеру сверен на emex.ru (каталог)"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Стук в передней подвеске",
+            "cause": "Износ стоек стабилизатора (бывали замены по гарантии на ~10 тыс. км), передних амортизаторов к ~120 тыс. км",
+            "check": "Осмотр стоек стабилизатора и амортизаторов на подъёмнике"
+          },
+          {
+            "symptom": "Ошибка датчика давления в шинах (TPMS)",
+            "cause": "Отказ/повреждение датчиков TPMS, в т.ч. при шиномонтаже",
+            "check": "Считать ошибки TPMS, проверить датчики"
+          },
+          {
+            "symptom": "Check Engine после заправки зимой, ошибка P0171",
+            "cause": "Бедная смесь; владельцы связывают с качеством топлива",
+            "check": "Считать ошибки, проверить топливоподачу и подсос воздуха"
+          },
+          {
+            "symptom": "Расход масла 0,5–1 л на 5000–7000 км",
+            "cause": "Особенность 1.5 турбо 4B40 по отзыву владельца",
+            "check": "Контроль уровня масла между заменами"
+          },
+          {
+            "symptom": "Рывки/«поддёргивания» вариатора",
+            "cause": "Отмечено владельцами, причина не установлена",
+            "check": "Тест-драйв, состояние и уровень жидкости CVT, ошибки"
+          }
+        ],
         "labor": [],
         "notes": "Годы выпуска и мощность не вносил. Охлаждающая жидкость в извлечённом тексте не разобрана.",
         "sources": [
@@ -49761,6 +54479,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Mitsubishi (PDF, папка «Книги по авто») (интернет, 22.12.2026)",
             "page": "",
             "note": "мощность, свечи NGK/DENSO, колёсные гайки, давление в шинах"
+          },
+          {
+            "title": "drom.ru — Mitsubishi Eclipse Cross, отзывы владельцев: поломки (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/reviews/mitsubishi/eclipse_cross/5kopeek/breakages/",
+            "note": "отзывы владельцев"
           }
         ]
       }
@@ -49777,7 +54500,14 @@ window.AUTO_DATA = {
       "transmission": "МКПП",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Плановое ТО (полный привод)",
+              "km": "10000",
+              "months": "12",
+              "note": "avtogermes.ru (дилер), таблица «Периодичность ТО LADA» для NIVA Travel: ТО-1 10 000 км/12 мес., далее каждые 10 000 км/12 мес.; перечень работ по ТО на странице не приведён — смотреть сервисную книжку"
+            }
+          ],
           "fluids": [
             {
               "name": "Топливный бак",
@@ -49873,7 +54603,13 @@ window.AUTO_DATA = {
           "note": "Гидроопоры рычагов клапанов — руководство Niva Travel (стук гидроопор на холодную допустим). Для карбюраторного 21213: зазоры 0,15 (впуск) / 0,20 (выпуск) мм на холодном — lada-niva.ru, клуб. Шаги замены цепи и моменты в открытых источниках не нашёл. В руководстве 2024 двигатель ВАЗ-2123-1, а не 21214",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Гайки крепления колёс",
+            "value": "95±5",
+            "note": "руководство по эксплуатации Niva Travel 18.12.2024, стр. 95"
+          }
+        ],
         "adjust": [
           {
             "param": "Развал передних колёс",
@@ -49922,7 +54658,48 @@ window.AUTO_DATA = {
             "note": "каталог расходников УАЗ (uaz.ru): Chevrolet Niva"
           }
         ],
-        "faults": [],
+        "faults": [
+          {
+            "symptom": "Течь/трещина расширительного бачка ОЖ",
+            "cause": "Слабый штатный бачок — частая жалоба",
+            "check": "Осмотр бачка и хомутов; владельцы меняют на бачок другого производителя"
+          },
+          {
+            "symptom": "Течь антифриза на сильном морозе (−28…−40 °C)",
+            "cause": "Патрубки и хомуты системы охлаждения, краны радиатора",
+            "check": "Осмотр патрубков и радиатора на холодную"
+          },
+          {
+            "symptom": "Гул/люфт ступичных подшипников (от ~4–30 тыс. км), выдавливание смазки",
+            "cause": "Износ ступичных подшипников и подшипников полуосей",
+            "check": "Проверка люфта и шума колёс на подъёмнике"
+          },
+          {
+            "symptom": "Гул раздаточной коробки/КПП, износ промвала, 5-я передача",
+            "cause": "Подшипники раздатки, промвала, первичного вала",
+            "check": "Прослушать раздатку и КПП на ходу, проверить уровень масла"
+          },
+          {
+            "symptom": "Ремень генератора рвётся/расслаивается в первую зиму",
+            "cause": "Низкое качество штатного ремня",
+            "check": "Осмотр ремня привода агрегатов и роликов"
+          },
+          {
+            "symptom": "Течи сальников (передний коленвала, редукторов, привода)",
+            "cause": "Износ/качество сальников",
+            "check": "Осмотр на подъёмнике"
+          },
+          {
+            "symptom": "Гул выжимного подшипника (от ~20 тыс. км), течь главного цилиндра сцепления",
+            "cause": "Выжимной подшипник, ГЦС",
+            "check": "Прослушать при нажатии сцепления, осмотр ГЦС"
+          },
+          {
+            "symptom": "Хруст/люфт ШРУСов, шаровых, карданов",
+            "cause": "Износ из-за слабых пыльников",
+            "check": "Осмотр пыльников ШРУС и карданов, люфт шаровых"
+          }
+        ],
         "labor": [],
         "notes": "Годы выпуска не вносил. Привязка значений к строкам сделана по порядку, всё требует проверки.",
         "sources": [
@@ -49950,6 +54727,16 @@ window.AUTO_DATA = {
             "title": "Предохранители и реле Chevrolet Niva (2002–2008, 2010–2020) (интернет, 22.12.2026)",
             "page": "https://fuseandrelay.com/chevrolet/niva.html",
             "note": "справочный сайт; это Chevrolet Niva — для Niva Travel сверить по году"
+          },
+          {
+            "title": "avtogermes.ru — калькулятор ТО LADA NIVA Travel (интернет, 22.12.2026)",
+            "page": "https://www.avtogermes.ru/servis/lada/niva-travel/forms/kalkulator_to/",
+            "note": "дилер, периодичность ТО"
+          },
+          {
+            "title": "drom.ru — ВАЗ Niva Travel, отзывы владельцев: поломки (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/reviews/lada/niva_travel/5kopeek/breakages/",
+            "note": "отзывы владельцев"
           }
         ]
       }
@@ -49962,11 +54749,96 @@ window.AUTO_DATA = {
       "engine": "",
       "engineCode": "SQRF4J16, SQRF4J20, SQRE4T15C",
       "fuel": "Бензин",
-      "power": "",
+      "power": "SQRF4J16: 136,5 кВт / 5500; SQRF4J20: 145 кВт / 5000; SQRE4T15C: 108 кВт / 5500",
       "transmission": "",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 343–347, сверено по картинке; тяжёлые условия 5000 км / 6 мес"
+            },
+            {
+              "item": "Воздушный фильтр (воздухоочиститель)",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 343–347, сверено по картинке"
+            },
+            {
+              "item": "Салонный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 343–347, сверено по картинке"
+            },
+            {
+              "item": "Топливный фильтр",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 343–347, сверено по картинке; внешний; встроенный в насос — необслуживаемый"
+            },
+            {
+              "item": "Охлаждающая жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 343–347, сверено по картинке"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 343–347, сверено по картинке"
+            },
+            {
+              "item": "Рабочая жидкость АКПП 730DHB",
+              "km": "60000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 343–347, сверено по картинке"
+            },
+            {
+              "item": "Рабочая жидкость и внешний фильтр КПП 738DHA / 626DHA",
+              "km": "60000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 343–347, сверено по картинке"
+            },
+            {
+              "item": "Рабочая жидкость и внешний фильтр 6МТ",
+              "km": "30000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 343–347, сверено по картинке"
+            },
+            {
+              "item": "Жидкость ГУР (для некоторых исполнений)",
+              "km": "30000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 343–347, сверено по картинке"
+            },
+            {
+              "item": "Масло раздаточной коробки и заднего дифференциала",
+              "km": "",
+              "months": "",
+              "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 343–347, сверено по картинке; замена не требуется"
+            },
+            {
+              "item": "Свечи зажигания",
+              "km": "",
+              "months": "",
+              "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 343–347, сверено по картинке; в таблице только проверка (П) на каждом ТО, интервал замены не указан"
+            },
+            {
+              "item": "Цепь ГРМ",
+              "km": "",
+              "months": "",
+              "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 343–347, сверено по картинке; замена не требуется (кроме неисправности)"
+            },
+            {
+              "item": "Фильтр адсорбера (для некоторых исполнений)",
+              "km": "60000",
+              "months": "36",
+              "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 343–347, сверено по картинке"
+            }
+          ],
           "fluids": [
             {
               "name": "Моторное масло, SQRF4J16/B (200 бар), с заменой фильтра",
@@ -50044,10 +54916,54 @@ window.AUTO_DATA = {
           "note": "ACTECO SQRE4T15C / SQRF4J16 / SQRF4J20: цепной привод ГРМ с автоматическим натяжителем (favorit-motors.ru, обзор моторов Chery; avtogermes.ru). SQRE4T15C — гидрокомпенсаторы, по выдаче поиска (autohints/carsart).",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "литой диск M12: 150 ± 12, M14: 180 ± 18; стальной диск запаски 110 ± 10",
+            "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 359, 362–363 (печ. 335–339), сверено по картинке"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "230 / 230 кПа; запаска 420 кПа",
+            "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 359, 362–363 (печ. 335–339), сверено по картинке"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-25′ ± 45′",
+            "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 359, 362–363 (печ. 335–339), сверено по картинке"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "4°28′ ± 60′",
+            "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 359, 362–363 (печ. 335–339), сверено по картинке"
+          },
+          {
+            "param": "Поперечный наклон оси поворота",
+            "value": "13°43′ ± 60′",
+            "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 359, 362–363 (печ. 335–339), сверено по картинке"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "5′ ± 5′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 359, 362–363 (печ. 335–339), сверено по картинке"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-42′ ± 30′ / 5′ ± 10′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery C8 (скан), PDF стр. 359, 362–363 (печ. 335–339), сверено по картинке"
+          }
+        ],
         "electric": [],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Масляный фильтр (мотор SQRF4J16)",
+            "oem": "F4J16-1012030",
+            "analog": "Masuma MFC-C014",
+            "note": "masuma.parts: OEM Chery F4J16-1012030, применяемость в каталоге — Exeed TXL с мотором F4J16; для этой модели сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Подтёки масла/антифриза",
@@ -50104,11 +55020,72 @@ window.AUTO_DATA = {
       "engine": "",
       "engineCode": "SQRF4J16, SQRF4J20",
       "fuel": "Бензин",
-      "power": "",
+      "power": "SQRF4J16C: 136,5 кВт / 5500, 275 Н·м; SQRF4J16F: 108 кВт / 5000, 275 Н·м; SQRF4J20: 180 кВт / 5500, 390 Н·м",
       "transmission": "АКПП 730DHB / 840AHA",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 264–267, сверено по картинке; замена на каждом ТО; в руководстве 4 сетки ТО (5000/6, 10000/6, 10000/12, 15000/12 мес)"
+            },
+            {
+              "item": "Охлаждающая жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 264–267, сверено по картинке"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 264–267, сверено по картинке"
+            },
+            {
+              "item": "Жидкость ГУР (для некоторых исполнений)",
+              "km": "30000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 264–267, сверено по картинке"
+            },
+            {
+              "item": "Рабочая жидкость АКПП 730DHB",
+              "km": "60000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 264–267, сверено по картинке"
+            },
+            {
+              "item": "Рабочая жидкость АКПП 840AHA",
+              "km": "60000",
+              "months": "60",
+              "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 264–267, сверено по картинке"
+            },
+            {
+              "item": "Топливный фильтр",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 264–267, сверено по картинке; внешний; встроенный в насос — необслуживаемый"
+            },
+            {
+              "item": "Воздушный фильтр, салонный фильтр, свечи",
+              "km": "",
+              "months": "",
+              "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 264–267, сверено по картинке; в таблице только проверка (П) на каждом ТО"
+            },
+            {
+              "item": "Цепь ГРМ",
+              "km": "",
+              "months": "",
+              "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 264–267, сверено по картинке; обслуживание не требуется"
+            },
+            {
+              "item": "Фильтр адсорбера (для некоторых исполнений)",
+              "km": "60000",
+              "months": "36",
+              "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 264–267, сверено по картинке"
+            }
+          ],
           "fluids": [
             {
               "name": "Моторное масло, SQRF4J16/B (200 бар), с заменой фильтра",
@@ -50174,10 +55151,60 @@ window.AUTO_DATA = {
           "note": "ACTECO SQRE4T15C / SQRF4J16 / SQRF4J20: цепной привод ГРМ с автоматическим натяжителем (favorit-motors.ru, обзор моторов Chery; avtogermes.ru). SQRE4T15C — гидрокомпенсаторы, по выдаче поиска (autohints/carsart).",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
-        "electric": [],
-        "parts": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "M14: 180 ± 18; малоразмерная запаска 110 ± 10",
+            "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 279–281 (печ. 265–267), сверено по картинке"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "220 / 220 кПа; запаска 420 кПа",
+            "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 279–281 (печ. 265–267), сверено по картинке"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-0°16′ ± 45′",
+            "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 279–281 (печ. 265–267), сверено по картинке"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "5°06′ ± 45′",
+            "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 279–281 (печ. 265–267), сверено по картинке"
+          },
+          {
+            "param": "Поперечный наклон оси поворота",
+            "value": "14°18′ ± 45′",
+            "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 279–281 (печ. 265–267), сверено по картинке"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "0°06′ ± 5′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 279–281 (печ. 265–267), сверено по картинке"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-42′ ± 30′ / 5′ ± 10′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery New Arrizo 8 (скан), PDF стр. 279–281 (печ. 265–267), сверено по картинке"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Chery Arrizo 8 / Fulwin A8 — предохранители и реле",
+            "src": "https://fuseandrelay.com/other/chery-arrizo-8-fulwin.html",
+            "note": "fuseandrelay.com, схемы блоков предохранителей и реле; 2022–н.в."
+          }
+        ],
+        "parts": [
+          {
+            "part": "Масляный фильтр (мотор SQRF4J16)",
+            "oem": "F4J16-1012030",
+            "analog": "Masuma MFC-C014",
+            "note": "masuma.parts: OEM Chery F4J16-1012030, применяемость в каталоге — Exeed TXL с мотором F4J16; для этой модели сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Перегрев",
@@ -50220,15 +55247,70 @@ window.AUTO_DATA = {
       "id": "chery-tiggo-7-phev",
       "make": "Chery",
       "model": "Tiggo 7 PHEV",
-      "years": "",
+      "years": "2023–н.в.",
       "engine": "",
       "engineCode": "SQRH4J15",
       "fuel": "Гибрид (PHEV)",
-      "power": "",
+      "power": "ДВС SQRH4J15: 105 кВт / 5200, 215 Н·м / 2500; электродвигатель KPTZ220YMDA0: 150 кВт макс., 310 Н·м",
       "transmission": "Рабочая жидкость КПП FUCHS TITAN DHT 5105",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке; тяжёлые условия 5000 км / 6 мес"
+            },
+            {
+              "item": "Воздушный фильтр (воздухоочиститель)",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке"
+            },
+            {
+              "item": "Салонный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке"
+            },
+            {
+              "item": "Топливный фильтр",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке; внешний; встроенный в насос — необслуживаемый"
+            },
+            {
+              "item": "Свечи зажигания",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке; пробег на бензине"
+            },
+            {
+              "item": "Охлаждающая жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке"
+            },
+            {
+              "item": "Рабочая жидкость трансмиссии (DHT) и наружный фильтр",
+              "km": "40000",
+              "months": "48",
+              "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке"
+            },
+            {
+              "item": "Цепь ГРМ",
+              "km": "",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке; обслуживание не требуется (OCR стр. 283)"
+            }
+          ],
           "fluids": [
             {
               "name": "Моторное масло, SQRH4J15 (с заменой фильтра)",
@@ -50263,16 +55345,59 @@ window.AUTO_DATA = {
           ]
         },
         "timing": {
-          "type": "",
-          "interval": "",
+          "type": "Цепь",
+          "interval": "не регламентирована (обслуживание не требуется, кроме неисправности)",
           "interference": "",
           "steps": [],
-          "note": "SQRH4J15 (1.5T гибридный): открытых данных о приводе ГРМ не найдено.",
+          "note": "Мотор SQRH4J15. Руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 283 (печ. 265), сверено по картинке",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
-        "electric": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "M14: 180 ± 10",
+            "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "220 / 220 кПа",
+            "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-25′ ± 45′",
+            "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "4°28′ ± 60′",
+            "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке"
+          },
+          {
+            "param": "Поперечный наклон оси поворота",
+            "value": "13°43′ ± 60′",
+            "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "5′ ± 5′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-42′ ± 30′ / 5′ ± 10′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 279–283, 294–298, сверено по картинке"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Chery Tiggo 7 (II поколение, 2020–2024) — предохранители и реле",
+            "src": "https://fuseandrelay.com/other/chery-tiggo-7.html",
+            "note": "fuseandrelay.com, схемы блоков предохранителей и реле; страница по бензиновым версиям поколения, блоки PHEV могут отличаться"
+          }
+        ],
         "parts": [],
         "faults": [],
         "labor": [],
@@ -50282,6 +55407,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Chery Tiggo 7 PHEV",
             "page": "269",
             "note": "Технические данные, раздел 7"
+          },
+          {
+            "title": "Годы выпуска: Tiggo 7 Pro Plug-in Hybrid в РФ с 10.2023 (en.wikipedia.org) (интернет, 22.12.2026)",
+            "page": "https://en.wikipedia.org/wiki/Chery_Tiggo_7",
+            "note": "Википедия / новости"
           }
         ]
       }
@@ -50290,15 +55420,64 @@ window.AUTO_DATA = {
       "id": "chery-tiggo-8-phev",
       "make": "Chery",
       "model": "Tiggo 8 PHEV",
-      "years": "",
+      "years": "2023–н.в.",
       "engine": "",
       "engineCode": "SQRH4J15",
       "fuel": "Гибрид (PHEV)",
-      "power": "",
+      "power": "ДВС SQRH4J15: 105 кВт / 5200, 215 Н·м / 2500; электродвигатели TZ153XS166 (113 кВт макс., 210 Н·м) и KPTZ220YMDA0 (150 кВт макс., 310 Н·м)",
       "transmission": "130HHB",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке; тяжёлые условия 5000 км / 6 мес"
+            },
+            {
+              "item": "Воздушный фильтр (воздухоочиститель)",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке"
+            },
+            {
+              "item": "Салонный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке; замена на каждом ТО"
+            },
+            {
+              "item": "Топливный фильтр",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке; внешний; встроенный в насос — необслуживаемый"
+            },
+            {
+              "item": "Свечи зажигания",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке; пробег на бензине"
+            },
+            {
+              "item": "Охлаждающая жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке"
+            },
+            {
+              "item": "Рабочая жидкость трансмиссии (DHT) и наружный фильтр",
+              "km": "40000",
+              "months": "48",
+              "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке; PDF стр. 327, по картинке"
+            }
+          ],
           "fluids": [
             {
               "name": "Моторное масло, SQRH4J15 (с заменой фильтра)",
@@ -50339,16 +55518,64 @@ window.AUTO_DATA = {
           ]
         },
         "timing": {
-          "type": "",
-          "interval": "",
+          "type": "Цепь",
+          "interval": "не регламентирована (обслуживание не требуется, кроме неисправности)",
           "interference": "",
           "steps": [],
-          "note": "SQRH4J15 (1.5T гибридный): открытых данных о приводе ГРМ не найдено.",
+          "note": "Мотор SQRH4J15. Руководство по эксплуатации Chery Tiggo 7 PHEV (скан), PDF стр. 283 (печ. 265), сверено по картинке; для Tiggo 8 PHEV перенесено по тому же мотору, в его руководстве строка не найдена",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
-        "electric": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "180 ± 10",
+            "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "230 / 230 кПа",
+            "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-25′ ± 45′",
+            "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "4°28′ ± 60′",
+            "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке"
+          },
+          {
+            "param": "Поперечный наклон оси поворота",
+            "value": "13°43′ ± 60′",
+            "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "5′ ± 5′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-42′ ± 30′ / 5′ ± 10′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Tiggo 8 PHEV (скан), PDF стр. 325–328, 342–346, сверено по картинке"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Chery Tiggo 8 Pro — предохранители и реле",
+            "src": "https://fuseandrelay.com/other/chery-tiggo-8-pro.html",
+            "note": "fuseandrelay.com, схемы блоков предохранителей и реле; бензиновые версии, блоки PHEV могут отличаться"
+          },
+          {
+            "title": "Chery Tiggo 8 Pro (2020–2023) — расположение и назначение предохранителей",
+            "src": "https://www.autogenius.info/chery-tiggo-8-pro-2020-2023-fuse-and-relay-box-diagram/",
+            "note": "autogenius.info; бензиновые версии, блоки PHEV могут отличаться"
+          }
+        ],
         "parts": [],
         "faults": [],
         "labor": [],
@@ -50358,6 +55585,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации Chery Tiggo 8 PHEV",
             "page": "314",
             "note": "Технические данные, раздел 7"
+          },
+          {
+            "title": "Годы выпуска: Tiggo 8 Pro e+ (PHEV) в РФ с 10.2023 (en.wikipedia.org) (интернет, 22.12.2026)",
+            "page": "https://en.wikipedia.org/wiki/Chery_Tiggo_8",
+            "note": "Википедия / новости"
           }
         ]
       }
@@ -50366,11 +55598,11 @@ window.AUTO_DATA = {
       "id": "chery-tiggo-8-pro",
       "make": "Chery",
       "model": "Tiggo 8 Pro / Pro Max",
-      "years": "",
+      "years": "2021–н.в.",
       "engine": "",
       "engineCode": "SQRF4J16, SQRF4J20",
       "fuel": "Бензин",
-      "power": "",
+      "power": "SQRF4J16: 136,5 кВт / 5500, 275 Н·м; SQRF4J20: 180 кВт (пониженная 145 кВт) / 5500, 375 Н·м",
       "transmission": "АКПП 730DHB / 738DHA",
       "sections": {
         "service": {
@@ -50489,10 +55721,65 @@ window.AUTO_DATA = {
           "note": "ACTECO SQRE4T15C / SQRF4J16 / SQRF4J20: цепной привод ГРМ с автоматическим натяжителем (favorit-motors.ru, обзор моторов Chery; avtogermes.ru). SQRE4T15C — гидрокомпенсаторы, по выдаче поиска (autohints/carsart).",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
-        "electric": [],
-        "parts": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "M12: 150 ± 12",
+            "note": "руководство по эксплуатации Chery Tiggo 8 Pro / Pro Max (скан), PDF стр. 331, 335 (печ. 315, 319), сверено по картинке"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "230 / 230 кПа; запаска 420 кПа",
+            "note": "руководство по эксплуатации Chery Tiggo 8 Pro / Pro Max (скан), PDF стр. 331, 335 (печ. 315, 319), сверено по картинке"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-25′ ± 45′",
+            "note": "руководство по эксплуатации Chery Tiggo 8 Pro / Pro Max (скан), PDF стр. 331, 335 (печ. 315, 319), сверено по картинке"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "4°28′ ± 60′",
+            "note": "руководство по эксплуатации Chery Tiggo 8 Pro / Pro Max (скан), PDF стр. 331, 335 (печ. 315, 319), сверено по картинке"
+          },
+          {
+            "param": "Поперечный наклон оси поворота",
+            "value": "13°43′ ± 60′",
+            "note": "руководство по эксплуатации Chery Tiggo 8 Pro / Pro Max (скан), PDF стр. 331, 335 (печ. 315, 319), сверено по картинке"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "5′ ± 5′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Tiggo 8 Pro / Pro Max (скан), PDF стр. 331, 335 (печ. 315, 319), сверено по картинке"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-42′ ± 30′ / 5′ ± 10′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Tiggo 8 Pro / Pro Max (скан), PDF стр. 331, 335 (печ. 315, 319), сверено по картинке"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Chery Tiggo 8 Pro — предохранители и реле",
+            "src": "https://fuseandrelay.com/other/chery-tiggo-8-pro.html",
+            "note": "fuseandrelay.com, схемы блоков предохранителей и реле"
+          },
+          {
+            "title": "Chery Tiggo 8 Pro (2020–2023) — расположение и назначение предохранителей",
+            "src": "https://www.autogenius.info/chery-tiggo-8-pro-2020-2023-fuse-and-relay-box-diagram/",
+            "note": "autogenius.info"
+          }
+        ],
+        "parts": [
+          {
+            "part": "Масляный фильтр (мотор SQRF4J16)",
+            "oem": "F4J16-1012030",
+            "analog": "Masuma MFC-C014",
+            "note": "masuma.parts: OEM Chery F4J16-1012030, применяемость в каталоге — Exeed TXL с мотором F4J16; для этой модели сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Перегрев",
@@ -50532,6 +55819,11 @@ window.AUTO_DATA = {
             "title": "Обзор двигателей Chery Tiggo — Favorit Motors (интернет, 22.12.2026)",
             "page": "https://favorit-motors.ru/articles/dvigateli-avtomobiley/obzor-dvigateley-chery-tiggo-kakoy-vybrat/",
             "note": "сервис/дилер"
+          },
+          {
+            "title": "Годы выпуска: в РФ Tiggo 8 Pro 03.2021–04.2024, Pro Max с 04.2022 (рестайлинг 08.2023) (en.wikipedia.org) (интернет, 22.12.2026)",
+            "page": "https://en.wikipedia.org/wiki/Chery_Tiggo_8",
+            "note": "Википедия / новости"
           }
         ]
       }
@@ -50540,7 +55832,7 @@ window.AUTO_DATA = {
       "id": "chery-arrizo-8",
       "make": "Chery",
       "model": "Arrizo 8",
-      "years": "",
+      "years": "2022–н.в.",
       "engine": "",
       "engineCode": "SQRF4J16",
       "fuel": "Бензин",
@@ -50548,7 +55840,68 @@ window.AUTO_DATA = {
       "transmission": "АКПП 730DHB",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Arrizo 8, разд. 7 «Регламент ТО»; тяжёлые условия 5000 км / 6 мес"
+            },
+            {
+              "item": "Воздушный фильтр (воздухоочиститель)",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Arrizo 8, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Салонный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Arrizo 8, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Топливный фильтр",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Arrizo 8, разд. 7 «Регламент ТО»; внешний; встроенный в насос — необслуживаемый"
+            },
+            {
+              "item": "Свечи зажигания",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Arrizo 8, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery Arrizo 8, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Рабочая жидкость АКПП",
+              "km": "60000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Arrizo 8, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Цепь ГРМ",
+              "km": "",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Arrizo 8, разд. 7 «Регламент ТО»; замена не требуется (кроме неисправности)"
+            },
+            {
+              "item": "Фильтр адсорбера (для некоторых исполнений)",
+              "km": "60000",
+              "months": "36",
+              "note": "руководство по эксплуатации Chery Arrizo 8, разд. 7 «Регламент ТО»"
+            },
+            {
+              "item": "Проверка углов установки колёс",
+              "km": "20000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Arrizo 8, разд. 7 «Регламент ТО»"
+            }
+          ],
           "fluids": [
             {
               "name": "Моторное масло, SQRF4J16 (с заменой фильтра)",
@@ -50584,10 +55937,55 @@ window.AUTO_DATA = {
           "note": "ACTECO SQRE4T15C / SQRF4J16 / SQRF4J20: цепной привод ГРМ с автоматическим натяжителем (favorit-motors.ru, обзор моторов Chery; avtogermes.ru). SQRE4T15C — гидрокомпенсаторы, по выдаче поиска (autohints/carsart).",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
-        "electric": [],
-        "parts": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "150 ± 12",
+            "note": "руководство по эксплуатации Chery Arrizo 8, разд. 8 «Диски колёс и шины»"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "220 / 220 кПа; запаска 420 (малоразмерная) / 300 кПа",
+            "note": "руководство по эксплуатации Chery Arrizo 8, разд. 8; холодные шины"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-0°16′ ± 45′",
+            "note": "руководство по эксплуатации Chery Arrizo 8, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "5°06′ ± 45′",
+            "note": "руководство по эксплуатации Chery Arrizo 8, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "0°06′ ± 5′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Arrizo 8, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-42′ ± 30′ / 5′ ± 10′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Arrizo 8, разд. 8 «Углы установки колёс»"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Chery Arrizo 8 / Fulwin A8 — предохранители и реле",
+            "src": "https://fuseandrelay.com/other/chery-arrizo-8-fulwin.html",
+            "note": "fuseandrelay.com, схемы блоков предохранителей и реле; 2022–н.в."
+          }
+        ],
+        "parts": [
+          {
+            "part": "Масляный фильтр (мотор SQRF4J16)",
+            "oem": "F4J16-1012030",
+            "analog": "Masuma MFC-C014",
+            "note": "masuma.parts: OEM Chery F4J16-1012030, применяемость в каталоге — Exeed TXL с мотором F4J16; для этой модели сверять по VIN"
+          }
+        ],
         "faults": [
           {
             "symptom": "Перегрев",
@@ -50627,6 +56025,11 @@ window.AUTO_DATA = {
             "title": "Обзор двигателей Chery Tiggo — Favorit Motors (интернет, 22.12.2026)",
             "page": "https://favorit-motors.ru/articles/dvigateli-avtomobiley/obzor-dvigateley-chery-tiggo-kakoy-vybrat/",
             "note": "сервис/дилер"
+          },
+          {
+            "title": "Годы выпуска: производство с 2022, в РФ с 06.2023 (en.wikipedia.org) (интернет, 22.12.2026)",
+            "page": "https://en.wikipedia.org/wiki/Chery_Arrizo_8",
+            "note": "Википедия / новости"
           }
         ]
       }
@@ -50635,11 +56038,11 @@ window.AUTO_DATA = {
       "id": "chery-tiggo-9",
       "make": "Chery",
       "model": "Tiggo 9",
-      "years": "",
+      "years": "2023–н.в.",
       "engine": "",
       "engineCode": "SQRF4J20",
       "fuel": "Бензин",
-      "power": "",
+      "power": "180 кВт / 5500 об/мин; 390 Н·м (SQRF4J20, 2,0 л)",
       "transmission": "АКПП ATF-GS (2WD / AWD)",
       "sections": {
         "service": {
@@ -50770,9 +56173,47 @@ window.AUTO_DATA = {
           "note": "ACTECO SQRE4T15C / SQRF4J16 / SQRF4J20: цепной привод ГРМ с автоматическим натяжителем (favorit-motors.ru, обзор моторов Chery; avtogermes.ru). SQRE4T15C — гидрокомпенсаторы, по выдаче поиска (autohints/carsart).",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
-        "electric": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "180 ± 18 (M14)",
+            "note": "руководство по эксплуатации Chery Tiggo 9, разд. 8 «Диски колёс и шины»"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад / запаска)",
+            "value": "230 / 230 / 230 кПа",
+            "note": "руководство по эксплуатации Chery Tiggo 9, разд. 8; холодные шины"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-30′ ± 45′",
+            "note": "руководство по эксплуатации Chery Tiggo 9, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "6°21′ ± 45′",
+            "note": "руководство по эксплуатации Chery Tiggo 9, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "5′ ± 5′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Tiggo 9, разд. 8 «Углы установки колёс»"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-40′ ± 30′ / 6′ ± 5′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Tiggo 9, разд. 8 «Углы установки колёс»"
+          }
+        ],
+        "electric": [
+          {
+            "title": "Chery Tiggo 9 — предохранители и реле",
+            "src": "https://fuseandrelay.com/other/chery-tiggo-9.html",
+            "note": "fuseandrelay.com, схемы блоков предохранителей и реле; модель с 2023"
+          }
+        ],
         "parts": [],
         "faults": [
           {
@@ -50798,6 +56239,11 @@ window.AUTO_DATA = {
             "title": "Обзор двигателей Chery Tiggo — Favorit Motors (интернет, 22.12.2026)",
             "page": "https://favorit-motors.ru/articles/dvigateli-avtomobiley/obzor-dvigateley-chery-tiggo-kakoy-vybrat/",
             "note": "сервис/дилер"
+          },
+          {
+            "title": "Годы выпуска: производство в Китае с 2023, глобально с 2024 (en.wikipedia.org) (интернет, 22.12.2026)",
+            "page": "https://en.wikipedia.org/wiki/Chery_Tiggo_9",
+            "note": "Википедия / новости"
           }
         ]
       }
@@ -50810,11 +56256,24 @@ window.AUTO_DATA = {
       "engine": "1,6",
       "engineCode": "",
       "fuel": "Бензин",
-      "power": "",
+      "power": "88 кВт / 6000 об/мин, 150 Н·м / 3500–4500 (1,6 л); макс. полезная 80 кВт",
       "transmission": "6MKPP / AKPP",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Охлаждающая жидкость",
+              "km": "80000",
+              "months": "48",
+              "note": "руководство по эксплуатации JAC S3 Pro (скан), PDF стр. 215 (печ. 209), сверено по картинке"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации JAC S3 Pro (скан), PDF стр. 217 (печ. 211), сверено по картинке"
+            }
+          ],
           "fluids": [
             {
               "name": "Неэтилированный бензин",
@@ -50868,8 +56327,50 @@ window.AUTO_DATA = {
           "note": "Тип привода ГРМ по открытым источникам не найден.",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
+        "torque": [
+          {
+            "part": "Колёсные гайки",
+            "value": "90–110",
+            "note": "руководство по эксплуатации JAC S3 Pro (скан), PDF стр. 248 (печ. 242), сверено по картинке"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Обороты холостого хода",
+            "value": "800 ± 30 об/мин",
+            "note": "руководство по эксплуатации JAC S3 Pro (скан), PDF стр. 261, 264 (печ. 255, 258), сверено по картинке"
+          },
+          {
+            "param": "Давление в шинах",
+            "value": "220 / 240 кПа (как в таблице, без расшифровки перед/зад)",
+            "note": "руководство по эксплуатации JAC S3 Pro (скан), PDF стр. 261, 264 (печ. 255, 258), сверено по картинке"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "23′ ± 30′",
+            "note": "руководство по эксплуатации JAC S3 Pro (скан), PDF стр. 261, 264 (печ. 255, 258), сверено по картинке"
+          },
+          {
+            "param": "Поперечный наклон шкворня",
+            "value": "12,3° ± 30′ (разница лев./прав. до 30′)",
+            "note": "руководство по эксплуатации JAC S3 Pro (скан), PDF стр. 261, 264 (печ. 255, 258), сверено по картинке"
+          },
+          {
+            "param": "Продольный наклон шкворня",
+            "value": "3,8° ± 30′ (разница лев./прав. до 30′)",
+            "note": "руководство по эксплуатации JAC S3 Pro (скан), PDF стр. 261, 264 (печ. 255, 258), сверено по картинке"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "5′ ± 2,5′",
+            "note": "руководство по эксплуатации JAC S3 Pro (скан), PDF стр. 261, 264 (печ. 255, 258), сверено по картинке"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-1° ± 30′ / 24′ ± 20′",
+            "note": "руководство по эксплуатации JAC S3 Pro (скан), PDF стр. 261, 264 (печ. 255, 258), сверено по картинке"
+          }
+        ],
         "electric": [],
         "parts": [],
         "faults": [],
@@ -50892,11 +56393,84 @@ window.AUTO_DATA = {
       "engine": "",
       "engineCode": "SQRD4G15, SQRE4G15C, SQRE3T10",
       "fuel": "Бензин",
-      "power": "",
+      "power": "SQRE3T10: 75 кВт / 5500, 150 Н·м; SQRD4G15: 80 кВт / 6000, 140 Н·м; SQRE4G15C: 83 кВт / 6150, 138 Н·м",
       "transmission": "МКПП / CVT",
       "sections": {
         "service": {
-          "intervals": [],
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр (SQRD4G15, SQRE4G15C)",
+              "km": "10000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 242–248, сверено по картинке; для SQRE4G15C на Castrol SN/SP 5W-30 — 15000 км"
+            },
+            {
+              "item": "Моторное масло и масляный фильтр (SQRE3T10)",
+              "km": "5000",
+              "months": "6",
+              "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 242–248, сверено по картинке"
+            },
+            {
+              "item": "Воздушный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 242–248, сверено по картинке"
+            },
+            {
+              "item": "Салонный фильтр",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 242–248, сверено по картинке"
+            },
+            {
+              "item": "Топливный фильтр",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 242–248, сверено по картинке; внешний; встроенный в насос — необслуживаемый"
+            },
+            {
+              "item": "Свечи зажигания",
+              "km": "30000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 242–248, сверено по картинке"
+            },
+            {
+              "item": "Тормозная жидкость",
+              "km": "40000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 242–248, сверено по картинке"
+            },
+            {
+              "item": "Масло МКПП",
+              "km": "30000",
+              "months": "12",
+              "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 242–248, сверено по картинке"
+            },
+            {
+              "item": "Жидкость CVT и внешний фильтр",
+              "km": "40000",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 242–248, сверено по картинке; первая замена через 40000 км, далее не заменяется"
+            },
+            {
+              "item": "Жидкость ГУР (гидроусилитель)",
+              "km": "30000",
+              "months": "24",
+              "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 242–248, сверено по картинке"
+            },
+            {
+              "item": "Ремень/цепь ГРМ",
+              "km": "",
+              "months": "",
+              "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 242–248, сверено по картинке; общая строка: ремень (при наличии) 3 года / 100000 км, цепь — без обслуживания"
+            },
+            {
+              "item": "Фильтр адсорбера (при наличии)",
+              "km": "60000",
+              "months": "36",
+              "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 242–248, сверено по картинке"
+            }
+          ],
           "fluids": [
             {
               "name": "Моторное масло, SQRD4G15 (с заменой фильтра), 10 000 км",
@@ -50962,10 +56536,60 @@ window.AUTO_DATA = {
           "note": "SQRD4G15 / SQRE4G15C / SQRE3T10: тип привода ГРМ по открытым источникам не подтверждён (у соседнего Tiggo 4 Pro в auto.ru указан комплект ремня ГРМ 100000 км / 3 года, у Tiggo 8 1.5 — цепь).",
           "images": []
         },
-        "torque": [],
-        "adjust": [],
+        "torque": [
+          {
+            "part": "Колёсные болты",
+            "value": "M12: 150 ± 12",
+            "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 258, 260 (печ. 238, 240), сверено по картинке"
+          }
+        ],
+        "adjust": [
+          {
+            "param": "Давление в шинах (перед / зад)",
+            "value": "220 / 220 кПа; запаска 420 кПа (без нагрузки)",
+            "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 258, 260 (печ. 238, 240), сверено по картинке"
+          },
+          {
+            "param": "Развал передних колёс",
+            "value": "-0°36′ ± 30′",
+            "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 258, 260 (печ. 238, 240), сверено по картинке"
+          },
+          {
+            "param": "Продольный наклон оси поворота",
+            "value": "4°03′ ± 45′",
+            "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 258, 260 (печ. 238, 240), сверено по картинке"
+          },
+          {
+            "param": "Поперечный наклон оси поворота",
+            "value": "12°17′ ± 45′",
+            "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 258, 260 (печ. 238, 240), сверено по картинке"
+          },
+          {
+            "param": "Схождение передних колёс",
+            "value": "0′ ± 5′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 258, 260 (печ. 238, 240), сверено по картинке"
+          },
+          {
+            "param": "Задние колёса: развал / схождение",
+            "value": "-1°30′ ± 30′ / 0°10′ ± 20′ (одна сторона)",
+            "note": "руководство по эксплуатации Chery Tiggo 2 Pro (скан), PDF стр. 258, 260 (печ. 238, 240), сверено по картинке"
+          }
+        ],
         "electric": [],
-        "parts": [],
+        "parts": [
+          {
+            "part": "Свечи зажигания (SQRE3T10 / SQRE4G15C)",
+            "oem": "3707AAG",
+            "analog": "",
+            "note": "руководство по эксплуатации Chery Tiggo 2 Pro, PDF стр. 248 (печ. 228); сверять по VIN"
+          },
+          {
+            "part": "Свечи зажигания (SQRD4G15)",
+            "oem": "",
+            "analog": "FR7DTC",
+            "note": "руководство по эксплуатации Chery Tiggo 2 Pro, PDF стр. 248 (печ. 228); обозначение свечи из таблицы, сверять по VIN"
+          }
+        ],
         "faults": [],
         "labor": [],
         "notes": "Годы выпуска и мощность не вносил. Значения из OCR-текста.",
@@ -51395,7 +57019,7 @@ window.AUTO_DATA = {
       "id": "jac-js4",
       "make": "JAC",
       "model": "JS4",
-      "years": "",
+      "years": "2022–н.в.",
       "engine": "1.5T / 1.6 DVVT",
       "engineCode": "",
       "fuel": "Бензин",
@@ -51457,7 +57081,13 @@ window.AUTO_DATA = {
           "note": "Тип привода ГРМ по открытым источникам не найден.",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Колёсные гайки",
+            "value": "100–120",
+            "note": "руководство по эксплуатации JAC JS4 (скан), PDF стр. 257 (печ. 247), сверено по картинке"
+          }
+        ],
         "adjust": [
           {
             "param": "Рабочий объём",
@@ -51480,7 +57110,13 @@ window.AUTO_DATA = {
             "note": ""
           }
         ],
-        "electric": [],
+        "electric": [
+          {
+            "title": "JAC JS4 (Sehol X4, T60 Plus) — предохранители и реле",
+            "src": "https://fuseandrelay.com/other/sehol-x4-jac.html",
+            "note": "fuseandrelay.com, схемы блоков предохранителей и реле"
+          }
+        ],
         "parts": [],
         "faults": [
           {
@@ -51501,6 +57137,11 @@ window.AUTO_DATA = {
             "title": "JAC JS4: вариатор — drom.ru (интернет, 22.12.2026)",
             "page": "https://www.drom.ru/faq/jac/js4/Variator-376404.html",
             "note": "форум"
+          },
+          {
+            "title": "Годы выпуска: drom.ru, каталог: JAC JS4 — Европа с 08.2022, СНГ с 10.2022 (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/jac/js4/",
+            "note": "Википедия / новости"
           }
         ]
       }
@@ -51509,7 +57150,7 @@ window.AUTO_DATA = {
       "id": "jac-j7",
       "make": "JAC",
       "model": "J7",
-      "years": "",
+      "years": "2020–н.в.",
       "engine": "1.5T",
       "engineCode": "",
       "fuel": "Бензин",
@@ -51571,7 +57212,13 @@ window.AUTO_DATA = {
           "note": "Тип привода ГРМ по открытым источникам не найден.",
           "images": []
         },
-        "torque": [],
+        "torque": [
+          {
+            "part": "Колёсные гайки",
+            "value": "100–120",
+            "note": "руководство по эксплуатации JAC J7 (скан), PDF стр. 219 (печ. 211), сверено по картинке"
+          }
+        ],
         "adjust": [
           {
             "param": "Рабочий объём",
@@ -51615,6 +57262,11 @@ window.AUTO_DATA = {
             "title": "JAC JS4: вариатор — drom.ru (интернет, 22.12.2026)",
             "page": "https://www.drom.ru/faq/jac/js4/Variator-376404.html",
             "note": "форум"
+          },
+          {
+            "title": "Годы выпуска: drom.ru, каталог: JAC J7 — 07.2020–12.2024 (первая версия), СНГ с 10.2020 (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/jac/j7/",
+            "note": "Википедия / новости"
           }
         ]
       }
@@ -51977,7 +57629,7 @@ window.AUTO_DATA = {
       "id": "uaz-hunter-2013",
       "make": "УАЗ",
       "model": "Хантер (руководство 2013)",
-      "years": "",
+      "years": "2003–н.в. (руководство 2013 г.)",
       "engine": "2.7 бензин / 2.2 дизель",
       "engineCode": "ЗМЗ-40905 / ЗМЗ-51432",
       "fuel": "Бензин / дизель",
@@ -52413,6 +58065,11 @@ window.AUTO_DATA = {
             "title": "Предохранители и реле УАЗ Хантер (UAZ-315195), 2003–2019 (интернет, 22.12.2026)",
             "page": "https://fuseandrelay.com/other/uaz-hanter.html",
             "note": "справочный сайт"
+          },
+          {
+            "title": "Википедия: УАЗ Хантер (интернет, 22.12.2026)",
+            "page": "https://ru.wikipedia.org/wiki/УАЗ_Хантер",
+            "note": "серийный выпуск с 19.11.2003; в 2014 объявлено о снятии, с 02.2015 выпуск возобновлён; ЗМЗ-40911 до 01.11.2024, затем ЗМЗ-409052 PRO 149,6 л.с."
           }
         ]
       }
@@ -52421,7 +58078,7 @@ window.AUTO_DATA = {
       "id": "uaz-patriot-2016",
       "make": "УАЗ",
       "model": "Патриот (руководство 2016)",
-      "years": "",
+      "years": "2005–н.в. (руководство 2016 г.; рестайлинги 2014, 2016)",
       "engine": "2.7 бензин",
       "engineCode": "ЗМЗ-40906",
       "fuel": "Бензин",
@@ -52838,6 +58495,11 @@ window.AUTO_DATA = {
             "title": "Предохранители и реле УАЗ Патриот (типы блоков 2005–2011, 2012–2014, с 2014) (интернет, 22.12.2026)",
             "page": "https://fuseandrelay.com/other/uaz-patriot.html",
             "note": "справочный сайт"
+          },
+          {
+            "title": "Википедия: УАЗ Патриот (разделы Пикап, Профи) (интернет, 22.12.2026)",
+            "page": "https://ru.wikipedia.org/wiki/УАЗ_Патриот",
+            "note": "Патриот с 17.08.2005; Пикап с 2008; Профи с 2017; рестайлинги 10.2014, 10.2016, 10.2018 (ЗМЗ-409051 150 л.с.)"
           }
         ]
       }
@@ -52846,7 +58508,7 @@ window.AUTO_DATA = {
       "id": "uaz-sgr-2012",
       "make": "УАЗ",
       "model": "Буханка СГР (руководство 2012)",
-      "years": "",
+      "years": "1965–н.в. (руководство 2012 г.; ЗМЗ-409 — с 2009)",
       "engine": "2.7 бензин",
       "engineCode": "ЗМЗ-409",
       "fuel": "Бензин",
@@ -53251,6 +58913,11 @@ window.AUTO_DATA = {
             "title": "Предохранители и реле УАЗ 2206 «Буханка» (интернет, 22.12.2026)",
             "page": "https://fuseandrelay.com/other/uaz.html",
             "note": "справочный сайт; блок F1–F3 для ЗМЗ-4091/40911"
+          },
+          {
+            "title": "Википедия: УАЗ-452 (интернет, 22.12.2026)",
+            "page": "https://ru.wikipedia.org/wiki/УАЗ-452",
+            "note": "серийный выпуск с 1965; ЗМЗ-409 (112 л.с.) на фургонах с 2009; модернизация 2011 (ABS, ГУР, Евро-4)"
           }
         ]
       }
@@ -53259,7 +58926,7 @@ window.AUTO_DATA = {
       "id": "jac-t9",
       "make": "JAC",
       "model": "T9",
-      "years": "",
+      "years": "2020–н.в.",
       "engine": "2.0 дизель",
       "engineCode": "HFC4DB2-2E1",
       "fuel": "Дизель",
@@ -53330,6 +58997,11 @@ window.AUTO_DATA = {
             "title": "Руководство по эксплуатации JAC T9 (сверено по PDF 22.12.2026)",
             "page": "последняя страница (печатная 249)",
             "note": "Углы установки колёс"
+          },
+          {
+            "title": "Годы выпуска: drom.ru, каталог: JAC T9 1-е поколение, 10.2020–н.в. (интернет, 22.12.2026)",
+            "page": "https://www.drom.ru/catalog/jac/t9/",
+            "note": "Википедия / новости"
           }
         ]
       }
