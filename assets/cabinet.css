@@ -1,27 +1,66 @@
+/* Кабинет: стили на токенах из style.css (светлая и тёмная тема). Цвета только через переменные. */
+
+/* Вкладки разделов */
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
-.tabs button { padding: 8px 16px; border: 1px solid var(--line); background: var(--card); border-radius: 8px; cursor: pointer; font: inherit; }
-.tabs button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
-.cab-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-bottom: 14px; overflow-x: auto; }
-.cab-card h2 { margin: 0 0 10px; font-size: 1.1rem; }
-.cab-table { width: 100%; border-collapse: collapse; }
-.cab-table th, .cab-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.cab-table td.n, .cab-table th.n { text-align: right; white-space: nowrap; }
-.cab-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
-.cab-form label { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); gap: 3px; }
-.cab-form input, .cab-form select, .cab-form textarea, .line input, .line select { font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); }
-.line { display: grid; grid-template-columns: 110px 1fr 80px 120px 36px; gap: 6px; margin-bottom: 6px; }
-.cab-btn { padding: 8px 14px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; font: inherit; }
-.cab-btn.ghost { background: #eef1f5; color: var(--ink); }
-.cab-btn.sm { padding: 3px 9px; }
-.cab-total { text-align: right; font-weight: 700; margin: 8px 0; }
-.debt { color: #c0392b; font-weight: 600; }
-.stat { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
-.stat div { flex: 1; min-width: 150px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 16px; }
-.stat b { display: block; font-size: 1.3rem; }
-@media (max-width: 640px) { .line { grid-template-columns: 1fr 1fr; } }
-.pay { display: grid; grid-template-columns: 160px 160px 36px; gap: 6px; margin-bottom: 6px; }
-.pay input { font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; }
+.tabs button { padding: 8px 16px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: var(--radius-sm); cursor: pointer; font: inherit; }
+.tabs button:hover { border-color: var(--muted); }
+.tabs button.on { background: var(--navy-2); border-color: var(--navy-2); color: #fff; }
+
+/* Карточки и заголовки */
+.cab-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; margin-bottom: 14px; overflow-x: auto; }
 .cab-card h3 { margin: 14px 0 8px; font-size: 1rem; }
+
+/* Таблицы */
+.cab-table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+.cab-table th { text-align: left; font-size: .76rem; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); background: var(--subtle); padding: 9px 10px; border-bottom: 1px solid var(--line); }
+.cab-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cab-table tr:last-child td { border-bottom: 0; }
+.cab-table th.n, .cab-table td.n { text-align: right; white-space: nowrap; }
+.cab-table td.n { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+/* Формы */
+.cab-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.cab-form label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; font-weight: 600; }
+.cab-form input, .cab-form select, .cab-form textarea, .line input, .line select, .pay input {
+  font: inherit; font-size: .95rem; font-weight: 400; text-transform: none; letter-spacing: normal; padding: 9px 11px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+}
+.cab-form input:focus, .cab-form select:focus, .cab-form textarea:focus, .line input:focus, .line select:focus, .pay input:focus { outline: none; border-color: var(--accent); }
+.line { display: grid; grid-template-columns: 110px 1fr 80px 120px 36px; gap: 6px; margin-bottom: 6px; }
+.pay { display: grid; grid-template-columns: 160px 160px 36px; gap: 6px; margin-bottom: 6px; }
+@media (max-width: 640px) {
+  .line { grid-template-columns: 1fr 1fr; }
+  .pay { grid-template-columns: 1fr 1fr 36px; }
+}
+
+/* Кнопки */
+.cab-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--accent); border-radius: var(--radius-sm); background: var(--accent); color: #fff; font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+.cab-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.cab-btn.ghost { background: var(--card); color: var(--ink); border-color: var(--line); font-weight: 400; }
+.cab-btn.ghost:hover { border-color: var(--muted); }
+.cab-btn.sm { padding: 4px 9px; font-size: .82rem; }
+
+/* Итоги, долги, плитки */
+.cab-total { text-align: right; font-weight: 700; margin: 8px 0; color: var(--ink); }
+.debt { color: var(--danger); font-weight: 600; }
+.stat { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.stat div { flex: 1; min-width: 150px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; color: var(--muted); font-size: .85rem; }
+.stat b { display: block; font-size: 1.5rem; font-weight: 700; color: var(--ink); }
+.stat b.debt { color: var(--danger); }
+
+/* Телефон: вкладки в одну строку с прокруткой, таблицы — карточками */
+@media screen and (max-width: 700px) {
+  .tabs { flex-wrap: nowrap; overflow-x: auto; }
+  .tabs button { flex-shrink: 0; }
+  .cab-table tr:first-child { display: none; }
+  .cab-table, .cab-table tbody { display: block; width: 100%; }
+  .cab-table tr { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 10px; }
+  .cab-table td { display: block; border: 0; padding: 3px 0; text-align: left; }
+  .cab-table td.n { white-space: normal; text-align: left; }
+  .cab-table td[data-label]::before { content: attr(data-label); display: block; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; font-weight: 600; }
+  .cab-table td:first-child { font-weight: 700; font-size: 1.02rem; padding-bottom: 6px; }
+  .cab-table td:first-child::before { content: none; }
+}
+
 #print { display: none; }
 @media print {
   body > *:not(#print) { display: none !important; }

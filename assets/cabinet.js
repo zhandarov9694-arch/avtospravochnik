@@ -46,6 +46,16 @@
       (rows || '<tr><td colspan="' + head.length + '">' + empty + "</td></tr>") + "</table>";
   }
   function debtCell(d) { return "<td class='n" + (d > 0 ? " debt" : "") + "'>" + money(d) + "</td>"; }
+  function labelCells() { // подписи колонок для мобильных карточек: текст шапки → td.dataset.label
+    $("view").querySelectorAll(".cab-table").forEach(function (t) {
+      var heads = t.querySelector("tr").children;
+      t.querySelectorAll("tr").forEach(function (r) {
+        Array.prototype.forEach.call(r.children, function (td, i) {
+          if (td.tagName === "TD" && !td.hasAttribute("colspan") && heads[i] && heads[i].textContent) td.dataset.label = heads[i].textContent;
+        });
+      });
+    });
+  }
 
   function render() {
     var tabs = [["home", "Обзор"], ["orders", "Заказ-наряды"], ["clients", "Клиенты"], ["masters", "Мастера"], ["expenses", "Расходы"], ["reports", "Отчёты"], ["data", "Данные"]];
@@ -54,6 +64,7 @@
     }).join("") + '</div><div id="view"></div>';
     app.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; openClient = editOrder = null; render(); }; });
     ({ home: viewHome, orders: viewOrders, clients: viewClients, masters: viewMasters, expenses: viewExpenses, reports: viewReports, data: viewData })[tab]();
+    labelCells();
   }
   function goOrder(id) { tab = "orders"; editOrder = id; render(); window.scrollTo(0, 0); }
 
@@ -186,6 +197,7 @@
       '<label>Статус<select id="fs"><option value="">Все</option>' + STATUSES.map(function (s) { return "<option" + (filt.status === s ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select></label>" +
       '<label>Месяц<input id="fm" type="month" value="' + filt.month + '"></label></div>' +
       table(["№", "Дата", "Клиент", "Авто", "Мастер", "Статус", ">Сумма", ">Долг", ""], rows, "Ничего не найдено") + "</div>";
+    labelCells(); // viewOrders перерисовывает #view сам (поиск, фильтры, редактирование)
     $("q").oninput = function () { filt.q = this.value; var p = this.selectionStart; viewOrders(); $("q").focus(); $("q").setSelectionRange(p, p); };
     $("fs").onchange = function () { filt.status = this.value; viewOrders(); };
     $("fm").onchange = function () { filt.month = this.value; viewOrders(); };
@@ -282,6 +294,7 @@
         var r = months[k]; return "<tr><td>" + k + "</td><td class='n'>" + r.n + "</td><td class='n'>" + money(r.rev) + "</td><td class='n'>" + money(r.paid) + "</td><td class='n'>" + money(r.exp) + "</td><td class='n'>" + money(r.paid - r.exp) + "</td></tr>";
       }).join(""), "Нет данных") + '</div><div class="cab-card"><h2>По мастерам</h2><div class="cab-form"><label>Месяц (пусто — всё время)<input id="rm" type="month" value="' + filt.rmonth + '"></label></div>' +
       table(["Мастер", ">Заказов", ">Сумма работ", ">К выплате"], mrows, "Нет данных") + "</div>";
+    labelCells();
     $("rm").onchange = function () { filt.rmonth = this.value; viewReports(); };
   }
 
