@@ -25531,28 +25531,64 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Охлаждающая жидкость, двигатели 1.6",
-              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
-              "volume": "6,0 (включая 0,65 л в расширительном бачке)",
-              "note": "Справочно"
-            },
-            {
-              "name": "Охлаждающая жидкость, двигатели 1.8",
-              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
-              "volume": "7,0 (включая 0,65 л в расширительном бачке)",
-              "note": "Справочно"
-            },
-            {
-              "name": "Жидкость ГУР (при гидроусилителе)",
-              "spec": "Оригинальная MITSUBISHI MOTORS GENUINE PSF",
+              "name": "Жидкость ГУР",
+              "spec": "MITSUBISHI MOTORS GENUINE PSF",
               "volume": "по потребности",
-              "note": "Справочно"
+              "note": ""
             },
             {
-              "name": "Тормозная жидкость",
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
+              "volume": "6,0 (1.6) / 7,0 (1.8)",
+              "note": ""
+            },
+            {
+              "name": "Тормозная жидкость / жидкость сцепления",
               "spec": "DOT3 или DOT4",
               "volume": "по потребности",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Моторное масло, 1.6 (поддон)",
+              "spec": "См. стр. 8-6 руководства",
+              "volume": "4,0",
+              "note": "Фильтр 0,2 л"
+            },
+            {
+              "name": "Моторное масло, 1.8 (поддон)",
+              "spec": "См. стр. 8-6 руководства",
+              "volume": "4,0",
+              "note": "Фильтр 0,3 л"
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "4,0 (без омывателя фар) / 5,0 (с омывателем фар)",
+              "note": ""
+            },
+            {
+              "name": "Жидкость АКПП (1.6)",
+              "spec": "MITSUBISHI MOTORS GENUINE ATF SP III",
+              "volume": "7,7",
+              "note": ""
+            },
+            {
+              "name": "Жидкость вариатора CVT (1.8)",
+              "spec": "MITSUBISHI MOTORS GENUINE CVTF-J4",
+              "volume": "7,1",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE NEW MULTI GEAR OIL, API GL-3, SAE 75W-80",
+              "volume": "2,0 (1.6) / 2,5 (1.8)",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "480–520 г",
+              "note": ""
             }
           ]
         },
@@ -25674,12 +25710,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Моторное масло в извлечённом тексте не разобрано. Годы выпуска и мощность не вносил.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi Lancer 2015 (PDF, текст извлечён; сверить)",
-            "page": "552–553",
-            "note": "Заправочный объем"
+            "title": "Руководство по эксплуатации Mitsubishi Lancer 2015 (сверено по PDF 22.12.2026)",
+            "page": "551–553",
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -26059,22 +26095,88 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Моторное масло, 3.8 (поддон)",
-              "spec": "Mitsubishi Motors Genuine (см. стр. 9-3)",
+              "name": "Моторное масло, 3.0 (поддон)",
+              "spec": "См. стр. 8-6 руководства",
               "volume": "4,3",
-              "note": "Масляный фильтр 0,3 л; маслоохладитель 0,3 л"
+              "note": "Фильтр 0,3 л; маслоохладитель 0,3 л"
+            },
+            {
+              "name": "Моторное масло, 3.2 DI-D (поддон)",
+              "spec": "См. стр. 8-6 руководства",
+              "volume": "7,5",
+              "note": "Фильтр 1,0 л; маслоохладитель 1,3 л"
+            },
+            {
+              "name": "Моторное масло, 3.8 (поддон)",
+              "spec": "См. стр. 8-6 руководства",
+              "volume": "4,3",
+              "note": "Фильтр 0,3 л; маслоохладитель 0,3 л"
             },
             {
               "name": "Масло АКПП, 3.2 DI-D",
               "spec": "MITSUBISHI MOTORS GENUINE ATF PA",
               "volume": "10,9",
-              "note": "Автомобили без маслоизмерительного щупа"
+              "note": "Маслоизмерительного щупа нет"
             },
             {
               "name": "Масло АКПП, 3.0 и 3.8",
               "spec": "MITSUBISHI MOTORS GENUINE ATF SP III",
               "volume": "9,7",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Тормозная жидкость / жидкость сцепления",
+              "spec": "DOT3 или DOT4",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "5,1 (передний) / 1,4 (задний)",
+              "note": ""
+            },
+            {
+              "name": "Жидкость ГУР",
+              "spec": "MITSUBISHI MOTORS GENUINE PSF",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT или аналог",
+              "volume": "9,0 (без заднего кондиционера) / 10,5 (с задним)",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF, API GL-3, SAE 75W-85",
+              "volume": "3,2",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF GL-3 75W-85 или Multi Gear Oil GL-4 75W-85",
+              "volume": "2,8",
+              "note": ""
+            },
+            {
+              "name": "Масло переднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,15",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,6",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "530–570 г (без заднего) / 850–890 г (с задним)",
+              "note": ""
             }
           ]
         },
@@ -26196,12 +26298,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Годы выпуска и мощность не вносил. Охлаждающая жидкость и тормозная в тексте не разобраны.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi Pajero 2016 (PDF, текст извлечён; сверить)",
-            "page": "574–575",
-            "note": "Заправочный объем"
+            "title": "Руководство по эксплуатации Mitsubishi Pajero 2016 (сверено по PDF 22.12.2026)",
+            "page": "573–575",
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -27043,22 +27145,70 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Охлаждающая жидкость (включая 0,65 л в расширительном бачке)",
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
               "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT или аналог",
               "volume": "8,2",
-              "note": "Справочно"
+              "note": ""
             },
             {
-              "name": "Жидкость автоматической коробки передач",
-              "spec": "MITSUBISHI MOTORS GENUINE ATF SP III",
+              "name": "Жидкость АКПП",
+              "spec": "См. стр. 8-10 руководства",
               "volume": "9,7",
-              "note": "Для автомобилей с АКПП"
+              "note": ""
             },
             {
-              "name": "Тормозная жидкость",
+              "name": "Тормозная жидкость / жидкость сцепления",
               "spec": "DOT3 или DOT4",
               "volume": "по потребности",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Жидкость ГУР",
+              "spec": "MITSUBISHI MOTORS GENUINE PSF",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Моторное масло (поддон)",
+              "spec": "См. стр. 8-7 руководства",
+              "volume": "6,5 (привод на одну ось, шины 15\") / 5,5 (одна ось с шинами 16\", все полноприводные)",
+              "note": "Фильтр 0,8 л; маслоохладитель 0,1 л"
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "4,8 / 4,5",
+              "note": "4,5 л — для передней части типа 1"
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF, API GL-3, SAE 75W-85",
+              "volume": "2,3 (задний привод) / 3,4 (полный привод)",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF GL-3 75W-85 или Multi Gear Oil GL-4 75W-85",
+              "volume": "2,5",
+              "note": ""
+            },
+            {
+              "name": "Масло переднего дифференциала (только 4WD)",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,2",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,5 (одна ось, шины 15\", двигатель стандартной мощности) / 2,1 (остальные, в т.ч. двигатель увеличенной мощности)",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "480–520 г / 535–575 г (Double Cab с кондиционером увеличенной производительности)",
+              "note": ""
             }
           ]
         },
@@ -27180,12 +27330,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Моторное масло в извлечённом фрагменте не разобрано. Годы выпуска и мощность не вносил.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi L200 2014 (PDF, текст извлечён; сверить)",
+            "title": "Руководство по эксплуатации Mitsubishi L200 2014 (сверено по PDF 22.12.2026)",
             "page": "561–562",
-            "note": "Заправочные объемы"
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -27205,22 +27355,70 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Охлаждающая жидкость (включая 0,65 л в расширительном бачке)",
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
               "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT или аналог",
               "volume": "8,2",
-              "note": "Справочно"
+              "note": ""
             },
             {
-              "name": "Жидкость автоматической коробки передач",
-              "spec": "MITSUBISHI MOTORS GENUINE ATF SP III",
+              "name": "Жидкость АКПП",
+              "spec": "См. стр. 8-10 руководства",
               "volume": "9,7",
-              "note": "Для автомобилей с АКПП"
+              "note": ""
             },
             {
-              "name": "Тормозная жидкость",
+              "name": "Тормозная жидкость / жидкость сцепления",
               "spec": "DOT3 или DOT4",
               "volume": "по потребности",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Жидкость ГУР",
+              "spec": "MITSUBISHI MOTORS GENUINE PSF",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Моторное масло (поддон)",
+              "spec": "См. стр. 8-7 руководства",
+              "volume": "6,5 (привод на одну ось, шины 15\") / 5,5 (одна ось с шинами 16\", все полноприводные)",
+              "note": "Фильтр 0,8 л; маслоохладитель 0,1 л"
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "4,8 / 4,5",
+              "note": "4,5 л — для передней части типа 1"
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF, API GL-3, SAE 75W-85",
+              "volume": "2,3 (задний привод) / 3,4 (полный привод)",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF GL-3 75W-85 или Multi Gear Oil GL-4 75W-85",
+              "volume": "2,5",
+              "note": ""
+            },
+            {
+              "name": "Масло переднего дифференциала (только 4WD)",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,2",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,5 (одна ось, шины 15\", двигатель стандартной мощности) / 2,1 (остальные, в т.ч. двигатель увеличенной мощности)",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "480–520 г / 535–575 г (Double Cab с кондиционером увеличенной производительности)",
+              "note": ""
             }
           ]
         },
@@ -27342,12 +27540,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Моторное масло в извлечённом фрагменте не разобрано. Годы выпуска и мощность не вносил.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi L200 2015 (PDF, текст извлечён; сверить)",
+            "title": "Руководство по эксплуатации Mitsubishi L200 2015 (сверено по PDF 22.12.2026)",
             "page": "599–600",
-            "note": "Заправочные объемы"
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -27367,16 +27565,70 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Охлаждающая жидкость (включая 0,65 л в расширительном бачке)",
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
               "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
               "volume": "7,7",
-              "note": "Справочно"
+              "note": ""
             },
             {
-              "name": "Масло в автоматической коробке передач",
+              "name": "Масло АКПП",
               "spec": "MITSUBISHI MOTORS GENUINE ATF-PA",
               "volume": "10,9",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Тормозная жидкость / жидкость сцепления",
+              "spec": "DOT3 или DOT4",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Жидкость ГУР",
+              "spec": "MITSUBISHI MOTORS GENUINE PSF",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Моторное масло (поддон)",
+              "spec": "См. стр. 10-7 руководства",
+              "volume": "8,0",
+              "note": "Фильтр 0,3 л; маслоохладитель 0,1 л"
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "4,2",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE NEW MULTI GEAR OIL ECO, API GL-4, SAE 75W-80",
+              "volume": "2,2",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE NEW MULTI GEAR OIL ECO, API GL-4, SAE 75W-80",
+              "volume": "1,34 (Super Select 4WD II) / 1,15 (Easy Select 4WD)",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала, задний привод",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "2,3",
+              "note": ""
+            },
+            {
+              "name": "Масло переднего / заднего дифференциала, полный привод",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil ECOLOGY, API GL-5, SAE 80",
+              "volume": "1,2 / 2,3",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "500–540 г",
+              "note": ""
             }
           ]
         },
@@ -27498,12 +27750,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Моторное масло, раздатка и трансмиссии в извлечённом фрагменте не разобраны. Годы выпуска и мощность не вносил.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi L200 2016 (PDF, текст извлечён; сверить)",
+            "title": "Руководство по эксплуатации Mitsubishi L200 2016 (сверено по PDF 22.12.2026)",
             "page": "564–566",
-            "note": "Заправочные объемы"
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -27523,28 +27775,94 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Охлаждающая жидкость, двигатели 1.6",
-              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
-              "volume": "6,0 (включая 0,65 л в расширительном бачке)",
-              "note": "Справочно"
-            },
-            {
-              "name": "Охлаждающая жидкость, двигатели 1.8",
-              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
-              "volume": "7,0 (включая 0,65 л в расширительном бачке)",
-              "note": "Справочно"
-            },
-            {
-              "name": "Жидкость ГУР (при гидроусилителе)",
-              "spec": "Оригинальная MITSUBISHI MOTORS GENUINE PSF",
+              "name": "Жидкость ГУР",
+              "spec": "MITSUBISHI MOTORS GENUINE PSF",
               "volume": "по потребности",
-              "note": "Справочно"
+              "note": ""
             },
             {
-              "name": "Тормозная жидкость",
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
+              "volume": "6,0 (1.6) / 7,0 (1.8)",
+              "note": ""
+            },
+            {
+              "name": "Тормозная жидкость / жидкость сцепления",
               "spec": "DOT3 или DOT4",
               "volume": "по потребности",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Моторное масло, 1.6 (поддон)",
+              "spec": "См. стр. 8-6 руководства",
+              "volume": "4,0",
+              "note": "Фильтр 0,2 л"
+            },
+            {
+              "name": "Моторное масло, 1.8 (поддон)",
+              "spec": "См. стр. 8-6 руководства",
+              "volume": "4,0",
+              "note": "Фильтр 0,3 л"
+            },
+            {
+              "name": "Моторное масло, 2.0 турбо (поддон)",
+              "spec": "См. стр. 8-6 руководства",
+              "volume": "4,8",
+              "note": "Фильтр 0,3 л; маслоохладитель 0,2 л (если есть)"
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "4,0 (без омывателя фар) / 5,0 (с омывателем фар)",
+              "note": ""
+            },
+            {
+              "name": "Жидкость АКПП (1.6)",
+              "spec": "MITSUBISHI MOTORS GENUINE ATF SP III",
+              "volume": "7,7",
+              "note": ""
+            },
+            {
+              "name": "Жидкость вариатора CVT (1.8)",
+              "spec": "MITSUBISHI MOTORS GENUINE CVTF-J4",
+              "volume": "7,1",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE NEW MULTI GEAR OIL, API GL-3, SAE 75W-80",
+              "volume": "2,0 (1.6) / 2,5 (1.8)",
+              "note": ""
+            },
+            {
+              "name": "Жидкость Twin Clutch SST (2.0 турбо)",
+              "spec": "MITSUBISHI MOTORS GENUINE SSTF-I",
+              "volume": "7,6",
+              "note": "Включая 0,5 л в маслоохладителе"
+            },
+            {
+              "name": "Масло раздаточной коробки (2.0 турбо)",
+              "spec": "MITSUBISHI MOTORS GENUINE LSD",
+              "volume": "0,8",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала (2.0 турбо)",
+              "spec": "MITSUBISHI MOTORS GENUINE LSD",
+              "volume": "0,55",
+              "note": ""
+            },
+            {
+              "name": "Жидкость системы AWC (2.0 турбо)",
+              "spec": "MITSUBISHI MOTORS GENUINE ATF SP III",
+              "volume": "0,9",
+              "note": "Включая гидравлические трубопроводы"
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "480–520 г",
+              "note": ""
             }
           ]
         },
@@ -27666,12 +27984,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Моторное масло в извлечённом фрагменте не разобрано. Годы выпуска и мощность не вносил.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026. Руководство 2014 г. включает модификацию 2.0 турбо (SST, AWC).",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi Lancer 2014 (PDF, текст извлечён; сверить)",
-            "page": "600–601",
-            "note": "Заправочный объем"
+            "title": "Руководство по эксплуатации Mitsubishi Lancer 2014 (сверено по PDF 22.12.2026)",
+            "page": "599–601",
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -27692,27 +28010,75 @@ window.AUTO_DATA = {
           "fluids": [
             {
               "name": "Моторное масло, 2.0 (поддон)",
-              "spec": "Mitsubishi Motors Genuine (см. стр. 87)",
+              "spec": "См. стр. 8-7 руководства",
               "volume": "4,0",
-              "note": "Масляный фильтр 0,3 л; маслоохладитель 0,1 л"
+              "note": "Фильтр 0,3 л; маслоохладитель 0,1 л (если есть)"
             },
             {
               "name": "Моторное масло, 2.4 (поддон)",
-              "spec": "Mitsubishi Motors Genuine (см. стр. 87)",
+              "spec": "См. стр. 8-7 руководства",
               "volume": "4,3",
-              "note": "Масляный фильтр 0,3 л; маслоохладитель 0,1 л"
+              "note": "Фильтр 0,3 л"
             },
             {
               "name": "Моторное масло, 3.0 (поддон)",
-              "spec": "Mitsubishi Motors Genuine (см. стр. 87)",
+              "spec": "См. стр. 8-7 руководства",
               "volume": "4,0",
-              "note": "Масляный фильтр 0,3 л"
+              "note": "Фильтр 0,3 л"
             },
             {
-              "name": "Тормозная жидкость",
+              "name": "Тормозная жидкость / жидкость сцепления",
               "spec": "DOT3 или DOT4",
               "volume": "по потребности",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "4,5",
+              "note": ""
+            },
+            {
+              "name": "Охлаждающая жидкость",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
+              "volume": "6,0 (2.0 и 2.4) / 9,0 (3.0)",
+              "note": ""
+            },
+            {
+              "name": "Масло АКПП (3.0)",
+              "spec": "MITSUBISHI MOTORS GENUINE ATF-J3",
+              "volume": "8,2",
+              "note": ""
+            },
+            {
+              "name": "Жидкость вариатора (CVT)",
+              "spec": "MITSUBISHI MOTORS GENUINE CVTF-J4",
+              "volume": "7,1",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE NEW MULTI GEAR OIL, API GL-3, SAE 75W-80",
+              "volume": "2,5 (5-ступенчатая) / 2,2 (6-ступенчатая)",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "0,5",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "0,4",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "430–470 г",
+              "note": ""
             }
           ]
         },
@@ -27834,12 +28200,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Годы выпуска и мощность не вносил. Охлаждающая жидкость и омыватель в извлечённом фрагменте не разобраны.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi Outlander 2014 (PDF, текст извлечён; сверить)",
-            "page": "570–571",
-            "note": "Заправочный объем"
+            "title": "Руководство по эксплуатации Mitsubishi Outlander 2014 (сверено по PDF 22.12.2026)",
+            "page": "569–571",
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -27860,27 +28226,75 @@ window.AUTO_DATA = {
           "fluids": [
             {
               "name": "Моторное масло, 2.0 (поддон)",
-              "spec": "Mitsubishi Motors Genuine (см. стр. 87)",
+              "spec": "См. стр. 8-7 руководства",
               "volume": "4,0",
-              "note": "Масляный фильтр 0,3 л; маслоохладитель 0,1 л"
+              "note": "Фильтр 0,3 л; маслоохладитель 0,1 л (если есть)"
             },
             {
               "name": "Моторное масло, 2.4 (поддон)",
-              "spec": "Mitsubishi Motors Genuine (см. стр. 87)",
+              "spec": "См. стр. 8-7 руководства",
               "volume": "4,3",
-              "note": "Масляный фильтр 0,3 л"
+              "note": "Фильтр 0,3 л"
             },
             {
               "name": "Моторное масло, 3.0 (поддон)",
-              "spec": "Mitsubishi Motors Genuine (см. стр. 87)",
+              "spec": "См. стр. 8-7 руководства",
               "volume": "4,0",
-              "note": "Масляный фильтр 0,3 л"
+              "note": "Фильтр 0,3 л"
             },
             {
-              "name": "Тормозная жидкость",
+              "name": "Тормозная жидкость / жидкость сцепления",
               "spec": "DOT3 или DOT4",
               "volume": "по потребности",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "4,5",
+              "note": ""
+            },
+            {
+              "name": "Охлаждающая жидкость",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
+              "volume": "6,0 (2.0 и 2.4) / 9,0 (3.0)",
+              "note": ""
+            },
+            {
+              "name": "Масло АКПП (3.0)",
+              "spec": "MITSUBISHI MOTORS GENUINE ATF-J3",
+              "volume": "8,2",
+              "note": ""
+            },
+            {
+              "name": "Жидкость вариатора (CVT)",
+              "spec": "MITSUBISHI MOTORS GENUINE CVTF-J4",
+              "volume": "6,9",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE NEW MULTI GEAR OIL, API GL-3, SAE 75W-80",
+              "volume": "2,5 (5-ступенчатая) / 2,2 (6-ступенчатая)",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "0,5",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "0,4",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "430–470 г",
+              "note": ""
             }
           ]
         },
@@ -28002,12 +28416,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Годы выпуска и мощность не вносил. Охлаждающая жидкость и омыватель в извлечённом фрагменте не разобраны.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi Outlander 2016 (PDF, текст извлечён; сверить)",
-            "page": "582–583",
-            "note": "Заправочный объем"
+            "title": "Руководство по эксплуатации Mitsubishi Outlander 2016 (сверено по PDF 22.12.2026)",
+            "page": "581–583",
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -28027,22 +28441,52 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Моторное масло, бензиновый двигатель (поддон)",
-              "spec": "Mitsubishi Motors Genuine (см. стр. 118)",
+              "name": "Моторное масло (поддон)",
+              "spec": "См. стр. 11-8 руководства",
               "volume": "4,3",
-              "note": "Масляный фильтр 0,3 л"
+              "note": "Фильтр 0,3 л"
             },
             {
-              "name": "Тормозная жидкость",
+              "name": "Тормозная жидкость / жидкость сцепления",
               "spec": "DOT3 или DOT4",
               "volume": "по потребности",
-              "note": "Справочно"
+              "note": ""
             },
             {
               "name": "Жидкость омывателя",
-              "spec": "—",
+              "spec": "",
               "volume": "4,5",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
+              "volume": "7,5 (без электрического отопителя) / 9,0 (с ним)",
+              "note": ""
+            },
+            {
+              "name": "Охлаждающая жидкость заднего электродвигателя (включая 1,07 л в бачке)",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
+              "volume": "6,5",
+              "note": ""
+            },
+            {
+              "name": "Жидкость переднего электродвигателя",
+              "spec": "MITSUBISHI MOTORS GENUINE CVTF-J4",
+              "volume": "2,2",
+              "note": ""
+            },
+            {
+              "name": "Масло передней / задней оси",
+              "spec": "MITSUBISHI MOTORS GENUINE ATF SP III",
+              "volume": "3,46 / 0,85",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "570–610 г",
+              "note": ""
             }
           ]
         },
@@ -28164,12 +28608,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Годы выпуска и мощность не вносил. Тяговая батарея и охлаждение не разобраны.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi Outlander PHEV 2014 (PDF, текст извлечён; сверить)",
+            "title": "Руководство по эксплуатации Mitsubishi Outlander PHEV 2014 (сверено по PDF 22.12.2026)",
             "page": "615–616",
-            "note": "Заправочные объемы"
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -28189,22 +28633,88 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Моторное масло, 3.8 (поддон)",
-              "spec": "Mitsubishi Motors Genuine",
+              "name": "Моторное масло, 3.0 (поддон)",
+              "spec": "См. стр. 8-6 руководства",
               "volume": "4,3",
-              "note": "Масляный фильтр 0,3 л; маслоохладитель 0,3 л"
+              "note": "Фильтр 0,3 л; маслоохладитель 0,3 л"
+            },
+            {
+              "name": "Моторное масло, 3.2 DI-D (поддон)",
+              "spec": "См. стр. 8-6 руководства",
+              "volume": "7,5",
+              "note": "Фильтр 1,0 л; маслоохладитель 1,3 л"
+            },
+            {
+              "name": "Моторное масло, 3.8 (поддон)",
+              "spec": "См. стр. 8-6 руководства",
+              "volume": "4,3",
+              "note": "Фильтр 0,3 л; маслоохладитель 0,3 л"
             },
             {
               "name": "Масло АКПП, 3.2 DI-D",
               "spec": "MITSUBISHI MOTORS GENUINE ATF PA",
               "volume": "10,9",
-              "note": "Справочно"
+              "note": "Маслоизмерительного щупа нет"
             },
             {
               "name": "Масло АКПП, 3.0 и 3.8",
               "spec": "MITSUBISHI MOTORS GENUINE ATF SP III",
               "volume": "9,7",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Тормозная жидкость / жидкость сцепления",
+              "spec": "DOT3 или DOT4",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "5,1 (передний) / 1,4 (задний)",
+              "note": ""
+            },
+            {
+              "name": "Жидкость ГУР",
+              "spec": "MITSUBISHI MOTORS GENUINE PSF",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT или аналог",
+              "volume": "9,0 (без заднего кондиционера) / 10,5 (с задним)",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF, API GL-3, SAE 75W-85",
+              "volume": "3,2",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF GL-3 75W-85 или Multi Gear Oil GL-4 75W-85",
+              "volume": "2,8",
+              "note": ""
+            },
+            {
+              "name": "Масло переднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,15",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,6",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "530–570 г (без заднего) / 850–890 г (с задним)",
+              "note": ""
             }
           ]
         },
@@ -28326,12 +28836,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Годы выпуска и мощность не вносил. Охлаждающая жидкость и тормозная в извлечённом фрагменте не разобраны.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi Pajero (PDF, текст извлечён; таблица «Заправочные объемы», сверить)",
-            "page": "598",
-            "note": "Заправочный объем"
+            "title": "Руководство по эксплуатации Mitsubishi Pajero 2013 (сверено по PDF 22.12.2026)",
+            "page": "597–598",
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -28351,22 +28861,88 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Моторное масло, 3.8 (поддон)",
-              "spec": "Mitsubishi Motors Genuine",
+              "name": "Моторное масло, 3.0 (поддон)",
+              "spec": "См. стр. 8-6 руководства",
               "volume": "4,3",
-              "note": "Масляный фильтр 0,3 л; маслоохладитель 0,3 л"
+              "note": "Фильтр 0,3 л; маслоохладитель 0,3 л"
+            },
+            {
+              "name": "Моторное масло, 3.2 DI-D (поддон)",
+              "spec": "См. стр. 8-6 руководства",
+              "volume": "7,5",
+              "note": "Фильтр 1,0 л; маслоохладитель 1,3 л"
+            },
+            {
+              "name": "Моторное масло, 3.8 (поддон)",
+              "spec": "См. стр. 8-6 руководства",
+              "volume": "4,3",
+              "note": "Фильтр 0,3 л; маслоохладитель 0,3 л"
             },
             {
               "name": "Масло АКПП, 3.2 DI-D",
               "spec": "MITSUBISHI MOTORS GENUINE ATF PA",
               "volume": "10,9",
-              "note": "Справочно"
+              "note": "Маслоизмерительного щупа нет"
             },
             {
               "name": "Масло АКПП, 3.0 и 3.8",
               "spec": "MITSUBISHI MOTORS GENUINE ATF SP III",
               "volume": "9,7",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Тормозная жидкость / жидкость сцепления",
+              "spec": "DOT3 или DOT4",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "5,1 (передний) / 1,4 (задний)",
+              "note": ""
+            },
+            {
+              "name": "Жидкость ГУР",
+              "spec": "MITSUBISHI MOTORS GENUINE PSF",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT или аналог",
+              "volume": "9,0 (без заднего кондиционера) / 10,5 (с задним)",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF, API GL-3, SAE 75W-85",
+              "volume": "3,2",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF GL-3 75W-85 или Multi Gear Oil GL-4 75W-85",
+              "volume": "2,8",
+              "note": ""
+            },
+            {
+              "name": "Масло переднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,15",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,6",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "530–570 г (без заднего) / 850–890 г (с задним)",
+              "note": ""
             }
           ]
         },
@@ -28488,12 +29064,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Годы выпуска и мощность не вносил. Охлаждающая жидкость и тормозная в извлечённом фрагменте не разобраны.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi Pajero (PDF, текст извлечён; таблица «Заправочные объемы», сверить)",
-            "page": "598–599",
-            "note": "Заправочный объем"
+            "title": "Руководство по эксплуатации Mitsubishi Pajero 2014 (сверено по PDF 22.12.2026)",
+            "page": "597–599",
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -28513,22 +29089,88 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Моторное масло, 3.8 (поддон)",
-              "spec": "Mitsubishi Motors Genuine",
+              "name": "Моторное масло, 3.0 (поддон)",
+              "spec": "См. стр. 8-6 руководства",
               "volume": "4,3",
-              "note": "Масляный фильтр 0,3 л; маслоохладитель 0,3 л"
+              "note": "Фильтр 0,3 л; маслоохладитель 0,3 л"
+            },
+            {
+              "name": "Моторное масло, 3.2 DI-D (поддон)",
+              "spec": "См. стр. 8-6 руководства",
+              "volume": "7,5",
+              "note": "Фильтр 1,0 л; маслоохладитель 1,3 л"
+            },
+            {
+              "name": "Моторное масло, 3.8 (поддон)",
+              "spec": "См. стр. 8-6 руководства",
+              "volume": "4,3",
+              "note": "Фильтр 0,3 л; маслоохладитель 0,3 л"
             },
             {
               "name": "Масло АКПП, 3.2 DI-D",
               "spec": "MITSUBISHI MOTORS GENUINE ATF PA",
               "volume": "10,9",
-              "note": "Справочно"
+              "note": "Маслоизмерительного щупа нет"
             },
             {
               "name": "Масло АКПП, 3.0 и 3.8",
               "spec": "MITSUBISHI MOTORS GENUINE ATF SP III",
               "volume": "9,7",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Тормозная жидкость / жидкость сцепления",
+              "spec": "DOT3 или DOT4",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "5,1 (передний) / 1,4 (задний)",
+              "note": ""
+            },
+            {
+              "name": "Жидкость ГУР",
+              "spec": "MITSUBISHI MOTORS GENUINE PSF",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT или аналог",
+              "volume": "9,0 (без заднего кондиционера) / 10,5 (с задним)",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF, API GL-3, SAE 75W-85",
+              "volume": "3,2",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF GL-3 75W-85 или Multi Gear Oil GL-4 75W-85",
+              "volume": "2,8",
+              "note": ""
+            },
+            {
+              "name": "Масло переднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,15",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,6",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "530–570 г (без заднего) / 850–890 г (с задним)",
+              "note": ""
             }
           ]
         },
@@ -28650,12 +29292,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Годы выпуска и мощность не вносил. Охлаждающая жидкость и тормозная в извлечённом фрагменте не разобраны.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi Pajero (PDF, текст извлечён; таблица «Заправочные объемы», сверить)",
-            "page": "566–567",
-            "note": "Заправочный объем"
+            "title": "Руководство по эксплуатации Mitsubishi Pajero 2015 (сверено по PDF 22.12.2026)",
+            "page": "565–567",
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -29161,16 +29803,82 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Охлаждающая жидкость, 2.5 (включая 0,65 л в расширительном бачке)",
-              "spec": "DIA QUEEN SUPER LONG LIFE COOLANT или аналог",
-              "volume": "8,2",
-              "note": "Справочно"
+              "name": "Моторное масло, 2.5 (поддон)",
+              "spec": "См. стр. 8-5 руководства",
+              "volume": "5,5",
+              "note": "Фильтр 0,8 л; маслоохладитель 0,1 л"
             },
             {
-              "name": "Охлаждающая жидкость, 3.0",
-              "spec": "DIA QUEEN SUPER LONG LIFE COOLANT или аналог",
+              "name": "Моторное масло, 3.0 (поддон)",
+              "spec": "См. стр. 8-5 руководства",
+              "volume": "4,0",
+              "note": "Фильтр 0,3 л"
+            },
+            {
+              "name": "Охлаждающая жидкость, 2.5 (включая 0,65 л в бачке)",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT или аналог",
+              "volume": "8,2",
+              "note": ""
+            },
+            {
+              "name": "Охлаждающая жидкость, 3.0 (включая 0,65 л в бачке)",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
               "volume": "11,0",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Масло АКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE ATF SP III",
+              "volume": "9,7",
+              "note": ""
+            },
+            {
+              "name": "Тормозная жидкость / жидкость сцепления",
+              "spec": "DOT3 или DOT4",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Жидкость ГУР",
+              "spec": "MITSUBISHI MOTORS GENUINE PSF",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "4,5",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF, API GL-3, SAE 75W-85",
+              "volume": "3,4",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF GL-3 75W-85 или Multi Gear Oil GL-4 75W-85",
+              "volume": "2,5",
+              "note": ""
+            },
+            {
+              "name": "Масло переднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,2",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "2,1",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "630–670 г",
+              "note": ""
             }
           ]
         },
@@ -29292,12 +30000,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Масло и трансмиссии в извлечённом фрагменте не разобраны. Годы выпуска не вносил.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi Pajero Sport 2012 (PDF, текст извлечён; сверить)",
+            "title": "Руководство по эксплуатации Mitsubishi Pajero Sport 2012 (сверено по PDF 22.12.2026)",
             "page": "503–504",
-            "note": "Заправочные объемы"
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -29317,10 +30025,82 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Охлаждающая жидкость, 2.5 (включая 0,65 л в расширительном бачке)",
+              "name": "Моторное масло, 2.5 (поддон)",
+              "spec": "См. стр. 8-5 руководства",
+              "volume": "5,5",
+              "note": "Фильтр 0,8 л; маслоохладитель 0,1 л"
+            },
+            {
+              "name": "Моторное масло, 3.0 (поддон)",
+              "spec": "См. стр. 8-5 руководства",
+              "volume": "4,0",
+              "note": "Фильтр 0,3 л"
+            },
+            {
+              "name": "Охлаждающая жидкость, 2.5 (включая 0,65 л в бачке)",
               "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT или аналог",
               "volume": "8,2",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Охлаждающая жидкость, 3.0 (включая 0,65 л в бачке)",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
+              "volume": "11,0",
+              "note": ""
+            },
+            {
+              "name": "Масло АКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE ATF SP III",
+              "volume": "9,7",
+              "note": ""
+            },
+            {
+              "name": "Тормозная жидкость / жидкость сцепления",
+              "spec": "DOT3 или DOT4",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Жидкость ГУР",
+              "spec": "MITSUBISHI MOTORS GENUINE PSF",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "4,5",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF, API GL-3, SAE 75W-85",
+              "volume": "3,4",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE MTF GL-3 75W-85 или Multi Gear Oil GL-4 75W-85",
+              "volume": "2,5",
+              "note": ""
+            },
+            {
+              "name": "Масло переднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,2",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "2,1",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "630–670 г",
+              "note": ""
             }
           ]
         },
@@ -29442,12 +30222,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Значение для 3.0 и трансмиссии в извлечённом фрагменте не разобраны. Годы выпуска не вносил.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi Pajero Sport 2014 (PDF, текст извлечён; сверить)",
+            "title": "Руководство по эксплуатации Mitsubishi Pajero Sport 2014 (сверено по PDF 22.12.2026)",
             "page": "492–493",
-            "note": "Заправочные объемы"
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -29467,16 +30247,76 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Охлаждающая жидкость (включая 0,65 л в расширительном бачке)",
-              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT или аналог",
-              "volume": "9,0 (сверить по колонке: бензин / дизель)",
-              "note": "Сверить"
+              "name": "Моторное масло, бензин (поддон)",
+              "spec": "См. стр. 10-7 руководства",
+              "volume": "4,0",
+              "note": "Фильтр 0,3 л"
             },
             {
-              "name": "Тормозная жидкость",
+              "name": "Моторное масло, дизель (поддон)",
+              "spec": "См. стр. 10-7 руководства",
+              "volume": "8,0",
+              "note": "Фильтр 0,3 л; маслоохладитель 0,1 л"
+            },
+            {
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
+              "volume": "9,0 (бензин) / 7,7 (дизель)",
+              "note": ""
+            },
+            {
+              "name": "Тормозная жидкость / жидкость сцепления",
               "spec": "DOT3 или DOT4",
               "volume": "по потребности",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Жидкость ГУР",
+              "spec": "MITSUBISHI MOTORS GENUINE PSF",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "3,5",
+              "note": ""
+            },
+            {
+              "name": "Жидкость АКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE ATF-MA1",
+              "volume": "10,4 (бензин) / 12,8 (дизель)",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE NEW MULTI GEAR OIL ECO, API GL-4, SAE 75W-80",
+              "volume": "2,2",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE NEW MULTI GEAR OIL ECO, API GL-4, SAE 75W-80",
+              "volume": "1,34",
+              "note": ""
+            },
+            {
+              "name": "Масло переднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,2",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil ECOLOGY, API GL-5, SAE 80",
+              "volume": "2,1",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "530–570 г",
+              "note": ""
             }
           ]
         },
@@ -29598,12 +30438,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Моторное масло и трансмиссии в извлечённом фрагменте не разобраны. Годы выпуска не вносил.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi Pajero Sport 2016 (PDF, текст извлечён; сверить)",
+            "title": "Руководство по эксплуатации Mitsubishi Pajero Sport 2016 (сверено по PDF 22.12.2026)",
             "page": "627–629",
-            "note": "Заправочные объемы"
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -29623,16 +30463,76 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Охлаждающая жидкость (включая 0,65 л в расширительном бачке)",
-              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT или аналог",
-              "volume": "9,0 (сверить по колонке: бензин / дизель)",
-              "note": "Сверить"
+              "name": "Моторное масло, бензин (поддон)",
+              "spec": "См. стр. 10-7 руководства",
+              "volume": "4,0",
+              "note": "Фильтр 0,3 л"
             },
             {
-              "name": "Тормозная жидкость",
+              "name": "Моторное масло, дизель (поддон)",
+              "spec": "См. стр. 10-7 руководства",
+              "volume": "8,0",
+              "note": "Фильтр 0,3 л; маслоохладитель 0,1 л"
+            },
+            {
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
+              "volume": "9,0 (бензин) / 7,7 (дизель)",
+              "note": ""
+            },
+            {
+              "name": "Тормозная жидкость / жидкость сцепления",
               "spec": "DOT3 или DOT4",
               "volume": "по потребности",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Жидкость ГУР",
+              "spec": "MITSUBISHI MOTORS GENUINE PSF",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "3,5",
+              "note": ""
+            },
+            {
+              "name": "Жидкость АКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE ATF-MA1",
+              "volume": "10,4 (бензин) / 12,8 (дизель)",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE NEW MULTI GEAR OIL ECO, API GL-4, SAE 75W-80",
+              "volume": "2,2",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE NEW MULTI GEAR OIL ECO, API GL-4, SAE 75W-80",
+              "volume": "1,34",
+              "note": ""
+            },
+            {
+              "name": "Масло переднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,2",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil ECOLOGY, API GL-5, SAE 80",
+              "volume": "2,1",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "530–570 г / 770–810 г (с кондиционером для задних пассажиров)",
+              "note": ""
             }
           ]
         },
@@ -29754,12 +30654,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Моторное масло и трансмиссии в извлечённом фрагменте не разобраны. Годы выпуска не вносил.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi Pajero Sport 2017 (PDF, текст извлечён; сверить)",
+            "title": "Руководство по эксплуатации Mitsubishi Pajero Sport 2017 (сверено по PDF 22.12.2026)",
             "page": "663–665",
-            "note": "Заправочные объемы"
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -29779,16 +30679,76 @@ window.AUTO_DATA = {
           "intervals": [],
           "fluids": [
             {
-              "name": "Охлаждающая жидкость (включая 0,65 л в расширительном бачке)",
-              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT или аналог",
-              "volume": "9,0 (сверить по колонке: бензин / дизель)",
-              "note": "Сверить"
+              "name": "Моторное масло, бензин (поддон)",
+              "spec": "См. стр. 10-7 руководства",
+              "volume": "4,0",
+              "note": "Фильтр 0,3 л"
             },
             {
-              "name": "Тормозная жидкость",
+              "name": "Моторное масло, дизель (поддон)",
+              "spec": "См. стр. 10-7 руководства",
+              "volume": "8,0",
+              "note": "Фильтр 0,3 л; маслоохладитель 0,1 л"
+            },
+            {
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
+              "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
+              "volume": "9,0 (бензин) / 7,7 (дизель)",
+              "note": ""
+            },
+            {
+              "name": "Тормозная жидкость / жидкость сцепления",
               "spec": "DOT3 или DOT4",
               "volume": "по потребности",
-              "note": "Справочно"
+              "note": ""
+            },
+            {
+              "name": "Жидкость ГУР",
+              "spec": "MITSUBISHI MOTORS GENUINE PSF",
+              "volume": "по потребности",
+              "note": ""
+            },
+            {
+              "name": "Жидкость омывателя",
+              "spec": "",
+              "volume": "3,5",
+              "note": ""
+            },
+            {
+              "name": "Жидкость АКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE ATF-MA1",
+              "volume": "10,4 (бензин) / 12,8 (дизель)",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП",
+              "spec": "MITSUBISHI MOTORS GENUINE NEW MULTI GEAR OIL ECO, API GL-4, SAE 75W-80",
+              "volume": "2,2",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE NEW MULTI GEAR OIL ECO, API GL-4, SAE 75W-80",
+              "volume": "1,34",
+              "note": ""
+            },
+            {
+              "name": "Масло переднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil, API GL-5, SAE 80",
+              "volume": "1,2",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE Super Hypoid Gear Oil ECOLOGY, API GL-5, SAE 80",
+              "volume": "2,1",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "530–570 г / 770–810 г (с кондиционером для задних пассажиров)",
+              "note": ""
             }
           ]
         },
@@ -29910,12 +30870,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Моторное масло и трансмиссии в извлечённом фрагменте не разобраны. Годы выпуска не вносил.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi Pajero Sport 2018 (PDF, текст извлечён; сверить)",
+            "title": "Руководство по эксплуатации Mitsubishi Pajero Sport 2018 (сверено по PDF 22.12.2026)",
             "page": "669–671",
-            "note": "Заправочные объемы"
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -36586,33 +37546,63 @@ window.AUTO_DATA = {
           "fluids": [
             {
               "name": "Моторное масло, 1.6 (поддон)",
-              "spec": "Mitsubishi Motors Genuine",
+              "spec": "См. стр. 8-6 руководства",
               "volume": "4,0",
-              "note": "Масляный фильтр 0,2 л"
+              "note": "Фильтр 0,2 л"
             },
             {
               "name": "Моторное масло, 1.8 и 2.0 (поддон)",
-              "spec": "Mitsubishi Motors Genuine (см. стр. 86)",
+              "spec": "См. стр. 8-6 руководства",
               "volume": "4,0",
-              "note": "Масляный фильтр 0,3 л"
+              "note": "Фильтр 0,3 л"
             },
             {
-              "name": "Тормозная жидкость",
+              "name": "Тормозная жидкость / жидкость сцепления",
               "spec": "DOT3 или DOT4",
               "volume": "по потребности",
-              "note": "Справочно"
+              "note": ""
             },
             {
               "name": "Жидкость омывателя",
-              "spec": "—",
+              "spec": "",
               "volume": "4,5",
-              "note": "Справочно"
+              "note": ""
             },
             {
-              "name": "Охлаждающая жидкость, 1.6",
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
               "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
-              "volume": "6,0 (включая 0,65 л в расширительном бачке)",
-              "note": "Сверить: объём для 1.8 и 2.0 в извлечённом тексте не разобран"
+              "volume": "6,0 (1.6) / 7,5 (1.8 и 2.0)",
+              "note": ""
+            },
+            {
+              "name": "Жидкость вариатора CVT",
+              "spec": "MITSUBISHI MOTORS GENUINE CVTF-J4",
+              "volume": "7,1",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП (5-ступенчатая)",
+              "spec": "MITSUBISHI MOTORS GENUINE NEW MULTI GEAR OIL, API GL-3, SAE 75W-80",
+              "volume": "2,0 (1.6) / 2,5 (2.0)",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE гипоидное, API GL-5, SAE 80",
+              "volume": "0,5",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE гипоидное, API GL-5, SAE 80",
+              "volume": "0,4",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "480–520 г",
+              "note": ""
             }
           ]
         },
@@ -36734,12 +37724,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Годы выпуска и мощность не вносил.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi (PDF, текст извлечён; таблица «Заправочные объемы», сверить)",
-            "page": "544–545",
-            "note": "Заправочные объемы"
+            "title": "Руководство по эксплуатации Mitsubishi ASX 2014 (сверено по PDF 22.12.2026)",
+            "page": "544–546",
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
@@ -36760,33 +37750,63 @@ window.AUTO_DATA = {
           "fluids": [
             {
               "name": "Моторное масло, 1.6 (поддон)",
-              "spec": "Mitsubishi Motors Genuine",
+              "spec": "См. стр. 8-6 руководства",
               "volume": "4,0",
-              "note": "Масляный фильтр 0,2 л"
+              "note": "Фильтр 0,2 л"
             },
             {
               "name": "Моторное масло, 1.8 и 2.0 (поддон)",
-              "spec": "Mitsubishi Motors Genuine (см. стр. 86)",
+              "spec": "См. стр. 8-6 руководства",
               "volume": "4,0",
-              "note": "Масляный фильтр 0,3 л"
+              "note": "Фильтр 0,3 л"
             },
             {
-              "name": "Тормозная жидкость",
+              "name": "Тормозная жидкость / жидкость сцепления",
               "spec": "DOT3 или DOT4",
               "volume": "по потребности",
-              "note": "Справочно"
+              "note": ""
             },
             {
               "name": "Жидкость омывателя",
-              "spec": "—",
+              "spec": "",
               "volume": "4,5",
-              "note": "Справочно"
+              "note": ""
             },
             {
-              "name": "Охлаждающая жидкость, 1.6",
+              "name": "Охлаждающая жидкость (включая 0,65 л в бачке)",
               "spec": "MITSUBISHI MOTORS GENUINE SUPER LONG LIFE COOLANT PREMIUM или аналог",
-              "volume": "6,0 (включая 0,65 л в расширительном бачке)",
-              "note": "Сверить: объём для 1.8 и 2.0 в извлечённом тексте не разобран"
+              "volume": "6,0 (1.6) / 7,5 (1.8 и 2.0)",
+              "note": ""
+            },
+            {
+              "name": "Жидкость вариатора CVT",
+              "spec": "MITSUBISHI MOTORS GENUINE CVTF-J4",
+              "volume": "6,9",
+              "note": ""
+            },
+            {
+              "name": "Масло МКПП (5-ступенчатая)",
+              "spec": "MITSUBISHI MOTORS GENUINE NEW MULTI GEAR OIL, API GL-3, SAE 75W-80",
+              "volume": "2,0 (1.6) / 2,5 (2.0)",
+              "note": ""
+            },
+            {
+              "name": "Масло раздаточной коробки",
+              "spec": "MITSUBISHI MOTORS GENUINE гипоидное, API GL-5, SAE 80",
+              "volume": "0,5",
+              "note": ""
+            },
+            {
+              "name": "Масло заднего дифференциала",
+              "spec": "MITSUBISHI MOTORS GENUINE гипоидное, API GL-5, SAE 80",
+              "volume": "0,4",
+              "note": ""
+            },
+            {
+              "name": "Хладагент кондиционера",
+              "spec": "HFC-134a",
+              "volume": "480–520 г",
+              "note": ""
             }
           ]
         },
@@ -36908,12 +37928,12 @@ window.AUTO_DATA = {
         ],
         "faults": [],
         "labor": [],
-        "notes": "Годы выпуска и мощность не вносил.",
+        "notes": "Годы выпуска и мощность не вносил. Таблица заправочных объёмов внесена полностью, сверено по PDF 22.12.2026.",
         "sources": [
           {
-            "title": "Руководство по эксплуатации Mitsubishi (PDF, текст извлечён; таблица «Заправочные объемы», сверить)",
-            "page": "554–555",
-            "note": "Заправочные объемы"
+            "title": "Руководство по эксплуатации Mitsubishi ASX 2015 (сверено по PDF 22.12.2026)",
+            "page": "554–556",
+            "note": "Таблица «Заправочные объемы»"
           }
         ]
       }
