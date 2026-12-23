@@ -2,27 +2,33 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>АвтоСправочник — данные по ремонту автомобилей</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#/">
-      <span class="brand-mark">АС</span>
+      <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-text">АвтоСправочник</span>
     </a>
+    <h1 class="ask">Какую машину чиним?</h1>
     <div class="search">
-      <input id="search" type="search" placeholder="Поиск: марка, модель, код двигателя, код ошибки…" autocomplete="off">
-      <div id="search-results" class="search-results" hidden></div>
+      <div class="search-box">
+        <input id="search" type="search" aria-label="Поиск по справочнику" placeholder="Марка, мотор или код ошибки" autocomplete="off">
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <p class="examples">Например: <button type="button" data-ex="киа рио">киа рио</button> <button type="button" data-ex="4B11">4B11</button> <button type="button" data-ex="P0300">P0300</button></p>
     </div>
     <nav class="topnav">
       <a href="#/" data-nav="home">Автомобили</a>
       <a href="#/dtc" data-nav="dtc">Коды ошибок</a>
       <a href="#/data" data-nav="data">Данные</a>
       <a href="cabinet.html">Кабинет</a>
-      <button id="edit-toggle" class="btn btn-ghost" type="button" title="Включить редактирование">✎ Редактировать</button>
     </nav>
+    <button id="edit-toggle" class="btn btn-ghost" type="button" title="Включить редактирование"><span class="lbl">Редактировать</span></button>
   </header>
 
   <div id="banner" class="banner" hidden></div>
