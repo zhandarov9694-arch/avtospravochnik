@@ -302,15 +302,20 @@ table.data td[data-label="Номер OEM"] { min-width: 170px; font-weight: 600;
 .scheme .s-part { fill: var(--line); stroke: var(--ink); stroke-width: 2; }
 .scheme .s-line { fill: none; stroke: var(--muted); stroke-width: 1.5; }
 .scheme .s-shoe { fill: var(--petrol-2); stroke: var(--ink); stroke-width: 1.5; }
-.scheme .s-bolt { fill: var(--muted); stroke: var(--card); stroke-width: 2; }
-.scheme .s-hose { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.scheme .s-bolt { fill: var(--muted); stroke: var(--ink); stroke-width: 1; }
+.scheme .s-to { fill: none; stroke: var(--ink); stroke-linejoin: round; }
+.scheme .s-ti { fill: none; stroke: var(--line); stroke-linejoin: round; }
+.scheme .s-lining { fill: var(--muted); stroke: var(--ink); stroke-width: 1.5; }
 .scheme .s-chain { fill: none; stroke: var(--ink); stroke-width: 11; }
 .scheme .s-chain-in { fill: none; stroke: var(--card); stroke-width: 5; stroke-dasharray: 6 5; }
-.scheme .s-band { fill: none; stroke: var(--ink); stroke-width: 26; }
-.scheme .s-band-in { fill: none; stroke: var(--line); stroke-width: 22; }
-.scheme .s-spring { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
-.scheme .s-coil { stroke-width: 6; }
-.scheme .s-mark { fill: var(--mark); stroke: #1b2624; stroke-width: 1.5; }
+.scheme .s-teeth { fill: none; stroke: var(--ink); stroke-width: 7; stroke-dasharray: 4 3; }
+.scheme .s-axis { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 8 4; }
+.scheme .s-dot { fill: var(--link); stroke: var(--card); stroke-width: 1.5; }
+.scheme .s-cap { font-family: var(--cond); font-weight: 700; font-size: 15px; fill: var(--muted); }
+.s-p[data-pt] { cursor: pointer; }
+.s-p.on :is(.s-body, .s-part, .s-shoe, .s-bolt, .s-dot) { fill: var(--mark); stroke: #1b2624; }
+.s-p.on .s-ti { stroke: var(--mark); }
+.s-p.on .s-to { stroke: #1b2624; }
 .s-pt { cursor: pointer; outline: none; }
 .s-pt path { stroke: var(--link); stroke-width: 2; }
 .s-pt .s-hit { fill: transparent; }

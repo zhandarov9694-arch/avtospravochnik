@@ -537,21 +537,28 @@
       var row = v.sections.torque.filter(function (r) { return p.torque && r.part === p.torque; })[0] || {};
       return { title: p.title, value: row.value, note: [p.note, row.note].filter(filled).join(". ") };
     });
-    // Место точки: сначала more (по названию), потом pts (по номеру). Без места — без номера, в список «Нет на рисунке»
-    var shown = 0;
+    // Точка узла (p.at) называет деталь схемы; без детали — без номера, в список «Нет на рисунке»
+    var shown = 0, owner = {};
     pts.forEach(function (p, i) {
-      p.pic = sch && ((sch.more || []).filter(function (m) { return m.re.test(p.title); })[0] || sch.pts[i + 1]);
-      p.num = !sch || p.pic ? ++shown : 0;
+      p.at = sch ? [].concat(u.points[i].at || []).filter(function (k) { return sch.parts[k]; }) : [];
+      p.num = !sch || p.at.length ? ++shown : 0;
+      p.at.forEach(function (k) { owner[k] = i + 1; });
     });
+    function layer(under) {
+      return Object.keys(sch.parts).filter(function (k) { var a = sch.parts[k]; return !!a.under === under && (owner[k] || !a.opt); }).map(function (k) {
+        return '<g class="s-p" data-part="' + k + '"' + (owner[k] ? ' data-pt="' + owner[k] + '"' : "") + ">" + sch.parts[k].svg + "</g>";
+      }).join("");
+    }
     function short(p) { return !filled(p.value) ? "" : /Н·м|кгс/.test(p.value) ? p.value : p.value + " Н·м"; } // в старых строках единица уже внутри значения
-    var svg = !sch ? "" : '<svg class="scheme" viewBox="' + sch.box + '" role="group" aria-label="' + esc(sch.title) + '">' + sch.svg +
-      pts.map(function (p) { return p.pic && p.pic.svg || ""; }).join("") +
+    var svg = !sch ? "" : '<svg class="scheme" viewBox="' + sch.box + '" role="group" aria-label="' + esc(sch.title) + '">' + sch.svg + layer(true) + (sch.over || "") + layer(false) +
       pts.map(function (p, i) {
-        var a = p.pic; if (!a) return "";
-        return '<g class="s-pt" role="button" tabindex="0" data-pt="' + (i + 1) + '" aria-label="' + esc(p.num + ". " + p.title + " " + short(p)) + '">' +
-          a.to.map(function (t) { return '<path d="M' + a.at.join(" ") + " L" + t.join(" ") + '"/>'; }).join("") +
-          '<circle class="s-hit" cx="' + a.at[0] + '" cy="' + a.at[1] + '" r="27"/><circle class="s-num" cx="' + a.at[0] + '" cy="' + a.at[1] + '" r="17"/>' +
-          '<text x="' + a.at[0] + '" y="' + (a.at[1] + 7) + '">' + p.num + "</text></g>";
+        return p.at.map(function (k, j) {
+          var a = sch.parts[k];
+          return '<g class="s-pt"' + (j ? ' aria-hidden="true"' : ' role="button" tabindex="0" aria-label="' + esc(p.num + ". " + p.title + " " + short(p)) + '"') + ' data-pt="' + (i + 1) + '">' +
+            a.to.map(function (t) { return '<path d="M' + a.at.join(" ") + " L" + t.join(" ") + '"/>'; }).join("") +
+            '<circle class="s-hit" cx="' + a.at[0] + '" cy="' + a.at[1] + '" r="27"/><circle class="s-num" cx="' + a.at[0] + '" cy="' + a.at[1] + '" r="17"/>' +
+            '<text x="' + a.at[0] + '" y="' + (a.at[1] + 7) + '">' + p.num + "</text></g>";
+        }).join("");
       }).join("") + "</svg>";
     function item(p) {
       return '<li><button data-pt="' + (pts.indexOf(p) + 1) + '"><b>' + (p.num || "") + "</b><span>" + esc(p.title) + "</span><i>" + esc(short(p)) + "</i></button></li>";
@@ -563,7 +570,7 @@
       }).join("") + "</div>" +
       (filled(u.warn) ? '<div class="warn-box">' + esc(u.warn) + "</div>" : "") +
       '<div class="unit"><div class="unit-pic">' + svg + '<div class="unit-read" aria-live="polite"></div>' +
-      (sch ? '<p class="hint">' + esc(sch.title) + ". Схема упрощённая, не в масштабе.</p>" : "") + "</div>" +
+      (sch ? '<p class="hint">' + esc(sch.title) + ". Схема упрощённая: масштаб, форма деталей и число колёсных гаек условные.</p>" : "") + "</div>" +
       '<div><ul class="unit-list">' + pts.filter(function (p) { return p.num; }).map(item).join("") + "</ul>" +
       (hidden.length ? '<h4 class="unit-off">Нет на рисунке</h4><ul class="unit-list">' + hidden.map(item).join("") + "</ul>" : "") + "</div></div>" +
       '<div class="row unit-steps-head"><h3>' + esc(u.stepsTitle) + '</h3><span class="muted" id="st-count"></span><span class="spacer"></span><button class="btn btn-sm" id="st-reset">Сбросить отметки</button></div>' +
@@ -581,7 +588,7 @@
       var p = pts[n - 1];
       $all(".unit [data-pt]", box).forEach(function (el) {
         var on = +el.getAttribute("data-pt") === n;
-        el.classList.toggle("on", on); el.setAttribute("aria-pressed", on ? "true" : "false");
+        el.classList.toggle("on", on); if (!el.hasAttribute("data-part")) el.setAttribute("aria-pressed", on ? "true" : "false");
       });
       $(".unit-read", box).innerHTML = '<div class="sum-name">' + (p.num ? p.num + ". " : "") + esc(p.title) + (STALE_RE.test(p.note) ? " " + CHIP_STALE : "") + "</div>" +
         (filled(p.value) ? '<div class="sum-val' + (p.value.length > 14 ? " long" : "") + '">' + esc(short(p)) + "</div>" : "") +
