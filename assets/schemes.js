@@ -28,5 +28,47 @@ window.SCHEMES = {
       '<circle class="s-bolt" cx="140" cy="110" r="10"/><circle class="s-bolt" cx="230" cy="110" r="10"/><circle class="s-bolt" cx="185" cy="420" r="8"/>' +
       '<rect class="s-mark" x="131" y="59" width="18" height="14" rx="4"/><rect class="s-mark" x="221" y="59" width="18" height="14" rx="4"/><rect class="s-mark" x="176" y="441" width="18" height="14" rx="4"/>' +
       '<circle class="s-mark" cx="140" cy="82" r="4"/><circle class="s-mark" cx="230" cy="82" r="4"/><circle class="s-mark" cx="185" cy="433" r="4"/>'
+  },
+  "rear-drum": {
+    title: "Задний тормоз, барабан снят, ступица показана кругом", box: "0 0 360 400",
+    pts: { 1: { at: [306, 46], to: [[204, 116]] }, 2: { at: [54, 46], to: [[158, 132]] }, 3: { at: [28, 200], to: [[62, 200]] },
+      4: { at: [180, 372], to: [[180, 298]] }, 5: { at: [332, 200], to: [[272, 222]] }, 6: { at: [180, 26], to: [[180, 78]] } },
+    svg: '<circle class="s-block" cx="180" cy="200" r="144"/>' +
+      '<path class="s-band" d="M151 92 A112 112 0 0 0 151 308"/><path class="s-band-in" d="M151 92 A112 112 0 0 0 151 308"/>' +
+      '<path class="s-band" d="M209 92 A112 112 0 0 1 209 308"/><path class="s-band-in" d="M209 92 A112 112 0 0 1 209 308"/>' +
+      '<rect class="s-body" x="152" y="76" width="56" height="26" rx="6"/><rect class="s-part" x="156" y="300" width="48" height="16" rx="3"/>' +
+      '<path class="s-spring" d="M116 116 H140 l5 -6 l8 12 l8 -12 l8 12 l8 -12 l8 12 l8 -12 l8 12 l5 -6 H244"/>' +
+      '<rect class="s-shoe" x="104" y="126" width="152" height="11" rx="3"/><rect class="s-part" x="146" y="122" width="18" height="19" rx="3"/>' +
+      '<circle class="s-part" cx="180" cy="208" r="60"/><circle class="s-body" cx="180" cy="208" r="24"/>' +
+      '<path class="s-spring" d="M124 290 H146 l5 -6 l8 12 l8 -12 l8 12 l8 -12 l8 12 l8 -12 l5 6 H236"/>' +
+      '<path class="s-shoe" d="M262 142 L272 142 L276 268 L264 268 Z"/><circle class="s-bolt" cx="267" cy="150" r="5"/><circle class="s-bolt" cx="68" cy="200" r="9"/><circle class="s-bolt" cx="292" cy="200" r="9"/>'
+  },
+  "front-suspension": {
+    title: "Передняя подвеска, вид спереди", box: "0 0 360 490",
+    pts: { 1: { at: [300, 34], to: [[206, 46]] }, 2: { at: [56, 226], to: [[166, 268], [162, 300]] }, 3: { at: [330, 200], to: [[227, 268]] },
+      4: { at: [332, 276], to: [[190, 334]] }, 5: { at: [100, 464], to: [[146, 424]] }, 6: { at: [214, 464], to: [[262, 430]] },
+      7: { at: [332, 460], to: [[316, 404]] }, 8: { at: [28, 400], to: [[66, 362]] } },
+    svg: '<path class="s-block" d="M120 62 L150 44 H250 L280 62 V74 H120 Z"/><path class="s-block" d="M250 384 H350 V440 H290 Z"/>' +
+      '<rect class="s-body" x="192" y="70" width="16" height="130"/><path class="s-spring s-coil" d="M168 86 L232 98 L168 112 L232 126 L168 140 L232 154 L168 168 L232 182 L168 194"/>' +
+      '<rect class="s-part" x="160" y="74" width="80" height="10" rx="4"/><rect class="s-part" x="160" y="194" width="80" height="10" rx="4"/>' +
+      '<path class="s-body" d="M186 204 H214 V262 L180 316 L154 306 Z"/>' +
+      '<rect class="s-body" x="84" y="282" width="14" height="150" rx="3"/><rect class="s-body" x="70" y="342" width="110" height="32" rx="4"/><path class="s-spring" d="M180 358 H340"/>' +
+      '<path class="s-part" d="M150 262 H178 L176 318 L196 326 V342 L172 346 L166 422 H132 L128 340 Z"/>' +
+      '<path class="s-shoe" d="M134 416 H170 L300 392 L330 396 V412 L280 438 L250 440 L170 432 H134 Z"/>' +
+      '<path class="s-spring" d="M190 334 L346 320"/><path class="s-spring" d="M218 228 L246 372"/>' +
+      '<circle class="s-bolt" cx="218" cy="228" r="7"/><circle class="s-bolt" cx="246" cy="372" r="7"/><circle class="s-bolt" cx="188" cy="334" r="8"/>' +
+      '<circle class="s-bolt" cx="200" cy="48" r="8"/><circle class="s-bolt" cx="166" cy="272" r="7"/><circle class="s-bolt" cx="160" cy="302" r="7"/>' +
+      '<circle class="s-bolt" cx="150" cy="420" r="9"/><circle class="s-bolt" cx="264" cy="426" r="8"/><circle class="s-bolt" cx="314" cy="402" r="8"/><circle class="s-bolt" cx="68" cy="358" r="9"/>'
+  },
+  "clutch": {
+    title: "Сцепление, детали раздвинуты: слева двигатель, справа коробка", box: "0 0 360 330",
+    pts: { 1: { at: [178, 26], to: [[172, 84]] }, 2: { at: [130, 304], to: [[130, 236]] }, 3: { at: [82, 26], to: [[90, 74]] },
+      4: { at: [222, 304], to: [[222, 186]] }, 5: { at: [298, 26], to: [[266, 62]] }, 6: { at: [298, 304], to: [[266, 268]] } },
+    svg: '<path class="s-block" d="M6 50 H64 V280 H6 Z"/><path class="s-block" d="M256 48 L300 78 H354 V252 H300 L256 282 Z"/>' +
+      '<path class="s-spring" d="M64 165 H82"/><rect class="s-part" x="82" y="62" width="18" height="206" rx="3"/><circle class="s-bolt" cx="91" cy="146" r="5"/><circle class="s-bolt" cx="91" cy="184" r="5"/>' +
+      '<rect class="s-shoe" x="126" y="88" width="8" height="154" rx="2"/><rect class="s-body" x="120" y="146" width="20" height="38" rx="3"/>' +
+      '<path class="s-body" d="M160 74 H172 L194 118 V212 L172 256 H160 Z"/><rect class="s-part" x="156" y="92" width="9" height="146"/><circle class="s-bolt" cx="168" cy="86" r="6"/><circle class="s-bolt" cx="168" cy="244" r="6"/>' +
+      '<rect class="s-body" x="206" y="158" width="150" height="14"/><rect class="s-part" x="212" y="142" width="20" height="46" rx="4"/>' +
+      '<rect class="s-bolt" x="248" y="58" width="20" height="10" rx="2"/><rect class="s-bolt" x="248" y="262" width="20" height="10" rx="2"/>'
   }
 };

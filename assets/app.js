@@ -587,6 +587,8 @@
       if (el.tagName === "g") el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     });
     if (pts.length) select(1);
+    var tab = $(".unit-tabs [aria-current]", box);
+    tab.parentNode.scrollLeft = tab.offsetLeft - tab.parentNode.offsetLeft - 40;
 
     var done = stepMarks()[key] || [], checks = $all("[data-st]", box);
     function count() { $("#st-count").textContent = "Готово " + checks.filter(function (c) { return c.checked; }).length + " из " + checks.length; }
