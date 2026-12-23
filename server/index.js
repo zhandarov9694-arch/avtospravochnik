@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 const { Pool } = require("pg");
-const { checkPassword, hashPassword, hashToken, newToken, setUser } = require("./auth");
+const { addShop, checkPassword, hashPassword, hashToken, newToken, setUser, tx } = require("./auth");
 
 const ROOT = process.env.SITE_ROOT || path.join(__dirname, "..");
 const DAYS = 14; // срок входа
@@ -31,18 +31,12 @@ function version(v) { if (!Number.isInteger(v) || v < 1) throw fail(400, "Нев
 
 /* ---------- Граница между автосервисами ---------- */
 // Все данные кабинета читаются и пишутся только здесь: под ролью sto_cabinet база видит один сервис (schema.sql).
-// pool.query напрямую обходит эту границу, поэтому он только для входа и сессий.
-async function tenant(pool, me, fn) {
-  const q = await pool.connect();
-  try {
-    await q.query("BEGIN");
-    await q.query("SET LOCAL ROLE sto_cabinet");
-    await q.query("SELECT set_config('app.shop', $1, true)", [String(me.shop_id)]);
-    const r = await fn(q);
-    await q.query("COMMIT");
-    return r;
-  } catch (e) { await q.query("ROLLBACK").catch(() => {}); throw e; } finally { q.release(); }
-}
+// pool.query напрямую обходит эту границу, поэтому он только для входа, сессий и администратора.
+const tenant = (pool, me, fn) => tx(pool, async (q) => {
+  await q.query("SET LOCAL ROLE sto_cabinet");
+  await q.query("SELECT set_config('app.shop', $1, true)", [String(me.shop_id)]);
+  return fn(q);
+});
 
 /* ---------- Чтение: та же структура, что кабинет хранит в браузере ---------- */
 const STATE = `SELECT json_build_object(
@@ -64,6 +58,25 @@ async function state(q, me) {
   const r = (await q.query(STATE, [me.role === "owner", me.master_id])).rows[0];
   return { me: { login: me.login, role: me.role }, db: r.db, users: r.users };
 }
+
+/* ---------- Администратор сервера: автосервисы и их руководители, но не данные клиентов ---------- */
+const SHOPS = `SELECT id, name, closed, (SELECT string_agg(login, ', ') FROM users WHERE shop_id = h.id AND role = 'owner') AS owner,
+  (SELECT count(*)::int FROM users WHERE shop_id = h.id AND role <> 'owner') AS staff FROM shops h ORDER BY id`;
+const admin = {
+  async newshop(pool, x) { await addShop(pool, must(x.name, "название"), x.login, x.pass); },
+  // новый пароль руководителю; запись попадает в журнал его сервиса
+  ownerpass: (pool, x, me) => tx(pool, async (q) => {
+    const u = (await q.query("SELECT id, login, shop_id FROM users WHERE shop_id = $1 AND role = 'owner'", [version(x.id)])).rows[0];
+    if (!u) throw fail(404, "Нет такого автосервиса.");
+    await setUser(q, { login: u.login, pass: x.pass, role: "owner", shopId: u.shop_id });
+    const d = { login: u.login, role: "owner", master: "" };
+    await q.query("INSERT INTO audit (shop_id, login, kind, key, before, after) VALUES ($1, $2, 'user', $3, $4, $4)", [u.shop_id, me.login, String(u.id), d]);
+  }),
+  async access(pool, x) {
+    if (typeof x.closed !== "boolean") throw fail(400, "Неверные данные.");
+    if (!(await pool.query("UPDATE shops SET closed = $2 WHERE id = $1", [version(x.id), x.closed])).rowCount) throw fail(404, "Нет такого автосервиса.");
+  },
+};
 
 /* ---------- Запись ---------- */
 async function writeCars(q, clientId, cars) {
@@ -185,31 +198,40 @@ function send(res, status, data, headers) {
 const cookie = (token, age) => ({ "Set-Cookie": `sid=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${age}` });
 
 function createApp(pool) {
-  const tries = new Map(); // адрес → { n, until }: 10 неудачных входов за 15 минут
+  const tries = new Map(); // адрес или вход → { n, until }: 10 неверных паролей за 15 минут
   const dummy = hashPassword("нет такого пользователя");
+
+  function attempt(key) {
+    const now = Date.now();
+    for (const [k, t] of tries) if (t.until < now) tries.delete(k);
+    const t = tries.get(key) || { n: 0, until: now + 15 * 60e3 };
+    if (t.n >= 10) throw fail(429, "Слишком много попыток. Подождите 15 минут.");
+    t.n++; tries.set(key, t);
+  }
+  const stateOf = async (me) => me.role === "admin"
+    ? { me: { login: me.login, role: me.role }, shops: (await pool.query(SHOPS)).rows }
+    : tenant(pool, me, (q) => state(q, me));
 
   async function login(req, res) {
     // за Caddy настоящий адрес — последний в X-Forwarded-For
-    const ip = (req.headers["x-forwarded-for"] || req.socket.remoteAddress).split(",").pop().trim(), now = Date.now();
-    for (const [k, t] of tries) if (t.until < now) tries.delete(k);
-    const t = tries.get(ip) || { n: 0, until: now + 15 * 60e3 };
-    if (t.n >= 10) throw fail(429, "Слишком много попыток. Подождите 15 минут.");
-    t.n++; tries.set(ip, t);
+    const ip = (req.headers["x-forwarded-for"] || req.socket.remoteAddress).split(",").pop().trim();
+    attempt(ip);
     const x = await body(req, 1e4);
-    const u = (await pool.query("SELECT * FROM users WHERE login = $1", [str(x.login).toLowerCase()])).rows[0];
+    const u = (await pool.query("SELECT u.*, h.closed FROM users u LEFT JOIN shops h ON h.id = u.shop_id WHERE u.login = $1", [str(x.login).toLowerCase()])).rows[0];
     const ok = await checkPassword(str(x.pass) && x.pass, u ? u.pass : await dummy);
     if (!u || !ok) throw fail(403, "Неверный логин или пароль.");
     tries.delete(ip);
+    if (u.closed) throw fail(403, "Доступ вашего автосервиса закрыт. Обратитесь к администратору.");
     const token = newToken();
     await pool.query("DELETE FROM sessions WHERE expires < now()");
     await pool.query("INSERT INTO sessions VALUES ($1, $2, now() + $3 * interval '1 day')", [hashToken(token), u.id, DAYS]);
-    send(res, 200, await tenant(pool, u, (q) => state(q, u)), cookie(token, DAYS * 86400));
+    send(res, 200, await stateOf(u), cookie(token, DAYS * 86400));
   }
 
   const sidOf = (req) => (/(?:^|;\s*)sid=([\w-]+)/.exec(req.headers.cookie || "") || [])[1];
   async function who(req) {
     const sid = sidOf(req);
-    return sid && (await pool.query("SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1 AND s.expires > now()", [hashToken(sid)])).rows[0];
+    return sid && (await pool.query("SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id LEFT JOIN shops h ON h.id = u.shop_id WHERE s.token_hash = $1 AND s.expires > now() AND h.closed IS NOT TRUE", [hashToken(sid)])).rows[0];
   }
 
   async function api(req, res, url) {
@@ -217,10 +239,27 @@ function createApp(pool) {
     if (req.method === "POST" && kind === "login") return login(req, res);
     const me = await who(req);
     if (!me) throw fail(401, "Нужно войти.");
-    if (req.method === "GET" && kind === "state") return send(res, 200, await tenant(pool, me, (q) => state(q, me)));
+    if (req.method === "GET" && kind === "state") return send(res, 200, await stateOf(me));
     if (req.method === "POST" && kind === "logout") {
       await pool.query("DELETE FROM sessions WHERE token_hash = $1", [hashToken(sidOf(req))]);
       return send(res, 200, {}, cookie("", 0));
+    }
+    if (me.role === "admin") {
+      if (req.method !== "POST" || !Object.hasOwn(admin, kind)) throw fail(404, "Нет такого адреса.");
+      await admin[kind](pool, await body(req, 1e4), me);
+      return send(res, 200, await stateOf(me));
+    }
+    if (req.method === "POST" && kind === "password" && me.role === "owner") {
+      const x = await body(req, 1e4);
+      attempt("user" + me.id);
+      if (!(await checkPassword(str(x.old) && x.old, me.pass))) throw fail(403, "Старый пароль неверный.");
+      tries.delete("user" + me.id);
+      return send(res, 200, await tenant(pool, me, async (q) => { // setUser закрывает все входы, этот тоже
+        await setUser(q, { login: me.login, pass: x.pass, role: "owner", shopId: me.shop_id });
+        const d = await snap(q, "user", me.id);
+        await record(q, me, "user", me.id, d, d);
+        return state(q, me);
+      }));
     }
     const write = req.method === "POST" && Object.hasOwn(save, kind), del = req.method === "DELETE";
     const log = req.method === "GET" && kind === "log";

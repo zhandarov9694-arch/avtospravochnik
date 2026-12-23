@@ -23,21 +23,25 @@ async function setUser(db, { login, pass, role, shopId, masterId }) {
     `WITH u AS (
        INSERT INTO users (login, pass, role, shop_id, master_id) VALUES ($1, $2, $3, $4, $5)
        ON CONFLICT (login) DO UPDATE SET pass = excluded.pass, role = excluded.role, master_id = excluded.master_id
-         WHERE users.shop_id = excluded.shop_id AND (users.role = 'owner') = (excluded.role = 'owner')
+         WHERE users.shop_id IS NOT DISTINCT FROM excluded.shop_id AND (users.role = 'owner') = (excluded.role = 'owner')
        RETURNING id)
      , s AS (DELETE FROM sessions WHERE user_id IN (SELECT id FROM u))
-     SELECT id FROM u`, [login, await hashPassword(pass), role, shopId, masterId || null]);
+     SELECT id FROM u`, [login, await hashPassword(pass), role, shopId || null, masterId || null]);
   if (!r.rowCount) throw Object.assign(new Error("Этот логин уже занят."), { status: 409 });
 }
-// Новый автосервис вместе с входом руководителя: либо оба, либо ничего.
-async function addShop(pool, name, login, pass) {
+async function tx(pool, fn) {
   const q = await pool.connect();
   try {
     await q.query("BEGIN");
-    const shopId = (await q.query("INSERT INTO shops (name) VALUES ($1) RETURNING id", [name])).rows[0].id;
-    await setUser(q, { login, pass, role: "owner", shopId });
+    const r = await fn(q);
     await q.query("COMMIT");
-    return shopId;
+    return r;
   } catch (e) { await q.query("ROLLBACK").catch(() => {}); throw e; } finally { q.release(); }
 }
-module.exports = { hashPassword, checkPassword, hashToken, newToken, setUser, addShop };
+// Новый автосервис вместе с входом руководителя: либо оба, либо ничего.
+const addShop = (pool, name, login, pass) => tx(pool, async (q) => {
+  const shopId = (await q.query("INSERT INTO shops (name) VALUES ($1) RETURNING id", [name])).rows[0].id;
+  await setUser(q, { login, pass, role: "owner", shopId });
+  return shopId;
+});
+module.exports = { checkPassword, hashPassword, hashToken, newToken, setUser, addShop, tx };

@@ -225,3 +225,47 @@ test("новый автосервис не создаётся наполовин
   await setUser(pool, { login: "owner", pass: PASS + "z", role: "owner", shopId: shop });
   await login("owner", PASS + "z");
 });
+
+test("администратор заводит автосервисы, меняет пароль руководителю, закрывает доступ; данных клиентов не видит", async () => {
+  await setUser(pool, { login: "root", pass: PASS, role: "admin" });
+  const root = await login("root");
+  const made = await call(root, "POST", "newshop", { name: "Новый", login: "boss", pass: PASS });
+  assert.equal(made.status, 200);
+  assert.deepEqual(made.body.shops.map((s) => [s.name, s.owner, s.staff, s.closed]), [["Тест", "owner", 1, false], ["Новый", "boss", 0, false]]);
+  assert.ok(!("db" in made.body) && !JSON.stringify(made.body).includes("Клиент"));
+  for (const x of [{ name: "Х", login: "m1", pass: PASS }, { name: "Х", login: "root", pass: PASS }]) assert.equal((await call(root, "POST", "newshop", x)).status, 409);
+  assert.equal((await call(root, "POST", "newshop", { name: " ", login: "b3", pass: PASS })).status, 400);
+  for (const [m, u] of [["POST", "client"], ["POST", "order"], ["POST", "import"], ["POST", "user"], ["POST", "constructor"], ["GET", "log"], ["DELETE", "user/1"]])
+    assert.equal((await call(root, m, u, m === "POST" ? {} : undefined)).status, 404, u);
+  // сотрудникам сервиса это закрыто, вход администратора не перехватить
+  for (const sid of [owner, m1]) for (const u of ["newshop", "ownerpass", "access"]) assert.ok([403, 404].includes((await call(sid, "POST", u, { id: shop, closed: true, pass: PASS })).status));
+  assert.equal((await call(owner, "POST", "user", { role: "viewer", login: "root", pass: PASS })).status, 409);
+  // новый пароль: старый вход закрыт, запись видна руководителю в журнале
+  assert.equal((await call(root, "POST", "ownerpass", { id: shop, pass: PASS + "n" })).status, 200);
+  assert.equal((await call(owner, "GET", "state")).status, 401);
+  const again = await login("owner", PASS + "n");
+  assert.deepEqual((await call(again, "GET", "log")).body[0].login, "root");
+  // закрытый сервис: не войти и не продолжить; соседний работает; после открытия всё на месте
+  const boss = await login("boss");
+  assert.equal((await call(root, "POST", "access", { id: shop, closed: true })).status, 200);
+  for (const sid of [again, m1]) assert.equal((await call(sid, "GET", "state")).status, 401);
+  assert.equal((await fetch(base + "/data/data.js", { headers: { Cookie: "sid=" + m1 } })).status, 401);
+  assert.equal((await call(null, "POST", "login", { login: "m1", pass: PASS })).status, 403);
+  assert.equal((await call(boss, "GET", "state")).status, 200);
+  assert.equal((await call(root, "POST", "access", { id: shop, closed: false })).status, 200);
+  assert.equal((await call(m1, "GET", "state")).body.db.orders.length, 1);
+  assert.equal((await call(root, "POST", "access", { id: 999999, closed: true })).status, 404);
+});
+test("руководитель меняет свой пароль, только зная старый", async () => {
+  const go = (sid, old, pass) => call(sid, "POST", "password", { old, pass });
+  assert.equal((await go(owner, "wrong", PASS + "n")).status, 403);
+  assert.equal((await go(owner, PASS, "short")).status, 400);
+  assert.equal((await go(m1, PASS, PASS + "n")).status, 404);
+  assert.equal((await go(owner, PASS, PASS + "n")).status, 200);
+  assert.equal((await call(owner, "GET", "state")).status, 401);
+  const now = await login("owner", PASS + "n"), log = (await call(now, "GET", "log")).body;
+  assert.deepEqual([log[0].kind, log[0].after.login], ["user", "owner"]);
+  assert.ok(!JSON.stringify(log).includes(PASS));
+  for (let i = 0; i < 10; i++) assert.equal((await go(now, "wrong", PASS)).status, 403);
+  assert.equal((await go(now, PASS + "n", PASS)).status, 429);
+});

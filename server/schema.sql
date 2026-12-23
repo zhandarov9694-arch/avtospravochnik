@@ -3,7 +3,8 @@
 CREATE TABLE IF NOT EXISTS shops (
   id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   name text NOT NULL DEFAULT '',
-  seq int NOT NULL DEFAULT 0            -- последний выданный номер заказ-наряда
+  seq int NOT NULL DEFAULT 0,           -- последний выданный номер заказ-наряда
+  closed boolean NOT NULL DEFAULT false -- доступ закрыт администратором, данные на месте
 );
 
 CREATE TABLE IF NOT EXISTS clients (
@@ -88,13 +89,14 @@ CREATE TABLE IF NOT EXISTS expenses (
 
 CREATE TABLE IF NOT EXISTS users (
   id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  shop_id int NOT NULL DEFAULT current_setting('app.shop')::int REFERENCES shops,
+  shop_id int REFERENCES shops,         -- NULL только у администратора сервера
   login text NOT NULL UNIQUE,           -- один на все сервисы: при входе сервис не спрашиваем
   pass text NOT NULL,                   -- scrypt: соль:хеш
-  role text NOT NULL CHECK (role IN ('owner', 'master', 'viewer')), -- руководитель, мастер, наблюдатель
+  role text NOT NULL CHECK (role IN ('admin', 'owner', 'master', 'viewer')), -- администратор сервера, руководитель, мастер, наблюдатель
   master_id text,
   FOREIGN KEY (shop_id, master_id) REFERENCES masters ON DELETE CASCADE,
-  CHECK ((role = 'master') = (master_id IS NOT NULL))
+  CHECK ((role = 'master') = (master_id IS NOT NULL)),
+  CHECK ((role = 'admin') = (shop_id IS NULL))
 );
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash text PRIMARY KEY,          -- сам токен только в cookie
