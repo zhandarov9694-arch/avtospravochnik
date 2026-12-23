@@ -119,7 +119,7 @@ const save = {
   },
 };
 const TABLES = { client: "clients", master: "masters", expense: "expenses", order: "orders" };
-async function remove(q, kind, key, ver, me) {
+async function remove(q, kind, key, ver) {
   if (kind === "user") { // себя не удалить, иначе можно остаться без владельца
     if (!(await q.query("DELETE FROM users WHERE id = $1 AND role = 'master'", [+key])).rowCount) throw fail(409, "Этот вход удалить нельзя.");
     return;
@@ -127,6 +127,29 @@ async function remove(q, kind, key, ver, me) {
   if (!TABLES[kind]) throw fail(404, "Нет такого адреса.");
   if (!(await q.query(`DELETE FROM ${TABLES[kind]} WHERE id = $1 AND version = $2`, [id(key), version(+ver)])).rowCount) throw fail(409, STALE);
 }
+
+/* ---------- Журнал ---------- */
+// Вид записи для журнала: имена вместо номеров, чтобы читалось и после удаления клиента или мастера
+const SNAP = {
+  client: `SELECT json_build_object('name', name, 'phone', phone, 'note', note, 'cars',
+    (SELECT coalesce(json_agg(concat_ws(' ', nullif(plate, ''), nullif(model, ''), nullif(vin, '')) ORDER BY pos), '[]') FROM cars WHERE client_id = c.id)) AS x FROM clients c WHERE id = $1`,
+  master: "SELECT json_build_object('name', name, 'phone', phone, 'percent', percent) AS x FROM masters WHERE id = $1",
+  expense: "SELECT json_build_object('date', date, 'title', title, 'amount', amount) AS x FROM expenses WHERE id = $1",
+  order: `SELECT json_build_object('num', o.num, 'date', o.date, 'client', c.name, 'car', coalesce(nullif(concat_ws(' ', nullif(a.plate, ''), nullif(a.model, '')), ''), o.car),
+    'master', coalesce(m.name, ''), 'status', o.status,
+    'lines', (SELECT coalesce(json_agg(json_build_object('type', type, 'name', name, 'qty', qty, 'price', price) ORDER BY pos), '[]') FROM order_lines WHERE order_id = o.id),
+    'payments', (SELECT coalesce(json_agg(json_build_object('date', date, 'amount', amount) ORDER BY pos), '[]') FROM payments WHERE order_id = o.id)) AS x
+    FROM orders o JOIN clients c ON c.id = o.client_id LEFT JOIN cars a ON a.client_id = o.client_id AND a.id = o.car_id LEFT JOIN masters m ON m.id = o.master_id WHERE o.id = $1`,
+  shop: "SELECT json_build_object('shop', shop) AS x FROM settings WHERE $1::text IS NOT NULL",
+  user: "SELECT json_build_object('login', u.login, 'master', m.name) AS x FROM users u LEFT JOIN masters m ON m.id = u.master_id WHERE u.id::text = $1",
+};
+async function snap(q, kind, key) { return SNAP[kind] ? ((await q.query(SNAP[kind], [key])).rows[0] || { x: null }).x : null; }
+async function record(q, me, kind, key, before, after) {
+  if (kind !== "user" && JSON.stringify(before) === JSON.stringify(after)) return; // сохранили без изменений
+  await q.query("INSERT INTO audit (login, kind, key, before, after) VALUES ($1, $2, $3, $4, $5)", [me.login, kind, key, before, after]);
+}
+const LOG = `SELECT id, at, login, kind, key, before, after FROM audit
+  WHERE ($1::int IS NULL OR id < $1) AND ($2::text IS NULL OR (kind = 'order' AND key = $2)) ORDER BY id DESC LIMIT 50`;
 
 /* ---------- HTTP ---------- */
 async function body(req, max) {
@@ -177,13 +200,27 @@ function createApp(pool) {
       return send(res, 200, {}, cookie("", 0));
     }
     const write = req.method === "POST" && Object.hasOwn(save, kind), del = req.method === "DELETE";
-    if (!write && !del) throw fail(404, "Нет такого адреса.");
+    const log = req.method === "GET" && kind === "log";
+    if (!write && !del && !log) throw fail(404, "Нет такого адреса.");
     if (me.role !== "owner" && !(write && kind === "order")) throw fail(403, "Недостаточно прав.");
+    if (log) {
+      const p = url.searchParams, before = p.has("before") ? +p.get("before") : null;
+      if (before !== null && !(Number.isInteger(before) && before > 0 && before < 2 ** 31)) throw fail(400, "Неверный номер записи.");
+      return send(res, 200, (await pool.query(LOG, [before, p.has("order") ? id(p.get("order")) : null])).rows);
+    }
     const data = write && await body(req, kind === "import" ? 50e6 : 1e6);
+    if (write && TABLES[kind]) id(data.id);
     const q = await pool.connect();
     try {
       await q.query("BEGIN");
-      if (write) await save[kind](q, data, me); else await remove(q, kind, key, url.searchParams.get("v"), me);
+      const userId = async () => ((await q.query("SELECT id::text FROM users WHERE login = $1", [str(data.login).toLowerCase()])).rows[0] || {}).id;
+      let rec = del ? key : data.id || "";
+      if (write && kind === "user") rec = await userId() || "";
+      const was = await snap(q, kind, rec);
+      if (write) await save[kind](q, data, me); else await remove(q, kind, key, url.searchParams.get("v"));
+      if (write && kind === "user") rec = await userId();
+      const now = kind === "import" ? { clients: data.clients.length, orders: data.orders.length, masters: data.masters.length, expenses: data.expenses.length } : await snap(q, kind, rec);
+      await record(q, me, kind, rec, was, now);
       const s = await state(q, me);
       await q.query("COMMIT");
       send(res, 200, s);

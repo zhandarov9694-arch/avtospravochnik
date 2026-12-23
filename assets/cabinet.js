@@ -5,7 +5,7 @@
   var KEY = "sto-cabinet-v1";
   var STATUSES = ["Новый", "В работе", "Готов", "Выдан"];
   var db, me = null, users = []; // me — кто вошёл; null — данные в этом браузере
-  var tab = "home", openClient = null, editOrder = null, filt = { q: "", status: "", month: "", rmonth: "" };
+  var tab = "home", openClient = null, editOrder = null, filt = { q: "", status: "", month: "", rmonth: "", log: null };
   var app = document.getElementById("app"), busy = false;
 
   function load() {
@@ -134,13 +134,13 @@
 
   function render() {
     var tabs = [["home", "Обзор"], ["orders", "Заказ-наряды"], ["clients", "Клиенты"], ["masters", "Мастера"], ["expenses", "Расходы"], ["reports", "Отчёты"], ["data", "Данные"]];
-    if (me && me.role !== "owner") tabs = [tabs[1]];
+    if (me) tabs = me.role === "owner" ? tabs.concat([["log", "Журнал"]]) : [tabs[1]];
     app.innerHTML = '<div class="tabs">' + tabs.map(function (t) {
       return '<button data-tab="' + t[0] + '"' + (t[0] === tab ? ' class="on"' : "") + ">" + t[1] + "</button>";
     }).join("") + (me ? '<button id="out">Выйти</button>' : "") + '</div><div id="view"></div>';
     if (me) $("out").onclick = function () { api("POST", "logout", {}).then(boot, function () { alert("Нет связи с сервером, вы ещё не вышли."); }); };
-    app.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; openClient = editOrder = null; refresh(); }; });
-    ({ home: viewHome, orders: viewOrders, clients: viewClients, masters: viewMasters, expenses: viewExpenses, reports: viewReports, data: viewData })[tab]();
+    app.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; openClient = editOrder = filt.log = null; refresh(); }; });
+    ({ home: viewHome, orders: viewOrders, clients: viewClients, masters: viewMasters, expenses: viewExpenses, reports: viewReports, data: viewData, log: viewLog })[tab]();
     labelCells();
   }
   function goOrder(id) { tab = "orders"; editOrder = id; render(); window.scrollTo(0, 0); }
@@ -258,7 +258,7 @@
       "<h3>Работы и запчасти</h3><div id='lines'>" + (o ? o.lines : [null]).map(lineHtml).join("") + '</div><button type="button" class="cab-btn ghost" id="add">+ Строка</button>' +
       "<h3>Платежи</h3><div id='pays'>" + (o ? o.payments : []).map(payHtml).join("") + '</div><button type="button" class="cab-btn ghost" id="addp">+ Платёж</button>' +
       '<div class="cab-total" id="sum"></div><button class="cab-btn">' + (o ? "Сохранить" : "Создать") + '</button> <button type="button" class="cab-btn ghost" id="cancel">' + (o ? "Закрыть" : "Отмена") + "</button>" +
-      (o ? ' <button type="button" class="cab-btn ghost" id="print">🖨 Печать</button> <button type="button" class="cab-btn ghost" id="del">Удалить</button>' : "") + "</form></div>";
+      (o ? ' <button type="button" class="cab-btn ghost" id="print">🖨 Печать</button> ' + (me && me.role === "owner" ? '<button type="button" class="cab-btn ghost" id="hist">История правок</button> ' : "") + '<button type="button" class="cab-btn ghost" id="del">Удалить</button>' : "") + "</form></div>";
   }
 
   function viewOrders() {
@@ -302,6 +302,7 @@
     }
     if (o) {
       $("print").onclick = function () { printOrder(o); };
+      if ($("hist")) $("hist").onclick = function () { filt.log = o; tab = "log"; editOrder = null; render(); };
       if (owner) $("del").onclick = function () {
         if (!confirm("Удалить заказ-наряд?")) return;
         drop("order", o, function () { editOrder = null; render(); });
@@ -380,6 +381,56 @@
       table(["Мастер", ">Заказов", ">Сумма работ", ">К выплате"], mrows, "Нет данных") + "</div>";
     labelCells();
     $("rm").onchange = function () { filt.rmonth = this.value; viewReports(); };
+  }
+
+  /* ---------- Журнал: только владелец и только на своём сервере ---------- */
+  var KINDS = { client: "Клиент", master: "Мастер", expense: "Расход", order: "Заказ-наряд", shop: "Название сервиса", user: "Вход мастера", import: "Перенос копии" };
+  var FIELDS = { name: "Имя", phone: "Телефон", note: "Заметка", cars: "Авто", percent: "% от работ", date: "Дата", title: "На что", amount: "Сумма", client: "Клиент", car: "Авто", master: "Мастер", status: "Статус",
+    lines: "Строка", payments: "Платёж", shop: "Название", login: "Логин", clients: "Клиентов", orders: "Заказ-нарядов", masters: "Мастеров", expenses: "Расходов" };
+  function exact(n) { return Number(n).toLocaleString("ru-RU", { maximumFractionDigits: 10 }); } // money() округляет, а в журнале важна каждая цифра
+  function show(v) {
+    if (v && v.type) return v.type + " «" + v.name + "»: " + exact(v.qty) + " × " + exact(v.price) + " ₸";
+    if (v && v.date) return v.date + ", " + exact(v.amount) + " ₸";
+    return typeof v === "number" ? exact(v) : v === "" || v == null ? "пусто" : String(v);
+  }
+  function changes(x) {
+    if (x.kind === "user" && x.before && x.after) return ["Сменён пароль или мастер: " + esc(x.after.master)];
+    var a = x.before || {}, b = x.after || {}, out = [];
+    Object.keys(FIELDS).forEach(function (k) {
+      if (!(k in a) && !(k in b)) return;
+      if (Array.isArray(a[k] || b[k])) { // строки: чего не стало и что появилось
+        var was = (a[k] || []).map(show), now = (b[k] || []).map(show);
+        was.slice().forEach(function (t) { var i = now.indexOf(t); if (i >= 0) { now.splice(i, 1); was.splice(was.indexOf(t), 1); } });
+        was.forEach(function (t) { out.push(FIELDS[k] + ": <del>" + esc(t) + "</del>"); });
+        now.forEach(function (t) { out.push(FIELDS[k] + ": <ins>" + esc(t) + "</ins>"); });
+      } else if (!x.before || !x.after) { if ((b[k] != null ? b[k] : a[k]) !== "") out.push(FIELDS[k] + ": " + esc(show(x.after ? b[k] : a[k]))); }
+      else if (a[k] !== b[k]) out.push(FIELDS[k] + ": <del>" + esc(show(a[k])) + "</del> → <ins>" + esc(show(b[k])) + "</ins>");
+    });
+    return out.length ? out : ["Изменён порядок строк"];
+  }
+  function viewLog() {
+    var only = filt.log, items = [];
+    $("view").innerHTML = '<div class="cab-card"><h2>' + (only ? "История заказ-наряда №" + only.num : "Журнал изменений") + "</h2>" + (only ? '<p><button class="cab-btn ghost" id="all">Весь журнал</button></p>' : "") + '<div id="log">Загружаю…</div></div>';
+    if (only) $("all").onclick = function () { filt.log = null; render(); };
+    var box = $("log");
+    function more() {
+      var q = (only ? "&order=" + only.id : "") + (items.length ? "&before=" + items[items.length - 1].id : "");
+      api("GET", "log?" + q.slice(1)).then(function (r) {
+        if (!box.isConnected) return; // уже ушли на другую вкладку
+        if (r.status === 401) return loginForm();
+        if (r.status !== 200) return fail();
+        items = items.concat(r.body);
+        box.innerHTML = table(["Когда", "Кто", "Что", "Изменения"], items.map(function (x) {
+          var d = x.after || x.before || {}, name = x.kind === "order" ? "№" + d.num : x.kind === "shop" || x.kind === "import" ? "" : d.name || d.title || d.login || "";
+          return "<tr><td>" + new Date(x.at).toLocaleString("ru-RU", { dateStyle: "short", timeStyle: "short" }) + "</td><td>" + esc(x.login) + "</td><td>" + KINDS[x.kind] + " " + esc(name) +
+            (x.after ? x.before || x.kind === "import" ? "" : ": добавлено" : ": удалено") + '</td><td class="log">' + changes(x).map(function (t) { return "<div>" + t + "</div>"; }).join("") + "</td></tr>";
+        }).join(""), "Изменений пока нет") + (r.body.length === 50 ? '<p><button class="cab-btn ghost" id="more">Показать ещё</button></p>' : "");
+        labelCells();
+        if ($("more")) $("more").onclick = more;
+      }, fail);
+    }
+    function fail() { if (box.isConnected) { box.innerHTML = '<p>Журнал не загрузился.</p><button class="cab-btn ghost" id="again">Попробовать ещё раз</button>'; $("again").onclick = function () { items = []; more(); }; } }
+    more();
   }
 
   /* ---------- Данные ---------- */

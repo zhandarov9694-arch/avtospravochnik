@@ -82,3 +82,15 @@ CREATE TABLE IF NOT EXISTS sessions (
   user_id int NOT NULL REFERENCES users ON DELETE CASCADE,
   expires timestamptz NOT NULL
 );
+
+-- Журнал: кто, когда и что изменил. Только добавление; вход мастера могут удалить, поэтому логин текстом.
+CREATE TABLE IF NOT EXISTS audit (
+  id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  at timestamptz NOT NULL DEFAULT now(),
+  login text NOT NULL,
+  kind text NOT NULL,
+  key text NOT NULL DEFAULT '',
+  before jsonb,                         -- NULL: запись создана
+  after jsonb                           -- NULL: запись удалена
+);
+CREATE INDEX IF NOT EXISTS audit_key ON audit (kind, key);

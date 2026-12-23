@@ -49,7 +49,7 @@ after(async () => { server.closeAllConnections(); server.close(); await pool.end
 
 let owner, m1;
 beforeEach(async () => {
-  await pool.query("TRUNCATE clients, masters, orders, expenses, users, sessions CASCADE; UPDATE settings SET seq = 0, shop = ''");
+  await pool.query("TRUNCATE clients, masters, orders, expenses, users, sessions, audit CASCADE; UPDATE settings SET seq = 0, shop = ''");
   await setUser(pool, "owner", PASS, "owner");
   owner = await login("owner");
   const r = await call(owner, "POST", "import", fixture());
@@ -103,7 +103,7 @@ test("мастер видит и меняет только своё", async () =
   assert.deepEqual([now.status, now.clientId, now.masterId, now.date, now.payments.length], ["Готов", "c1", "m1", "2026-12-01", 1]);
   assert.equal((await call(m1, "POST", "order", { ...fixture().orders[1], version: 1 })).status, 409); // чужой наряд
   assert.equal((await call(m1, "POST", "order", { ...o, id: "new", version: undefined })).status, 400); // новый
-  for (const [m, u, d] of [["DELETE", "order/o1?v=2"], ["DELETE", "user/1"], ["POST", "expense", {}], ["POST", "client", {}], ["POST", "master", {}], ["POST", "import", {}], ["POST", "shop", {}], ["POST", "user", {}]])
+  for (const [m, u, d] of [["DELETE", "order/o1?v=2"], ["DELETE", "user/1"], ["POST", "expense", {}], ["POST", "client", {}], ["POST", "master", {}], ["POST", "import", {}], ["POST", "shop", {}], ["POST", "user", {}], ["GET", "log"]])
     assert.equal((await call(m1, m, u, d)).status, 403, m + " " + u);
 });
 test("вход: без сессии 401, выход и смена пароля закрывают сессию", async () => {
@@ -140,4 +140,22 @@ test("наружу отдаётся только сайт", async () => {
   const get = (p) => new Promise((ok, no) => http.get({ port: server.address().port, host: "127.0.0.1", path: p }, (r) => { r.resume(); ok(r.statusCode); }).on("error", no));
   for (const p of ["/", "/cabinet.html", "/assets/cabinet.js", "/data/data.js"]) assert.equal(await get(p), 200, p);
   for (const p of ["/.git/config", "/server/.env", "/server/index.js", "/AGENTS.md", "/assets/../.git/config", "/assets/%2e%2e/.git/config", "/assets/..%2f.git%2fconfig", "/assets/", "/%"]) assert.notEqual(await get(p), 200, p);
+});
+test("журнал: кто и что изменил, без паролей и пустых сохранений", async () => {
+  const o = (await call(m1, "GET", "state")).body.db.orders[0];
+  await call(m1, "POST", "order", { ...o, lines: [{ ...o.lines[0], price: 1200 }] });
+  await call(m1, "POST", "order", { ...o, version: 2, lines: [{ ...o.lines[0], price: 1200 }] }); // без изменений
+  assert.equal((await call(m1, "POST", "order", { ...o, status: "Выдан" })).status, 409); // отклонено: в журнал не попадает
+  await call(owner, "DELETE", "order/o1?v=3");
+  const log = (await call(owner, "GET", "log?order=o1")).body;
+  assert.deepEqual(log.map((x) => [x.login, x.before && x.before.lines[0].price, x.after && x.after.lines[0].price]), [["owner", 1200, null], ["m1", 1000.25, 1200]]);
+  assert.equal(log[0].before.client, "Клиент <1>");
+  await call(owner, "POST", "client", { id: "c9", name: "Новый", cars: [] });
+  await call(owner, "POST", "shop", { shop: "Другое" });
+  await call(owner, "POST", "user", { login: "m1", pass: PASS + "2", masterId: "m1" });
+  const all = (await call(owner, "GET", "log")).body;
+  assert.deepEqual(all.map((x) => x.kind), ["user", "shop", "client", "order", "order", "user", "import"]);
+  assert.ok(!JSON.stringify(all).includes(PASS));
+  assert.deepEqual((await call(owner, "GET", "log?before=" + all[4].id)).body.map((x) => x.id), [all[5].id, all[6].id]);
+  assert.equal((await call(owner, "GET", "log?before=x")).status, 400);
 });
