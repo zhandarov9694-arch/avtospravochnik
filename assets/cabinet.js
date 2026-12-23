@@ -1,15 +1,20 @@
-/* Кабинет автосервиса: обзор, заказ-наряды, клиенты с авто, расходы, отчёты. Данные только в localStorage. */
+/* Кабинет автосервиса: обзор, заказ-наряды, клиенты с авто, расходы, отчёты.
+   Данные: на своём сервере (server/) — в Postgres через api/, на GitHub Pages — в localStorage этого браузера. */
 (function () {
   "use strict";
   var KEY = "sto-cabinet-v1";
   var STATUSES = ["Новый", "В работе", "Готов", "Выдан"];
-  var db = load();
+  var db, me = null, users = []; // me — кто вошёл; null — данные в этом браузере
   var tab = "home", openClient = null, editOrder = null, filt = { q: "", status: "", month: "", rmonth: "" };
-  var app = document.getElementById("app");
+  var app = document.getElementById("app"), busy = false;
 
   function load() {
     var d = { seq: 0, shop: "", clients: [], masters: [], orders: [], expenses: [] };
     try { Object.assign(d, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+    return normalize(d);
+  }
+  function normalize(d) {
+    d.masters = d.masters || [];
     d.clients.forEach(function (c) { c.cars = c.cars || []; });
     d.orders.forEach(function (o) { // миграция старой модели: один платёж «оплачено»
       if (!o.payments) o.payments = o.paid ? [{ date: o.date, amount: o.paid }] : [];
@@ -24,6 +29,76 @@
     return d;
   }
   function save() { localStorage.setItem(KEY, JSON.stringify(db)); }
+
+  /* ---------- Запись: в базу или в браузер. done — только после успеха, при ошибке форма остаётся как была ---------- */
+  var LISTS = { client: "clients", master: "masters", order: "orders", expense: "expenses" };
+  function put(kind, item, done) {
+    if (me) return send("POST", kind, item, done);
+    var a = db[LISTS[kind]], i = a.map(function (x) { return x.id; }).indexOf(item.id);
+    if (kind === "order" && !item.num) item.num = ++db.seq;
+    if (i < 0) a.push(item); else a[i] = item;
+    save(); done();
+  }
+  function drop(kind, item, done) {
+    if (me) return send("DELETE", kind + "/" + item.id + "?v=" + item.version, null, done);
+    db[LISTS[kind]] = db[LISTS[kind]].filter(function (x) { return x.id !== item.id; });
+    save(); done();
+  }
+  function api(method, url, data) {
+    return fetch("api/" + url, { method: method, headers: data ? { "Content-Type": "application/json" } : {}, body: data ? JSON.stringify(data) : undefined }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (b) { return { status: r.status, body: b }; });
+    });
+  }
+  function accept(b) { me = b.me; db = b.db; users = b.users || []; }
+  function send(method, url, data, done) {
+    if (busy) return; // второе нажатие, пока первое не дошло
+    busy = true;
+    app.classList.add("busy");
+    api(method, url, data).then(function (r) {
+      if (r.status === 200) { accept(r.body); return done; }
+      if (r.status === 401) { alert("Вход закончился, запись не сохранена. Откройте кабинет в новой вкладке, войдите и нажмите кнопку здесь ещё раз."); return; }
+      alert(r.body.error || "Сервер не отвечает, запись не сохранена. Попробуйте ещё раз.");
+      if (r.status === 409) return api("GET", "state").then(function (s) { if (s.status === 200) { accept(s.body); return render; } });
+    }, function () { alert("Нет связи с сервером, запись не сохранена. Проверьте интернет и нажмите ещё раз."); })
+      .then(function (next) { busy = false; app.classList.remove("busy"); if (next) next(); })
+      .catch(function (e) { busy = false; app.classList.remove("busy"); throw e; });
+  }
+  function boot() {
+    // на GitHub Pages сервера нет: не спрашиваем, чтобы плохая связь не мешала открыть кабинет
+    if (/\.github\.io$/.test(location.hostname) || location.protocol === "file:") return local();
+    api("GET", "state").then(function (r) {
+      if (r.status === 200) { accept(r.body); start(); }
+      else if (r.status === 401) loginForm();
+      else if (r.status === 404) local();
+      else offline();
+    }, offline);
+  }
+  function local() { db = load(); render(); }
+  function start() {
+    document.querySelector(".footer").textContent = "Кабинет · данные хранятся на сервере · вход: " + me.login;
+    tab = me.role === "owner" ? "home" : "orders"; render();
+  }
+  function offline() { // в браузер не переключаемся: иначе часть нарядов останется мимо базы
+    app.innerHTML = '<div class="cab-card"><h2>Нет связи с сервером</h2><p>Кабинет откроется, когда связь появится.</p><button class="cab-btn" id="again">Попробовать ещё раз</button></div>';
+    $("again").onclick = boot;
+  }
+  function loginForm() {
+    document.querySelector(".footer").textContent = "Кабинет · вход для сотрудников";
+    app.innerHTML = '<div class="cab-card cab-login"><h2>Вход в кабинет</h2><form id="f"><div class="cab-form"><label>Логин<input name="login" autocomplete="username" autocapitalize="none" required></label>' +
+      '<label>Пароль<input name="pass" type="password" autocomplete="current-password" required></label></div><p id="err" class="debt" role="alert"></p><button class="cab-btn">Войти</button></form></div>';
+    $("f").onsubmit = function (e) {
+      e.preventDefault();
+      var f = e.target;
+      api("POST", "login", { login: f.login.value, pass: f.pass.value }).then(function (r) {
+        if (r.status === 200) { accept(r.body); start(); } else $("err").textContent = r.body.error || "Сервер не отвечает.";
+      }, function () { $("err").textContent = "Нет связи с сервером."; });
+    };
+  }
+  // Свежие данные при переходе между вкладками: их мог изменить другой сотрудник
+  function refresh() {
+    if (!me || busy) return render();
+    api("GET", "state").then(function (r) { if (r.status === 401) return loginForm(); if (r.status === 200) accept(r.body); render(); }, render);
+  }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function money(n) { return Math.round(n || 0).toLocaleString("ru-RU") + " ₸"; }
@@ -59,10 +134,12 @@
 
   function render() {
     var tabs = [["home", "Обзор"], ["orders", "Заказ-наряды"], ["clients", "Клиенты"], ["masters", "Мастера"], ["expenses", "Расходы"], ["reports", "Отчёты"], ["data", "Данные"]];
+    if (me && me.role !== "owner") tabs = [tabs[1]];
     app.innerHTML = '<div class="tabs">' + tabs.map(function (t) {
       return '<button data-tab="' + t[0] + '"' + (t[0] === tab ? ' class="on"' : "") + ">" + t[1] + "</button>";
-    }).join("") + '</div><div id="view"></div>';
-    app.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; openClient = editOrder = null; render(); }; });
+    }).join("") + (me ? '<button id="out">Выйти</button>' : "") + '</div><div id="view"></div>';
+    if (me) $("out").onclick = function () { api("POST", "logout", {}).then(boot, function () { alert("Нет связи с сервером, вы ещё не вышли."); }); };
+    app.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; openClient = editOrder = null; refresh(); }; });
     ({ home: viewHome, orders: viewOrders, clients: viewClients, masters: viewMasters, expenses: viewExpenses, reports: viewReports, data: viewData })[tab]();
     labelCells();
   }
@@ -92,7 +169,8 @@
 
   /* ---------- Клиенты и авто ---------- */
   function viewClients() {
-    if (openClient) return viewClientCard(client(openClient));
+    if (openClient && client(openClient)) return viewClientCard(client(openClient));
+    var newId = uid();
     var rows = db.clients.map(function (c) {
       var os = db.orders.filter(function (o) { return o.clientId === c.id; });
       return "<tr><td><a href='javascript:void 0' data-id='" + c.id + "'>" + esc(c.name) + "</a></td><td>" + esc(c.phone) + "</td><td class='n'>" + c.cars.length + "</td><td class='n'>" + os.length +
@@ -103,12 +181,13 @@
       table(["Имя", "Телефон", ">Авто", ">Заказов", ">Сумма", ">Долг"], rows, "Пока пусто") + "</div>";
     $("f").onsubmit = function (e) {
       e.preventDefault();
-      var f = e.target, c = { id: uid(), name: f.name.value.trim(), phone: f.phone.value.trim(), note: f.note.value.trim(), cars: [] };
-      db.clients.push(c); save(); openClient = c.id; render();
+      var f = e.target, c = { id: newId, name: f.name.value.trim(), phone: f.phone.value.trim(), note: f.note.value.trim(), cars: [] };
+      put("client", c, function () { openClient = c.id; render(); });
     };
     on("a[data-id]", function (id) { openClient = id; render(); });
   }
   function viewClientCard(c) {
+    function edit(part) { put("client", Object.assign({}, c, part), render); }
     var os = db.orders.filter(function (o) { return o.clientId === c.id; }).reverse();
     var cars = c.cars.map(function (x) {
       return "<tr><td>" + esc(x.plate) + "</td><td>" + esc(x.model) + "</td><td>" + esc(x.vin) + "</td><td><button class='cab-btn ghost sm' data-id='" + x.id + "'>✕</button></td></tr>";
@@ -124,15 +203,15 @@
       '<form id="cf" class="cab-form" style="margin-top:10px"><label>Госномер<input name="plate" required></label><label>Марка / модель<input name="model"></label><label>VIN<input name="vin"></label></form><button class="cab-btn" form="cf">+ Авто</button></div>' +
       '<div class="cab-card"><h2>История обслуживания</h2><button class="cab-btn" id="new">+ Заказ-наряд</button>' + table(["№", "Дата", "Авто", "Статус", ">Сумма", ">Долг"], rows, "Заказов нет") + "</div>";
     $("back").onclick = function () { openClient = null; render(); };
-    $("f").onsubmit = function (e) { e.preventDefault(); var f = e.target; c.name = f.name.value.trim(); c.phone = f.phone.value.trim(); c.note = f.note.value.trim(); save(); render(); };
-    $("cf").onsubmit = function (e) { e.preventDefault(); var f = e.target; c.cars.push({ id: uid(), plate: f.plate.value.trim().toUpperCase(), model: f.model.value.trim(), vin: f.vin.value.trim().toUpperCase() }); save(); render(); };
+    $("f").onsubmit = function (e) { e.preventDefault(); var f = e.target; edit({ name: f.name.value.trim(), phone: f.phone.value.trim(), note: f.note.value.trim() }); };
+    $("cf").onsubmit = function (e) { e.preventDefault(); var f = e.target; edit({ cars: c.cars.concat({ id: uid(), plate: f.plate.value.trim().toUpperCase(), model: f.model.value.trim(), vin: f.vin.value.trim().toUpperCase() }) }); };
     $("del").onclick = function () {
       if (os.length) return alert("Нельзя удалить: у клиента есть заказ-наряды.");
       if (!confirm("Удалить клиента?")) return;
-      db.clients = db.clients.filter(function (x) { return x !== c; }); openClient = null; save(); render();
+      drop("client", c, function () { openClient = null; render(); });
     };
     $("new").onclick = function () { tab = "orders"; editOrder = "new:" + c.id; render(); };
-    on("button[data-id]", function (id) { c.cars = c.cars.filter(function (x) { return x.id !== id; }); save(); render(); });
+    on("button[data-id]", function (id) { edit({ cars: c.cars.filter(function (x) { return x.id !== id; }) }); });
     $("view").querySelectorAll("[data-oid]").forEach(function (a) { a.onclick = function () { goOrder(a.dataset.oid); }; });
   }
 
@@ -183,7 +262,7 @@
   }
 
   function viewOrders() {
-    var q = filt.q.toLowerCase();
+    var q = filt.q.toLowerCase(), newId = uid(), owner = !me || me.role === "owner";
     var list = db.orders.slice().reverse().filter(function (o) {
       return (!filt.status || o.status === filt.status) && (!filt.month || o.date.slice(0, 7) === filt.month) &&
         (!q || ("№" + o.num + " " + cname(o.clientId) + " " + carOf(o) + " " + masterName(o)).toLowerCase().indexOf(q) >= 0);
@@ -192,7 +271,7 @@
       return "<tr><td>№" + o.num + "</td><td>" + esc(o.date) + "</td><td>" + esc(cname(o.clientId)) + "</td><td>" + esc(carOf(o)) + "</td><td>" + esc(masterName(o)) + "</td><td>" + esc(o.status) +
         "</td><td class='n'>" + money(total(o)) + "</td>" + debtCell(total(o) - paid(o)) + "<td><button class='cab-btn ghost sm' data-id='" + o.id + "'>✎</button></td></tr>";
     }).join("");
-    $("view").innerHTML = (editOrder ? orderForm() : '<p><button class="cab-btn" id="newo">+ Новый заказ-наряд</button></p>') +
+    $("view").innerHTML = (editOrder ? orderForm() : owner ? '<p><button class="cab-btn" id="newo">+ Новый заказ-наряд</button></p>' : "") +
       '<div class="cab-card"><h2>Заказ-наряды</h2><div class="cab-form"><label>Поиск (№, клиент, госномер, мастер)<input id="q" value="' + esc(filt.q) + '"></label>' +
       '<label>Статус<select id="fs"><option value="">Все</option>' + STATUSES.map(function (s) { return "<option" + (filt.status === s ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select></label>" +
       '<label>Месяц<input id="fm" type="month" value="' + filt.month + '"></label></div>' +
@@ -215,14 +294,17 @@
       e.preventDefault();
       if (!f.clientId.value) return alert("Выберите клиента.");
       var data = { date: f.date.value, clientId: f.clientId.value, carId: f.carId.value, masterId: f.masterId.value, status: f.status.value, lines: readLines(), payments: readPays() };
-      if (o) Object.assign(o, data); else { data.id = uid(); data.num = ++db.seq; db.orders.push(data); }
-      save(); editOrder = null; render();
+      put("order", o ? Object.assign({}, o, data) : Object.assign({ id: newId }, data), function () { editOrder = null; render(); });
     };
+    if (!owner) { // мастер правит только статус и строки; сервер остальное и не примет
+      f.querySelectorAll("[name=date],[name=clientId],[name=carId],[name=masterId],#pays input").forEach(function (i) { i.disabled = true; });
+      f.querySelectorAll("#pays [data-rm],#addp,#del").forEach(function (b) { b.remove(); });
+    }
     if (o) {
       $("print").onclick = function () { printOrder(o); };
-      $("del").onclick = function () {
+      if (owner) $("del").onclick = function () {
         if (!confirm("Удалить заказ-наряд?")) return;
-        db.orders = db.orders.filter(function (x) { return x !== o; }); save(); editOrder = null; render();
+        drop("order", o, function () { editOrder = null; render(); });
       };
     }
   }
@@ -241,6 +323,7 @@
 
   /* ---------- Мастера ---------- */
   function viewMasters() {
+    var newId = uid();
     var rows = db.masters.map(function (m) {
       var os = db.orders.filter(function (o) { return o.masterId === m.id; }), w = sum(os, works);
       return "<tr><td>" + esc(m.name) + "</td><td>" + esc(m.phone) + "</td><td class='n'>" + m.percent + " %</td><td class='n'>" + os.length + "</td><td class='n'>" + money(w) + "</td><td class='n'>" + money(w * m.percent / 100) +
@@ -252,16 +335,17 @@
     $("f").onsubmit = function (e) {
       e.preventDefault();
       var f = e.target;
-      db.masters.push({ id: uid(), name: f.name.value.trim(), phone: f.phone.value.trim(), percent: +f.percent.value }); save(); render();
+      put("master", { id: newId, name: f.name.value.trim(), phone: f.phone.value.trim(), percent: +f.percent.value }, render);
     };
     on("button[data-id]", function (id) {
       if (db.orders.some(function (o) { return o.masterId === id; })) return alert("Нельзя удалить: мастер указан в заказ-нарядах.");
-      db.masters = db.masters.filter(function (m) { return m.id !== id; }); save(); render();
+      drop("master", db.masters.filter(function (m) { return m.id === id; })[0], render);
     });
   }
 
   /* ---------- Расходы ---------- */
   function viewExpenses() {
+    var newId = uid();
     var rows = db.expenses.slice().reverse().map(function (x) {
       return "<tr><td>" + esc(x.date) + "</td><td>" + esc(x.title) + "</td><td class='n'>" + money(x.amount) + "</td><td><button class='cab-btn ghost sm' data-id='" + x.id + "'>✕</button></td></tr>";
     }).join("");
@@ -271,9 +355,9 @@
     $("f").onsubmit = function (e) {
       e.preventDefault();
       var f = e.target;
-      db.expenses.push({ id: uid(), date: f.date.value, title: f.title.value.trim(), amount: +f.amount.value }); save(); render();
+      put("expense", { id: newId, date: f.date.value, title: f.title.value.trim(), amount: +f.amount.value }, render);
     };
-    on("button[data-id]", function (id) { db.expenses = db.expenses.filter(function (x) { return x.id !== id; }); save(); render(); });
+    on("button[data-id]", function (id) { drop("expense", db.expenses.filter(function (x) { return x.id === id; })[0], render); });
   }
 
   /* ---------- Отчёты ---------- */
@@ -301,9 +385,10 @@
   /* ---------- Данные ---------- */
   function viewData() {
     $("view").innerHTML = '<div class="cab-card"><h2>Название сервиса (для печати)</h2><div class="cab-form"><label><input id="shop" value="' + esc(db.shop) + '" placeholder="Автосервис «…»"></label></div></div>' +
-      '<div class="cab-card"><h2>Резервная копия</h2><p>Данные живут только в этом браузере. Если очистить браузер, они пропадут, поэтому регулярно скачивайте копию.</p>' +
-      '<button class="cab-btn" id="exp">Скачать JSON</button> <label class="cab-btn ghost" style="display:inline-block">Загрузить из файла<input id="imp" type="file" accept=".json" hidden></label></div>';
-    $("shop").oninput = function () { db.shop = this.value; save(); };
+      '<div class="cab-card"><h2>Резервная копия</h2><p>' + (me ? "Данные хранятся на сервере. Загрузить копию из браузера можно, пока база пустая." : "Данные живут только в этом браузере. Если очистить браузер, они пропадут, поэтому регулярно скачивайте копию.") + '</p>' +
+      '<button class="cab-btn" id="exp">Скачать JSON</button> <label class="cab-btn ghost" style="display:inline-block">Загрузить из файла<input id="imp" type="file" accept=".json" hidden></label></div>' + (me ? staffHtml() : "");
+    if (me) { bindStaff(); $("shop").onchange = function () { send("POST", "shop", { shop: this.value }, function () {}); }; }
+    else $("shop").oninput = function () { db.shop = this.value; save(); };
     $("exp").onclick = function () {
       var a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 1)], { type: "application/json" }));
@@ -315,13 +400,32 @@
         try {
           var d = JSON.parse(r.result);
           if (!d.orders || !d.clients || !d.expenses) throw 0;
+          if (me) return send("POST", "import", normalize(d), function () { render(); alert("Перенесено. Клиентов: " + db.clients.length + ", заказ-нарядов: " + db.orders.length + ". Копия в старом браузере осталась на месте."); });
           if (!confirm("Заменить текущие данные данными из файла?")) return;
           localStorage.setItem(KEY, JSON.stringify(d)); db = load(); render();
         } catch (x) { alert("Файл не похож на копию кабинета."); }
       };
       r.readAsText(e.target.files[0]);
+      e.target.value = ""; // тот же файл можно выбрать ещё раз
     };
   }
+  function staffHtml() {
+    var rows = users.map(function (u) {
+      return "<tr><td>" + esc(u.login) + "</td><td>" + (u.role === "owner" ? "Владелец" : "Мастер: " + esc(masterName(u))) + "</td><td>" + (u.role === "owner" ? "" : "<button class='cab-btn ghost sm' data-id='" + u.id + "'>✕</button>") + "</td></tr>";
+    }).join("");
+    return '<div class="cab-card"><h2>Вход для мастеров</h2><p>Мастер видит только свои заказ-наряды и меняет в них статус, работы и запчасти. Расходы, отчёты и чужие наряды ему недоступны.</p>' + table(["Логин", "Кто", ""], rows, "") +
+      (db.masters.length ? '<form id="uf" class="cab-form" style="margin-top:10px"><label>Мастер<select name="masterId">' + db.masters.map(function (m) { return '<option value="' + m.id + '">' + esc(m.name) + "</option>"; }).join("") +
+        '</select></label><label>Логин<input name="login" autocomplete="off" autocapitalize="none" required></label><label>Пароль, от 10 символов<input name="pass" type="password" autocomplete="new-password" minlength="10" required></label></form><button class="cab-btn" form="uf">Дать вход или сменить пароль</button>'
+        : "<p>Сначала добавьте мастера на вкладке «Мастера».</p>") + "</div>";
+  }
+  function bindStaff() {
+    if ($("uf")) $("uf").onsubmit = function (e) {
+      e.preventDefault();
+      var f = e.target;
+      send("POST", "user", { masterId: f.masterId.value, login: f.login.value, pass: f.pass.value }, function () { render(); alert("Готово. Мастер может войти."); });
+    };
+    on("button[data-id]", function (id) { if (confirm("Закрыть мастеру вход?")) send("DELETE", "user/" + id, null, render); });
+  }
 
-  render();
+  boot();
 })();

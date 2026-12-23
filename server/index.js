@@ -1,0 +1,240 @@
+// Сервер кабинета: API к Postgres и файлы сайта с одного адреса (поэтому cookie, без CORS).
+"use strict";
+const fs = require("node:fs");
+const http = require("node:http");
+const path = require("node:path");
+const { Pool } = require("pg");
+const { checkPassword, hashPassword, hashToken, newToken, setUser } = require("./auth");
+
+const ROOT = process.env.SITE_ROOT || path.join(__dirname, "..");
+const DAYS = 14; // срок входа
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png" };
+
+function fail(status, text) { return Object.assign(new Error(text), { status }); }
+const STALE = "Эту запись уже изменили в другом окне. Данные обновлены, внесите правку ещё раз.";
+
+/* ---------- Проверка входных данных ---------- */
+function str(v, max = 500) {
+  if (v == null) return "";
+  if (typeof v !== "string" || v.length > max || v.includes("\0")) throw fail(400, "Слишком длинный или неверный текст.");
+  return v.trim();
+}
+function must(v, name) { const s = str(v); if (!s) throw fail(400, "Не заполнено: " + name + "."); return s; }
+function id(v) { if (typeof v !== "string" || !/^[\w-]{1,40}$/.test(v)) throw fail(400, "Неверный номер записи."); return v; }
+function num(v) { if (typeof v !== "number" || !(v >= 0 && v < 1e12)) throw fail(400, "Неверное число."); return v; }
+function date(v) {
+  if (typeof v !== "string" || !/^\d{4}-\d\d-\d\d$/.test(v) || isNaN(new Date(v)) || new Date(v).toISOString().slice(0, 10) !== v) throw fail(400, "Неверная дата.");
+  return v;
+}
+function list(v) { if (!Array.isArray(v) || v.length > 100000) throw fail(400, "Неверный список."); return v; }
+function version(v) { if (!Number.isInteger(v) || v < 1) throw fail(400, "Неверная версия записи."); return v; }
+
+/* ---------- Чтение: та же структура, что кабинет хранит в браузере ---------- */
+const STATE = `SELECT json_build_object(
+  'seq', (SELECT seq FROM settings), 'shop', (SELECT shop FROM settings),
+  'clients', (SELECT coalesce(json_agg(json_build_object('id', c.id, 'name', c.name, 'phone', c.phone, 'note', c.note, 'version', c.version,
+      'cars', (SELECT coalesce(json_agg(json_build_object('id', a.id, 'plate', a.plate, 'model', a.model, 'vin', a.vin) ORDER BY a.pos), '[]') FROM cars a WHERE a.client_id = c.id)
+    ) ORDER BY c.pos), '[]') FROM clients c WHERE $1 OR EXISTS (SELECT 1 FROM orders o WHERE o.client_id = c.id AND o.master_id = $2)),
+  'masters', (SELECT coalesce(json_agg(json_build_object('id', id, 'name', name, 'phone', phone, 'percent', percent, 'version', version) ORDER BY pos), '[]')
+    FROM masters WHERE $1 OR id = $2),
+  'orders', (SELECT coalesce(json_agg(json_build_object('id', o.id, 'num', o.num, 'date', o.date, 'clientId', o.client_id, 'carId', o.car_id, 'car', o.car,
+      'masterId', coalesce(o.master_id, ''), 'status', o.status, 'version', o.version,
+      'lines', (SELECT coalesce(json_agg(json_build_object('type', type, 'name', name, 'qty', qty, 'price', price) ORDER BY pos), '[]') FROM order_lines WHERE order_id = o.id),
+      'payments', (SELECT coalesce(json_agg(json_build_object('date', date, 'amount', amount) ORDER BY pos), '[]') FROM payments WHERE order_id = o.id)
+    ) ORDER BY o.num), '[]') FROM orders o WHERE $1 OR o.master_id = $2),
+  'expenses', (SELECT coalesce(json_agg(json_build_object('id', id, 'date', date, 'title', title, 'amount', amount, 'version', version) ORDER BY pos), '[]') FROM expenses WHERE $1)
+) AS db, CASE WHEN $1 THEN (SELECT json_agg(json_build_object('id', id, 'login', login, 'role', role, 'masterId', master_id) ORDER BY id) FROM users) END AS users`;
+// shortcut: после каждой записи отдаём всё состояние; когда нарядов станет больше ~10 тысяч, отдавать по периодам
+async function state(q, me) {
+  const r = (await q.query(STATE, [me.role === "owner", me.master_id])).rows[0];
+  return { me: { login: me.login, role: me.role }, db: r.db, users: r.users };
+}
+
+/* ---------- Запись ---------- */
+async function writeCars(q, clientId, cars) {
+  for (const [i, a] of list(cars).entries())
+    await q.query("INSERT INTO cars (client_id, id, pos, plate, model, vin) VALUES ($1,$2,$3,$4,$5,$6)", [clientId, id(a.id), i, str(a.plate), str(a.model), str(a.vin)]);
+}
+async function writeLines(q, orderId, lines) {
+  for (const [i, l] of list(lines).entries())
+    await q.query("INSERT INTO order_lines (order_id, pos, type, name, qty, price) VALUES ($1,$2,$3,$4,$5,$6)", [orderId, i, str(l.type), must(l.name, "наименование"), num(l.qty), num(l.price)]);
+}
+async function writePays(q, orderId, pays) {
+  for (const [i, p] of list(pays).entries())
+    await q.query("INSERT INTO payments (order_id, pos, date, amount) VALUES ($1,$2,$3,$4)", [orderId, i, date(p.date), num(p.amount)]);
+}
+// Новая запись (version нет) или правка именно той версии, которую видел человек.
+async function upsert(q, table, x, cols) {
+  const names = Object.keys(cols), vals = Object.values(cols);
+  if (x.version == null) {
+    await q.query(`INSERT INTO ${table} (id, ${names.join(", ")}) VALUES ($1, ${names.map((n, i) => "$" + (i + 2)).join(", ")})`, [id(x.id), ...vals]);
+    return;
+  }
+  const r = await q.query(`UPDATE ${table} SET ${names.map((n, i) => n + " = $" + (i + 3)).join(", ")}, version = version + 1 WHERE id = $1 AND version = $2`, [id(x.id), version(x.version), ...vals]);
+  if (!r.rowCount) throw fail(409, STALE);
+}
+const save = {
+  async client(q, x) {
+    await upsert(q, "clients", x, { name: must(x.name, "имя"), phone: str(x.phone), note: str(x.note, 5000) });
+    await q.query("DELETE FROM cars WHERE client_id = $1", [x.id]);
+    await writeCars(q, x.id, x.cars);
+  },
+  async master(q, x) { await upsert(q, "masters", x, { name: must(x.name, "имя"), phone: str(x.phone), percent: num(x.percent) }); },
+  async expense(q, x) { await upsert(q, "expenses", x, { date: date(x.date), title: must(x.title, "на что"), amount: num(x.amount) }); },
+  async order(q, x, me) {
+    if (me.role === "master") { // мастер: только статус и строки своего наряда
+      const r = await q.query("UPDATE orders SET status = $3, version = version + 1 WHERE id = $1 AND version = $2 AND master_id = $4", [id(x.id), version(x.version), str(x.status), me.master_id]);
+      if (!r.rowCount) throw fail(409, STALE);
+    } else {
+      const cols = { date: date(x.date), client_id: id(x.clientId), car_id: str(x.carId, 40), master_id: x.masterId ? id(x.masterId) : null, status: str(x.status) };
+      if (x.version == null) cols.num = (await q.query("UPDATE settings SET seq = seq + 1 RETURNING seq")).rows[0].seq;
+      await upsert(q, "orders", x, cols);
+      await q.query("DELETE FROM payments WHERE order_id = $1", [x.id]);
+      await writePays(q, x.id, x.payments);
+    }
+    await q.query("DELETE FROM order_lines WHERE order_id = $1", [x.id]);
+    await writeLines(q, x.id, x.lines);
+  },
+  async shop(q, x) { await q.query("UPDATE settings SET shop = $1", [str(x.shop)]); },
+  async user(q, x) { await setUser(q, x.login, x.pass, "master", id(x.masterId)); },
+  // Перенос копии из браузера: только в пустую базу, чтобы ничего не затереть.
+  async import(q, d) {
+    await q.query("SELECT 1 FROM settings FOR UPDATE");
+    const busy = await q.query("SELECT 1 WHERE EXISTS (SELECT 1 FROM clients) OR EXISTS (SELECT 1 FROM orders) OR EXISTS (SELECT 1 FROM masters) OR EXISTS (SELECT 1 FROM expenses)");
+    if (busy.rowCount) throw fail(409, "В базе уже есть данные. Загрузить копию можно только в пустую базу.");
+    for (const c of list(d.clients)) await save.client(q, { ...c, version: null });
+    for (const m of list(d.masters)) await save.master(q, { ...m, version: null });
+    const known = new Set(d.masters.map((m) => m.id)), clients = new Set(d.clients.map((c) => c.id));
+    let seq = Number.isInteger(d.seq) && d.seq > 0 ? d.seq : 0;
+    for (const o of list(d.orders)) {
+      if (!Number.isInteger(o.num) || o.num < 1) throw fail(400, "В копии есть наряд без номера.");
+      if (!clients.has(o.clientId)) throw fail(400, "Наряд №" + o.num + ": в копии нет его клиента.");
+      seq = Math.max(seq, o.num);
+      await upsert(q, "orders", { id: o.id }, { num: o.num, date: date(o.date), client_id: o.clientId, car_id: str(o.carId, 40), car: str(o.car), master_id: known.has(o.masterId) ? o.masterId : null, status: str(o.status) });
+      await writeLines(q, o.id, o.lines);
+      await writePays(q, o.id, o.payments);
+    }
+    for (const x of list(d.expenses)) await save.expense(q, { ...x, version: null });
+    await q.query("UPDATE settings SET seq = $1, shop = $2", [seq, str(d.shop)]);
+  },
+};
+const TABLES = { client: "clients", master: "masters", expense: "expenses", order: "orders" };
+async function remove(q, kind, key, ver, me) {
+  if (kind === "user") { // себя не удалить, иначе можно остаться без владельца
+    if (!(await q.query("DELETE FROM users WHERE id = $1 AND role = 'master'", [+key])).rowCount) throw fail(409, "Этот вход удалить нельзя.");
+    return;
+  }
+  if (!TABLES[kind]) throw fail(404, "Нет такого адреса.");
+  if (!(await q.query(`DELETE FROM ${TABLES[kind]} WHERE id = $1 AND version = $2`, [id(key), version(+ver)])).rowCount) throw fail(409, STALE);
+}
+
+/* ---------- HTTP ---------- */
+async function body(req, max) {
+  if (!/^application\/json\b/.test(req.headers["content-type"] || "")) throw fail(415, "Нужен JSON.");
+  const parts = []; let size = 0;
+  for await (const c of req) { if ((size += c.length) > max) throw fail(413, "Слишком большой запрос."); parts.push(c); }
+  let d; try { d = JSON.parse(Buffer.concat(parts)); } catch { throw fail(400, "Неверный JSON."); }
+  if (!d || typeof d !== "object" || Array.isArray(d)) throw fail(400, "Неверный JSON.");
+  return d;
+}
+function send(res, status, data, headers) {
+  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers });
+  res.end(JSON.stringify(data));
+}
+const cookie = (token, age) => ({ "Set-Cookie": `sid=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${age}` });
+
+function createApp(pool) {
+  const tries = new Map(); // адрес → { n, until }: 10 неудачных входов за 15 минут
+  const dummy = hashPassword("нет такого пользователя");
+
+  async function login(req, res) {
+    // за Caddy настоящий адрес — последний в X-Forwarded-For
+    const ip = (req.headers["x-forwarded-for"] || req.socket.remoteAddress).split(",").pop().trim(), now = Date.now();
+    for (const [k, t] of tries) if (t.until < now) tries.delete(k);
+    const t = tries.get(ip) || { n: 0, until: now + 15 * 60e3 };
+    if (t.n >= 10) throw fail(429, "Слишком много попыток. Подождите 15 минут.");
+    t.n++; tries.set(ip, t);
+    const x = await body(req, 1e4);
+    const u = (await pool.query("SELECT * FROM users WHERE login = $1", [str(x.login).toLowerCase()])).rows[0];
+    const ok = await checkPassword(str(x.pass) && x.pass, u ? u.pass : await dummy);
+    if (!u || !ok) throw fail(403, "Неверный логин или пароль.");
+    tries.delete(ip);
+    const token = newToken();
+    await pool.query("DELETE FROM sessions WHERE expires < now()");
+    await pool.query("INSERT INTO sessions VALUES ($1, $2, now() + $3 * interval '1 day')", [hashToken(token), u.id, DAYS]);
+    send(res, 200, await state(pool, u), cookie(token, DAYS * 86400));
+  }
+
+  async function api(req, res, url) {
+    const [, , kind, key] = url.pathname.split("/").map(decodeURIComponent);
+    if (req.method === "POST" && kind === "login") return login(req, res);
+    const sid = /(?:^|;\s*)sid=([\w-]+)/.exec(req.headers.cookie || "");
+    const me = sid && (await pool.query("SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1 AND s.expires > now()", [hashToken(sid[1])])).rows[0];
+    if (!me) throw fail(401, "Нужно войти.");
+    if (req.method === "GET" && kind === "state") return send(res, 200, await state(pool, me));
+    if (req.method === "POST" && kind === "logout") {
+      await pool.query("DELETE FROM sessions WHERE token_hash = $1", [hashToken(sid[1])]);
+      return send(res, 200, {}, cookie("", 0));
+    }
+    const write = req.method === "POST" && Object.hasOwn(save, kind), del = req.method === "DELETE";
+    if (!write && !del) throw fail(404, "Нет такого адреса.");
+    if (me.role !== "owner" && !(write && kind === "order")) throw fail(403, "Недостаточно прав.");
+    const data = write && await body(req, kind === "import" ? 50e6 : 1e6);
+    const q = await pool.connect();
+    try {
+      await q.query("BEGIN");
+      if (write) await save[kind](q, data, me); else await remove(q, kind, key, url.searchParams.get("v"), me);
+      const s = await state(q, me);
+      await q.query("COMMIT");
+      send(res, 200, s);
+    } catch (e) {
+      await q.query("ROLLBACK").catch(() => {});
+      if (e.code === "23503") throw fail(409, del ? "Нельзя удалить: запись указана в заказ-нарядах." : "Клиент или мастер уже удалён.");
+      if (e.code === "23505") throw fail(409, kind === "import" ? "В копии повторяются номера или записи." : "Запись уже сохранена.");
+      if (/^2[23]/.test(e.code || "")) throw fail(400, "Неверные данные.");
+      throw e;
+    } finally { q.release(); }
+  }
+
+  function file(req, res, url) {
+    let p; try { p = decodeURIComponent(url.pathname); } catch { p = ""; }
+    if (p === "/") p = "/index.html";
+    // только сам сайт: .git, server и остальное наружу не отдаём
+    if (!/^\/(index\.html|cabinet\.html|assets\/[\w.-]+|data\/data\.js)$/.test(p) || !/^(GET|HEAD)$/.test(req.method)) { res.writeHead(404); return res.end("404"); }
+    fs.stat(path.join(ROOT, p), (err, st) => {
+      if (err || !st.isFile()) { res.writeHead(404); return res.end("404"); }
+      const h = { "Content-Type": (TYPES[path.extname(p)] || "application/octet-stream") + "; charset=utf-8", "Cache-Control": "no-cache", "ETag": `"${st.size}-${+st.mtime}"` };
+      if (req.headers["if-none-match"] === h.ETag) { res.writeHead(304, h); return res.end(); }
+      res.writeHead(200, { ...h, "Content-Length": st.size });
+      if (req.method === "HEAD") return res.end();
+      fs.createReadStream(path.join(ROOT, p)).on("error", () => res.destroy()).pipe(res);
+    });
+  }
+
+  return http.createServer(async (req, res) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("Referrer-Policy", "same-origin");
+    try {
+      const url = new URL(req.url, "http://x");
+      if (url.pathname.startsWith("/api/")) await api(req, res, url); else file(req, res, url);
+    } catch (e) {
+      const known = e.status || (e instanceof URIError || e.code === "ERR_INVALID_URL" ? 400 : 0);
+      if (!known) console.error(new Date().toISOString(), req.method, e.code || "", e.message); // без тел запросов: там данные клиентов
+      if (res.headersSent) return res.destroy();
+      send(res, known || 500, { error: e.status ? e.message : "Ошибка сервера. Данные не сохранены." }, e.status === 413 ? { Connection: "close" } : {});
+    }
+  });
+}
+const migrate = (pool) => pool.query(fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8"));
+module.exports = { createApp, migrate };
+
+if (require.main === module) {
+  if (!process.env.DATABASE_URL) { console.error("Не задан DATABASE_URL"); process.exit(1); }
+  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  pool.on("error", (e) => console.error("Postgres:", e.message)); // обрыв простаивающего соединения не должен ронять сервер
+  migrate(pool).then(() => {
+    const port = +process.env.PORT || 8790;
+    createApp(pool).listen(port, process.env.HOST || "127.0.0.1", () => console.log("Кабинет: http://localhost:" + port + "/cabinet.html"));
+  }).catch((e) => { console.error("База недоступна:", e.message); process.exit(1); });
+}

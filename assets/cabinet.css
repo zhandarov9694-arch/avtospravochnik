@@ -101,3 +101,7 @@
  #print .cab-total { text-align: right; font-weight: 700; font-size: inherit; font-family: inherit; margin: 8px 0; color: #000; line-height: 1.5; }
  #print .debt { color: #000; font-weight: 700; }
 }
+
+.busy { opacity: .6; pointer-events: none; }
+.cab-login { max-width: 420px; margin-inline: auto; }
+#out { margin-left: auto; }
