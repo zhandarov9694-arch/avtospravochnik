@@ -336,7 +336,7 @@
   var FAV_KEY = "avtospravochnik-favorites";
   var MAKE_RU = { kia: "Киа", hyundai: "Хендай Хундай Хёндай", mitsubishi: "Мицубиси Митсубиси", toyota: "Тойота", subaru: "Субару",
     nissan: "Ниссан", renault: "Рено", chevrolet: "Шевроле", chery: "Чери", geely: "Джили", haval: "Хавал Хавейл", changan: "Чанган",
-    omoda: "Омода", jac: "Джак", livan: "Ливан", lada: "Лада ВАЗ", "уаз": "UAZ" };
+    omoda: "Омода", jac: "Джак", livan: "Ливан", lada: "Лада ВАЗ", "уаз": "UAZ", jetour: "Джетур", gwm: "ГВМ Грейт Волл Great Wall" };
   // Карточки сводки: path — где лежат строки; ok/also/no — условия по имени строки
   var SUM_CARDS = [
     { title: "Моторное масло, л", to: "service", path: "service.fluids", ok: [/моторн\S* масл|систем\S* смазки|масло.*двигател/i], no: /долив/i },
@@ -368,7 +368,8 @@
     "hiace": "хайс", "hilux": "хайлюкс", "land cruiser": "ленд крузер", "forester": "форестер", "crosstrek": "кросстрек",
     "outback": "аутбек", "terrano": "террано", "arrizo": "арризо", "tiggo": "тигго", "logan": "логан", "sandero": "сандеро",
     "granta": "гранта", "vesta": "веста", "niva": "нива", "priora": "приора", "largus": "ларгус", "x-ray": "иксрей",
-    "camry": "камри", "corolla": "королла", "highlander": "хайлендер", "prado": "прадо", "prius": "приус", "rav4": "рав4 рав 4", "c-hr": "схр"
+    "camry": "камри", "corolla": "королла", "highlander": "хайлендер", "prado": "прадо", "prius": "приус", "rav4": "рав4 рав 4", "c-hr": "схр",
+    "dashing": "дашинг", "poer": "поер пауэр", "kingkong": "кинг конг кингконг", "wingle": "вингл", "hunter": "хантер", "alsvin": "алсвин", "eado": "эадо", "uni-": "юни уни"
   };
   function ruAliases(v) {
     var model = String(v.model || "").toLowerCase();
