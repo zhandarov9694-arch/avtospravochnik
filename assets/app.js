@@ -231,6 +231,14 @@
     var h = location.hash.replace(/^#\/?/, "");
     var parts = h.split("/").map(decodeURIComponent);
     var app = $("#app");
+    // data.js не догрузился (обрыв связи): не показываем пустую базу и не даём сохранить её поверх настоящей
+    var noData = !window.AUTO_DATA && !hasLocal;
+    $("#edit-toggle").hidden = noData;
+    if (noData) {
+      app.innerHTML = '<div class="card empty" role="alert"><p><b>База не загрузилась</b><br>Похоже, прервалась связь. Данные на месте, попробуйте ещё раз.</p>' +
+        '<button class="btn btn-primary" data-act="reload">Загрузить снова</button></div>';
+      return;
+    }
     if (parts[0] === "v" && parts[1]) { setNav("home"); renderVehicle(app, parts[1], parts[2] || "summary"); }
     else if (parts[0] === "make" && parts[1] !== undefined) { setNav("home"); renderMake(app, parts[1]); }
     else if (parts[0] === "dtc") { setNav("dtc"); renderDtc(app, parts[1] || ""); }
@@ -868,6 +876,7 @@
     var t = e.target.closest("[data-act]"); if (!t) return;
     var act = t.getAttribute("data-act");
     if (act === "download") downloadData();
+    if (act === "reload") location.reload();
     if (act === "print") window.print();
     if (act === "add-vehicle") vehicleModal(null);
     if (act === "edit-vehicle") {
@@ -877,7 +886,7 @@
 
   /* ---------- Запуск ---------- */
   loadData();
-  try { if (sessionStorage.getItem("avtospravochnik-editing")) setEditing(true); else setEditing(false); } catch (e) { setEditing(false); }
+  try { if (sessionStorage.getItem("avtospravochnik-editing") && (window.AUTO_DATA || hasLocal)) setEditing(true); else setEditing(false); } catch (e) { setEditing(false); }
   $("#edit-toggle").addEventListener("click", function () { setEditing(!editing); route(); });
   bindSearch();
   // Клавиша «/» ставит фокус в поиск, если пользователь не печатает в поле
