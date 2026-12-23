@@ -35,7 +35,7 @@ sections: {
 
 Облик: цвета и шрифты — переменные в начале `assets/style.css` (светлая и тёмная тема), жёлтый `--mark` только для активного, выбранного и главной кнопки. Эмодзи, тени и прописные подписи не добавлять. Шрифт Sofia Sans грузится с Google Fonts, без сети — системный.
 
-«Ремонт по схеме» — необязательное поле `units[]` записи (не раздел, в «N из 10» не входит; пример — `chevrolet-cobalt`): `{id, title, scheme, warn, points: [{title, torque, note}], stepsTitle, steps[] | stepsFrom: "timing", note}`. `torque` — точное имя `part` из `sections.torque`, само число только там. `[3]` в тексте шага — точка 3, номер = место в `points`. Рисунки — `assets/schemes.js` (ключ = `scheme`), рисуем сами, чужие схемы не копировать. `apply-patch.js` проверяет ссылки на моменты и точки. Отметки шагов лежат в `localStorage`, в базу не попадают.
+«Ремонт по схеме» — необязательное поле `units[]` записи (не раздел, в «N из 10» не входит; пример — `chevrolet-cobalt`): `{id, title, scheme, warn, points: [{title, torque, note}], stepsTitle, steps[] | stepsFrom: "timing", note}`. `torque` — точное имя `part` из `sections.torque`, само число только там. `[3]` в тексте шага — точка 3, номер = место в `points`. Рисунки — `assets/schemes.js` (ключ = `scheme`), рисуем сами, чужие схемы не копировать. `scheme` необязательна: если конструкция не похожа на рисунок (суппорт Нивы, шаровые Нивы, ГРМ с ремнём), узел делают без неё. `front-suspension` — стабилизатор закреплён на стойке, `front-suspension-arm` — на рычаге (Granta, Priora, Largus, XRAY); `rear-drum` только для барабанов; `timing-chain` только для Cobalt. `apply-patch.js` проверяет ссылки на моменты и точки. Отметки шагов лежат в `localStorage`, в базу не попадают.
 
 ## Быстрые команды
 
@@ -67,6 +67,10 @@ grep '^Kia;' data/manuals-index.csv | cut -d';' -f2,4,5,7,8   # руководс
 
 Шапка, интервалы, ГРМ, моменты, регулировки, запчасти, неисправности и ссылки на предохранители дозаполнены по открытым сайтам (справочники моторов, дилеры, каталоги, форумы). Источник и уровень (форум/сервис/каталог/руководство) записаны в `note` каждой строки, общие ссылки — в `sources` с пометкой «(интернет, 22.12.2026)». Номера OEM сверять по VIN. Нормочасов в открытом доступе не нашлось.
 Слить новые данные того же формата: `FILL=a.json,b.json node tools/apply-patch.js tools/merge-fill.js` (дописывает только пустые поля, шаблонные строки убирает). Формат JSON — в начале `tools/merge-fill.js`.
+
+Узлы `units[]` есть у 13 записей (23.12.2026): Granta, Priora, Vesta (2), Largus, XRAY, Niva Travel (2), Cobalt, Logan/Sandero 2, Terrano, УАЗ Патриот (2). Источники: lada-vesta.com.ru, ladaman.ru, chevyman.ru (только Niva), renaultbook.ru, newniva.ru, avtomechanic.ru, allotehno.ru.
+
+**Не брать: перепечатки книг «За рулём».** chevyman.ru/Lacetti, vazbook.ru/Niva/21214, sanderologan.ru, а на newniva.ru список в комментарии под таблицей (сама таблица «Приложение 1» годится). Новый сайт сначала сравнить с книгами из `Ремонт (За рулём)`: `pdftotext`, доля совпавших шестёрок слов; больше 5 % — не брать. Проверено и не подошло: hyundaibook.ru, nissanbook.ru, toyotaman.ru (старые поколения); на allotehno.ru по Geely, Omoda, Belgee, Tenet, Damas/Labo только эксплуатация. В PDF из папки моментов, кроме колёсных гаек, почти нет.
 
 ## Пометки в записях
 

@@ -345,7 +345,7 @@
     { title: "Коробка передач, л", to: "service", path: "service.fluids", ok: [/МКПП|АКПП|DCT|CVT|вариатор|трансмисс|короб/i], no: /раздат|дифференц/i },
     { title: "Тормозная жидкость, л", to: "service", path: "service.fluids", ok: [/тормоз/i] },
     { title: "Привод ГРМ", to: "timing" },
-    { title: "Моменты затяжки, Н·м", to: "torque", path: "torque", ok: [/кол[её]с/i, /пробк.*(поддон|масл)/i, /свеч/i] },
+    { title: "Моменты затяжки, Н·м", to: "torque", path: "torque", ok: [/кол[её]с/i, /пробк.*(поддон|масл)/i, /свеч/i], no: /цилиндр/i },
     { title: "Шины и клапаны", to: "adjust", path: "adjust", ok: [/давление в шинах/i, /зазор.*клапан/i] }
   ];
 
@@ -537,7 +537,7 @@
       var row = v.sections.torque.filter(function (r) { return p.torque && r.part === p.torque; })[0] || {};
       return { title: p.title, value: row.value, note: [p.note, row.note].filter(filled).join(". ") };
     });
-    function short(p) { return filled(p.value) ? p.value + " Н·м" : ""; }
+    function short(p) { return !filled(p.value) ? "" : /Н·м|кгс/.test(p.value) ? p.value : p.value + " Н·м"; } // в старых строках единица уже внутри значения
     var svg = !sch ? "" : '<svg class="scheme" viewBox="' + sch.box + '" role="group" aria-label="' + esc(sch.title) + '">' + sch.svg +
       Object.keys(sch.pts).map(function (n) {
         var a = sch.pts[n], p = pts[n - 1]; if (!p) return "";
@@ -574,7 +574,7 @@
         el.classList.toggle("on", on); el.setAttribute("aria-pressed", on ? "true" : "false");
       });
       $(".unit-read", box).innerHTML = '<div class="sum-name">' + n + ". " + esc(p.title) + (STALE_RE.test(p.note) ? " " + CHIP_STALE : "") + "</div>" +
-        (filled(p.value) ? '<div class="sum-val' + (p.value.length > 14 ? " long" : "") + '">' + esc(p.value) + " Н·м</div>" : "") +
+        (filled(p.value) ? '<div class="sum-val' + (p.value.length > 14 ? " long" : "") + '">' + esc(short(p)) + "</div>" : "") +
         '<div class="sum-note">' + esc(p.note) + "</div>" +
         (sch && !sch.pts[n] ? '<div class="sum-note">На схеме не показано.</div>' : "");
     }

@@ -72,3 +72,13 @@ window.SCHEMES = {
       '<rect class="s-bolt" x="248" y="58" width="20" height="10" rx="2"/><rect class="s-bolt" x="248" y="262" width="20" height="10" rx="2"/>'
   }
 };
+
+/* Та же подвеска, но стойка стабилизатора закреплена на рычаге: Granta, Priora, Largus, XRAY */
+(function (S) {
+  var b = S["front-suspension"], pts = {};
+  Object.keys(b.pts).forEach(function (n) { pts[n] = b.pts[n]; });
+  pts[3] = { at: [332, 300], to: [[227, 376]] }; pts[4] = { at: [332, 226], to: [[190, 334]] };
+  S["front-suspension-arm"] = { title: "Передняя подвеска, вид спереди, стабилизатор на рычаге", box: b.box, pts: pts,
+    svg: b.svg.replace('<path class="s-spring" d="M218 228 L246 372"/>', '<path class="s-spring" d="M220 376 V412"/>')
+      .replace('<circle class="s-bolt" cx="218" cy="228" r="7"/><circle class="s-bolt" cx="246" cy="372" r="7"/>', '<circle class="s-bolt" cx="220" cy="376" r="7"/><circle class="s-bolt" cx="220" cy="412" r="7"/>') };
+})(window.SCHEMES);
