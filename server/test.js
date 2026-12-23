@@ -163,14 +163,11 @@ test("журнал: кто и что изменил, без паролей и п
   assert.equal((await call(owner, "GET", "log?before=x")).status, 400);
 });
 
-test("наблюдатель: справочник открыт, кабинет закрыт; без входа справочника нет", async () => {
+test("справочник открыт всем без входа, кабинет — нет; наблюдателю данные закрыты", async () => {
   assert.equal((await call(owner, "POST", "user", { role: "viewer", login: "look", pass: PASS })).status, 200);
   const v = await login("look");
-  const get = (p, sid) => fetch(base + p, { redirect: "manual", headers: sid ? { Cookie: "sid=" + sid } : {} });
-  for (const p of ["/", "/index.html", "/data/data.js"]) {
-    for (const sid of [v, m1, owner]) assert.equal((await get(p, sid)).status, 200, p);
-    assert.equal((await get(p)).status, p === "/data/data.js" ? 401 : 302, p);
-  }
+  for (const p of ["/", "/index.html", "/data/data.js", "/cabinet.html"]) assert.equal((await fetch(base + p, { redirect: "manual" })).status, 200, p);
+  for (const u of ["state", "log", "market", "photo/x"]) assert.equal((await call(null, "GET", u)).status, 401, u);
   const s = (await call(v, "GET", "state")).body;
   assert.deepEqual([s.me.role, s.db.orders, s.db.clients, s.db.masters, s.db.expenses, s.users], ["viewer", [], [], [], [], null]);
   const o = fixture().orders[0];
@@ -251,7 +248,6 @@ test("администратор заводит автосервисы, меня
   const boss = await login("boss");
   assert.equal((await call(root, "POST", "access", { id: shop, closed: true })).status, 200);
   for (const sid of [again, m1]) assert.equal((await call(sid, "GET", "state")).status, 401);
-  assert.equal((await fetch(base + "/data/data.js", { headers: { Cookie: "sid=" + m1 } })).status, 401);
   assert.equal((await call(null, "POST", "login", { login: "m1", pass: PASS })).status, 403);
   assert.equal((await call(boss, "GET", "state")).status, 200);
   assert.equal((await call(root, "POST", "access", { id: shop, closed: false })).status, 200);

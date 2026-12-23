@@ -367,16 +367,11 @@ function createApp(pool) {
     send(res, 200, s);
   }
 
-  async function file(req, res, url) {
+  function file(req, res, url) { // справочник открыт всем, данные кабинета закрывает api()
     let p; try { p = decodeURIComponent(url.pathname); } catch { p = ""; }
     if (p === "/") p = "/index.html";
     // только сам сайт: .git, server и остальное наружу не отдаём
     if (!/^\/(index\.html|cabinet\.html|assets\/[\w.-]+|data\/data\.js)$/.test(p) || !/^(GET|HEAD)$/.test(req.method)) { res.writeHead(404); return res.end("404"); }
-    // справочник — только сотрудникам с входом; страница входа и её файлы открыты
-    if ((p === "/index.html" || p === "/data/data.js") && !(await who(req))) {
-      res.writeHead(p === "/index.html" ? 302 : 401, { Location: "/cabinet.html", "Cache-Control": "no-store" });
-      return res.end();
-    }
     fs.stat(path.join(ROOT, p), (err, st) => {
       if (err || !st.isFile()) { res.writeHead(404); return res.end("404"); }
       const h = { "Content-Type": (TYPES[path.extname(p)] || "application/octet-stream") + "; charset=utf-8", "Cache-Control": "no-cache", "ETag": `"${st.size}-${+st.mtime}"` };
@@ -393,7 +388,7 @@ function createApp(pool) {
     res.setHeader("Referrer-Policy", "same-origin");
     try {
       const url = new URL(req.url, "http://x");
-      if (url.pathname.startsWith("/api/")) await api(req, res, url); else await file(req, res, url);
+      if (url.pathname.startsWith("/api/")) await api(req, res, url); else file(req, res, url);
     } catch (e) {
       const known = e.status || (e instanceof URIError || e.code === "ERR_INVALID_URL" ? 400 : 0);
       if (!known) console.error(new Date().toISOString(), req.method, e.code || "", e.message); // без тел запросов: там данные клиентов
