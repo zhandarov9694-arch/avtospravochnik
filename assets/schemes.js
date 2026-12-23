@@ -1,10 +1,14 @@
 /* Схемы узлов: нарисованы сами, упрощённые, не в масштабе. Чужие рисунки сюда не копировать.
- * pts: номер точки → at — где стоит номер, to — куда ведут выноски. Номера совпадают с units[].points в data.js. */
+ * pts: номер точки → at — где стоит номер, to — куда ведут выноски. Номера совпадают с units[].points в data.js.
+ * more: точки, которые есть не у всех машин; ищутся по названию и важнее pts, svg дорисовывается только вместе с точкой. */
 window.SCHEMES = {
   "front-brake": {
     title: "Передний тормоз, вид со стороны двигателя", box: "0 0 360 400",
     pts: { 1: { at: [262, 32], to: [[272, 112]] }, 2: { at: [190, 366], to: [[229, 262]] }, 3: { at: [332, 84], to: [[303, 142]] },
       4: { at: [332, 300], to: [[314, 226]] }, 5: { at: [34, 48], to: [[136, 158]] } },
+    more: [
+      { re: /кол[её]с/i, at: [34, 352], to: [[119, 231]], svg: '<circle class="s-bolt" cx="119" cy="169" r="8"/><circle class="s-bolt" cx="181" cy="169" r="8"/><circle class="s-bolt" cx="181" cy="231" r="8"/><circle class="s-bolt" cx="119" cy="231" r="8"/>' }
+    ],
     svg: '<circle class="s-body" cx="150" cy="200" r="124"/><circle class="s-line" cx="150" cy="200" r="76"/><circle class="s-part" cx="150" cy="200" r="58"/>' +
       '<circle class="s-body" cx="150" cy="200" r="24"/><circle class="s-bolt" cx="140" cy="162" r="6"/>' +
       '<path class="s-part" d="M216 118 H284 V148 H246 V252 H284 V282 H216 Z"/>' +
@@ -33,6 +37,12 @@ window.SCHEMES = {
     title: "Задний тормоз, барабан снят, ступица показана кругом", box: "0 0 360 400",
     pts: { 1: { at: [306, 46], to: [[204, 116]] }, 2: { at: [54, 46], to: [[158, 132]] }, 3: { at: [28, 200], to: [[62, 200]] },
       4: { at: [180, 372], to: [[180, 298]] }, 5: { at: [332, 200], to: [[272, 222]] }, 6: { at: [180, 26], to: [[180, 78]] } },
+    more: [
+      { re: /кол[её]с(а|ные)/i, at: [34, 356], to: [[150, 238]], svg: '<circle class="s-bolt" cx="150" cy="178" r="8"/><circle class="s-bolt" cx="210" cy="178" r="8"/><circle class="s-bolt" cx="210" cy="238" r="8"/><circle class="s-bolt" cx="150" cy="238" r="8"/>' },
+      { re: /^гайка барабана/i, at: [332, 120], to: [[186, 204]], svg: '<circle class="s-bolt" cx="180" cy="208" r="11"/>' },
+      { re: /^винт барабана/i, at: [332, 120], to: [[186, 163]], svg: '<circle class="s-bolt" cx="180" cy="164" r="6"/>' },
+      { re: /^(болты|направляющие штифты) барабана/i, at: [332, 120], to: [[186, 163]], svg: '<circle class="s-bolt" cx="180" cy="164" r="6"/><circle class="s-bolt" cx="180" cy="252" r="6"/>' }
+    ],
     svg: '<circle class="s-block" cx="180" cy="200" r="144"/>' +
       '<path class="s-band" d="M151 92 A112 112 0 0 0 151 308"/><path class="s-band-in" d="M151 92 A112 112 0 0 0 151 308"/>' +
       '<path class="s-band" d="M209 92 A112 112 0 0 1 209 308"/><path class="s-band-in" d="M209 92 A112 112 0 0 1 209 308"/>' +
@@ -48,6 +58,12 @@ window.SCHEMES = {
     pts: { 1: { at: [300, 34], to: [[206, 46]] }, 2: { at: [56, 226], to: [[166, 268], [162, 300]] }, 3: { at: [330, 200], to: [[227, 268]] },
       4: { at: [332, 276], to: [[190, 334]] }, 5: { at: [100, 464], to: [[146, 424]] }, 6: { at: [214, 464], to: [[262, 430]] },
       7: { at: [332, 460], to: [[316, 404]] }, 8: { at: [28, 400], to: [[66, 362]] } },
+    more: [
+      { re: /кол[её]са|кол[её]сные/i, at: [28, 286], to: [[66, 316]], svg: '<rect class="s-bolt" x="64" y="312" width="20" height="10" rx="2"/><rect class="s-bolt" x="64" y="394" width="20" height="10" rx="2"/>' },
+      { re: /^(гайки|болты) верхней опоры/i, at: [300, 34], to: [[244, 48]], svg: '<circle class="s-bolt" cx="160" cy="52" r="7"/><circle class="s-bolt" cx="240" cy="52" r="7"/>' },
+      { re: /^гайка штока, под кузовом/i, at: [84, 116], to: [[193, 67]], svg: '<circle class="s-bolt" cx="200" cy="67" r="7"/>' },
+      { re: /^гайка штока/i, at: [100, 26], to: [[193, 46]], svg: '' }
+    ],
     svg: '<path class="s-block" d="M120 62 L150 44 H250 L280 62 V74 H120 Z"/><path class="s-block" d="M250 384 H350 V440 H290 Z"/>' +
       '<rect class="s-body" x="192" y="70" width="16" height="130"/><path class="s-spring s-coil" d="M168 86 L232 98 L168 112 L232 126 L168 140 L232 154 L168 168 L232 182 L168 194"/>' +
       '<rect class="s-part" x="160" y="74" width="80" height="10" rx="4"/><rect class="s-part" x="160" y="194" width="80" height="10" rx="4"/>' +
@@ -78,7 +94,7 @@ window.SCHEMES = {
   var b = S["front-suspension"], pts = {};
   Object.keys(b.pts).forEach(function (n) { pts[n] = b.pts[n]; });
   pts[3] = { at: [332, 300], to: [[227, 376]] }; pts[4] = { at: [332, 226], to: [[190, 334]] };
-  S["front-suspension-arm"] = { title: "Передняя подвеска, вид спереди, стабилизатор на рычаге", box: b.box, pts: pts,
+  S["front-suspension-arm"] = { title: "Передняя подвеска, вид спереди, стабилизатор на рычаге", box: b.box, pts: pts, more: b.more,
     svg: b.svg.replace('<path class="s-spring" d="M218 228 L246 372"/>', '<path class="s-spring" d="M220 376 V412"/>')
       .replace('<circle class="s-bolt" cx="218" cy="228" r="7"/><circle class="s-bolt" cx="246" cy="372" r="7"/>', '<circle class="s-bolt" cx="220" cy="376" r="7"/><circle class="s-bolt" cx="220" cy="412" r="7"/>') };
 })(window.SCHEMES);

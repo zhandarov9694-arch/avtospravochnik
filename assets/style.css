@@ -331,6 +331,7 @@ table.data td[data-label="Номер OEM"] { min-width: 170px; font-weight: 600;
 .unit-list b, .step-pts b { font-family: var(--cond); font-weight: 800; font-size: 1.3rem; line-height: 1.2; }
 .unit-list i { grid-column: 2; font-style: normal; font-weight: 700; }
 .unit-list i:empty { display: none; }
+.unit-off { margin: 18px 0 4px; }
 .unit-steps-head { margin-top: 34px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
 .unit-steps-head h3 { margin: 0; }
 .checks label { display: flex; gap: 14px; min-height: 28px; cursor: pointer; }
