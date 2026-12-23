@@ -80,7 +80,7 @@
   }
   function logout() { api("POST", "logout", {}).then(boot, function () { alert("Нет связи с сервером, вы ещё не вышли."); }); }
   function viewerCard() { // наблюдателю кабинет закрыт, доступен только справочник
-    app.innerHTML = '<div class="cab-card"><h2>Вам открыт автосправочник</h2><p>Заказ-наряды и клиентов видят руководитель и мастера.</p><a class="cab-btn" href="index.html">Открыть автосправочник</a> <button class="cab-btn ghost" id="out">Выйти</button></div>';
+    app.innerHTML = '<div class="cab-card"><h2>Вам открыт автосправочник</h2><p>Заказ-наряды и клиентов видят руководитель и мастера.</p><a class="cab-btn" href="catalog.html">Открыть автосправочник</a> <button class="cab-btn ghost" id="out">Выйти</button></div>';
     $("out").onclick = logout;
   }
   function offline() { // в браузер не переключаемся: иначе часть нарядов останется мимо базы
@@ -95,7 +95,7 @@
       e.preventDefault();
       var f = e.target;
       api("POST", "login", { login: f.login.value, pass: f.pass.value }).then(function (r) {
-        if (r.status === 200) { accept(r.body); if (me.role === "viewer") location.href = "index.html"; else start(); } else $("err").textContent = r.body.error || "Сервер не отвечает.";
+        if (r.status === 200) { accept(r.body); if (me.role === "viewer") location.href = "catalog.html"; else start(); } else $("err").textContent = r.body.error || "Сервер не отвечает.";
       }, function () { $("err").textContent = "Нет связи с сервером."; });
     };
   }

@@ -371,7 +371,7 @@ function createApp(pool) {
     let p; try { p = decodeURIComponent(url.pathname); } catch { p = ""; }
     if (p === "/") p = "/index.html";
     // только сам сайт: .git, server и остальное наружу не отдаём
-    if (!/^\/(index\.html|cabinet\.html|assets\/[\w.-]+|data\/data\.js)$/.test(p) || !/^(GET|HEAD)$/.test(req.method)) { res.writeHead(404); return res.end("404"); }
+    if (!/^\/(index\.html|catalog\.html|cabinet\.html|assets\/[\w.-]+|data\/data\.js)$/.test(p) || !/^(GET|HEAD)$/.test(req.method)) { res.writeHead(404); return res.end("404"); }
     fs.stat(path.join(ROOT, p), (err, st) => {
       if (err || !st.isFile()) { res.writeHead(404); return res.end("404"); }
       const h = { "Content-Type": (TYPES[path.extname(p)] || "application/octet-stream") + "; charset=utf-8", "Cache-Control": "no-cache", "ETag": `"${st.size}-${+st.mtime}"` };

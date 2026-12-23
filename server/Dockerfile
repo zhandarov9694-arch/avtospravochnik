@@ -3,7 +3,7 @@ WORKDIR /app/server
 COPY server/package.json server/package-lock.json ./
 RUN npm ci --omit=dev
 COPY server/*.js server/schema.sql ./
-COPY index.html cabinet.html /app/
+COPY index.html catalog.html cabinet.html /app/
 COPY assets /app/assets
 COPY data/data.js /app/data/
 RUN mkdir /photos && chown node /photos

@@ -166,7 +166,7 @@ test("журнал: кто и что изменил, без паролей и п
 test("справочник открыт всем без входа, кабинет — нет; наблюдателю данные закрыты", async () => {
   assert.equal((await call(owner, "POST", "user", { role: "viewer", login: "look", pass: PASS })).status, 200);
   const v = await login("look");
-  for (const p of ["/", "/index.html", "/data/data.js", "/cabinet.html"]) assert.equal((await fetch(base + p, { redirect: "manual" })).status, 200, p);
+  for (const p of ["/", "/index.html", "/catalog.html", "/data/data.js", "/cabinet.html"]) assert.equal((await fetch(base + p, { redirect: "manual" })).status, 200, p);
   for (const u of ["state", "log", "market", "photo/x"]) assert.equal((await call(null, "GET", u)).status, 401, u);
   const s = (await call(v, "GET", "state")).body;
   assert.deepEqual([s.me.role, s.db.orders, s.db.clients, s.db.masters, s.db.expenses, s.users], ["viewer", [], [], [], [], null]);
