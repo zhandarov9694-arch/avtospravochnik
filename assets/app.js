@@ -231,7 +231,7 @@
     var h = location.hash.replace(/^#\/?/, "");
     var parts = h.split("/").map(decodeURIComponent);
     var app = $("#app");
-    if (parts[0] === "v" && parts[1]) { setNav("home"); renderVehicle(app, parts[1], parts[2] || "service"); }
+    if (parts[0] === "v" && parts[1]) { setNav("home"); renderVehicle(app, parts[1], parts[2] || "summary"); }
     else if (parts[0] === "make" && parts[1] !== undefined) { setNav("home"); renderMake(app, parts[1]); }
     else if (parts[0] === "dtc") { setNav("dtc"); renderDtc(app, parts[1] || ""); }
     else if (parts[0] === "data") { setNav("data"); renderDataPage(app); }
@@ -266,6 +266,12 @@
       html += '<div class="card empty">База пока пустая. Включите «✎ Редактировать» и нажмите «Добавить автомобиль».</div>';
       app.innerHTML = html;
       return;
+    }
+
+    var favs = favIds().map(findVehicle).filter(function (v) { return v && (editing || v.id !== "primer-shablon"); });
+    if (favs.length) {
+      html += '<div class="block"><div class="block-head"><h2>Избранное</h2></div><div class="vehicle-grid">' +
+        favs.map(vehicleCardHtml).join("") + "</div></div>";
     }
 
     var recent = recentIds().map(findVehicle).filter(function (v) { return v && (editing || v.id !== "primer-shablon"); }).slice(0, 6);
@@ -311,32 +317,181 @@
     });
   }
 
+  /* ---------- Сводка, поиск внутри авто, избранное, поиск по всей базе ---------- */
+  var STALE_RE = /сверить|форум|drive2|шаблонн/i;
+  var CHIP_STALE = '<span class="chip-warn">сверить</span>';
+  var FAV_KEY = "avtospravochnik-favorites";
+  var MAKE_RU = { kia: "Киа", hyundai: "Хендай Хундай Хёндай", mitsubishi: "Мицубиси Митсубиси", toyota: "Тойота", subaru: "Субару",
+    nissan: "Ниссан", renault: "Рено", chevrolet: "Шевроле", chery: "Чери", geely: "Джили", haval: "Хавал Хавейл", changan: "Чанган",
+    omoda: "Омода", jac: "Джак", livan: "Ливан", lada: "Лада ВАЗ", "уаз": "UAZ" };
+  // Карточки сводки: path — где лежат строки; ok/also/no — условия по имени строки
+  var SUM_CARDS = [
+    { title: "Моторное масло, л", to: "service", path: "service.fluids", ok: [/моторн\S* масл|систем\S* смазки|масло.*двигател/i], no: /долив/i },
+    { title: "Замена масла", to: "service", path: "service.intervals", ok: [/масл/i], also: /мотор|двигател/i },
+    { title: "Охлаждающая жидкость, л", to: "service", path: "service.fluids", ok: [/охлажд|антифриз/i], no: /инвертор/i },
+    { title: "Коробка передач, л", to: "service", path: "service.fluids", ok: [/МКПП|АКПП|DCT|CVT|вариатор|трансмисс|короб/i], no: /раздат|дифференц/i },
+    { title: "Тормозная жидкость, л", to: "service", path: "service.fluids", ok: [/тормоз/i] },
+    { title: "Привод ГРМ", to: "timing" },
+    { title: "Моменты затяжки, Н·м", to: "torque", path: "torque", ok: [/кол[её]с/i, /пробк.*(поддон|масл)/i, /свеч/i] },
+    { title: "Шины и клапаны", to: "adjust", path: "adjust", ok: [/давление в шинах/i, /зазор.*клапан/i] }
+  ];
+
+  function norm(s) { return String(s == null ? "" : s).toLowerCase().replace(/ё/g, "е"); }
+  // Пробег с тысячами: только целые числа из 4+ цифр, остальное как есть
+  function fmtKm(v) {
+    var s = String(v == null ? "" : v);
+    return /^\d{4,}$/.test(s) ? s.replace(/\B(?=(\d{3})+$)/g, "\u00a0") : s;
+  }
+  // Русские названия моделей: ключ ищется в поле «Модель»
+  var MODEL_RU = {
+    "sonata": "соната", "tucson": "туксон туссан", "accent": "акцент", "creta": "крета", "staria": "стария",
+    "palisade": "палисад", "jolion": "джолион", "dargo": "дарго", "coolray": "кулрей", "atlas": "атлас", "okavango": "окаванго",
+    "emgrand": "эмгранд", "tugella": "тугелла", "monjaro": "монжаро", "cobalt": "кобальт", "onix": "оникс", "tracker": "трекер",
+    "lacetti": "лачетти", "captiva": "каптива", "equinox": "эквинокс", "malibu": "малибу", "damas": "дамас", "labo": "лабо",
+    "tahoe": "тахо", "suburban": "субурбан", "rio": "рио", "sportage": "спортейдж спортаж", "cerato": "церато серато",
+    "sorento": "соренто", "seltos": "селтос", "niro": "ниро", "carnival": "карнивал", "picanto": "пиканто", "soul": "соул",
+    "optima": "оптима", "stinger": "стингер", "ceed": "сид", "mohave": "мохаве", "outlander": "аутлендер", "pajero": "паджеро",
+    "sport": "спорт", "eclipse": "эклипс", "cross": "кросс", "lancer": "лансер", "alphard": "альфард", "fortuner": "фортунер",
+    "hiace": "хайс", "hilux": "хайлюкс", "land cruiser": "ленд крузер", "forester": "форестер", "crosstrek": "кросстрек",
+    "outback": "аутбек", "terrano": "террано", "arrizo": "арризо", "tiggo": "тигго", "logan": "логан", "sandero": "сандеро",
+    "granta": "гранта", "vesta": "веста", "niva": "нива", "priora": "приора", "largus": "ларгус", "x-ray": "иксрей"
+  };
+  function ruAliases(v) {
+    var model = String(v.model || "").toLowerCase();
+    return [MAKE_RU[String(v.make || "").toLowerCase()] || ""].concat(Object.keys(MODEL_RU).filter(function (k) { return model.indexOf(k) >= 0; })
+      .map(function (k) { return MODEL_RU[k]; })).join(" ");
+  }
+  function nameOf(r) { var k = Object.keys(r)[0]; return filled(r[k]) ? String(r[k]) : ""; }
+  function rowText(r) { return Object.keys(r).map(function (k) { return r[k]; }).filter(filled).join(" · "); }
+  function rowsByPath(v, path) {
+    return path.split(".").reduce(function (o, k) { return o[k]; }, v.sections) || [];
+  }
+  function sumPick(card, name) {
+    if (card.no && card.no.test(name)) return false;
+    if (card.also && !card.also.test(name)) return false;
+    return card.ok.some(function (re) { return re.test(name); });
+  }
+  function sumBig(r) {
+    if (r.km !== undefined) {
+      return [filled(r.km) ? fmtKm(r.km) + " км" : "", filled(r.months) ? r.months + " мес" : ""].filter(Boolean).join(" / ");
+    }
+    return filled(r.volume) ? r.volume : r.value; // единицы — в заголовке карточки, как в шапке таблиц
+  }
+  function sumRowHtml(name, big, spec, note, cls) {
+    return '<div class="sum-row"><div class="sum-name">' + esc(name) + (STALE_RE.test(note || "") ? " " + CHIP_STALE : "") + "</div>" +
+      (big ? '<div class="sum-val' + (cls ? " " + cls : "") + '">' + esc(big) + "</div>" : "") +
+      (filled(spec) ? '<div class="sum-spec">' + esc(spec) + "</div>" : "") +
+      (filled(note) ? '<div class="sum-note">' + linkify(esc(note)) + "</div>" : "") + "</div>";
+  }
+  function sumCardHtml(v, card, items) {
+    var rest = items.slice(4);
+    return '<div class="sum-card"><div class="sum-head"><a href="#/v/' + encodeURIComponent(v.id) + "/" + card.to + '">' + esc(card.title) + "</a></div>" +
+      items.slice(0, 4).join("") +
+      (rest.length ? '<details class="sum-more"><summary>Ещё ' + rest.length + "</summary>" + rest.join("") + "</details>" : "") + "</div>";
+  }
+  function timingSumItems(t) {
+    var items = [];
+    if (filled(t.type)) items.push(sumRowHtml("Тип привода", t.type));
+    if (filled(t.interval)) items.push(sumRowHtml("Интервал замены", t.interval));
+    if (filled(t.interference)) items.push(sumRowHtml("Встреча клапанов с поршнями", t.interference, "", "", /^да/i.test(t.interference) ? "warn" : ""));
+    if (filled(t.note)) items.push(sumRowHtml("Примечание", "", "", t.note));
+    return items;
+  }
+  function summaryHtml(v) {
+    var cards = SUM_CARDS.map(function (card) {
+      var items = card.to === "timing" ? timingSumItems(v.sections.timing) :
+        rowsByPath(v, card.path).filter(rowFilled).filter(function (r) { return sumPick(card, nameOf(r)); })
+          .map(function (r) { return sumRowHtml(nameOf(r), sumBig(r), r.spec, r.note); });
+      return items.length ? sumCardHtml(v, card, items) : "";
+    }).join("");
+    return cards ? '<div class="sum-grid">' + cards + "</div>"
+      : '<div class="plaque"><b>Данных пока нет</b><div class="muted">Можно заполнить в режиме редактирования</div></div>';
+  }
+  // Строки раздела для поиска; у таймингов и заметок строки собираются из полей
+  function sectionRows(v, sec) {
+    var s = v.sections[sec.id], rows = [];
+    if (sec.kind === "group") sec.parts.forEach(function (p) { rows = rows.concat(s[p.key] || []); });
+    else if (sec.kind === "table" || sec.kind === "media") rows = s || [];
+    else if (sec.kind === "timing") {
+      rows = [["Тип привода", s.type], ["Интервал замены", s.interval], ["Встреча клапанов с поршнями", s.interference], ["Примечание", s.note]]
+        .concat(s.steps.map(function (x) { return ["Порядок работ", x]; }))
+        .filter(function (p) { return filled(p[1]); })
+        .map(function (p) { return { _: "", label: p[0], text: p[1] }; });
+    } else if (sec.kind === "text" && filled(s)) rows = [{ _: "", label: "Заметки мастера", text: s }];
+    return rows;
+  }
+  function vehicleSearchHtml(v, q) {
+    var words = norm(q).split(/\s+/).filter(Boolean), total = 0;
+    var groups = SECTIONS.map(function (sec) {
+      var hits = sectionRows(v, sec).filter(function (r) {
+        var hay = norm(rowText(r));
+        return rowFilled(r) && words.every(function (w) { return hay.indexOf(w) >= 0; });
+      });
+      if (!hits.length) return "";
+      total += hits.length;
+      return '<div class="vs-group"><div class="vs-head"><a href="#/v/' + encodeURIComponent(v.id) + "/" + sec.id + '">' + esc(sec.title) +
+        '</a> <span class="count">' + hits.length + '</span></div><ul class="vs-list">' +
+        hits.map(function (r) { return "<li>" + esc(rowText(r)) + "</li>"; }).join("") + "</ul></div>";
+    }).join("");
+    return "<h2>Поиск: " + esc(q) + "</h2>" +
+      (total ? groups : '<div class="plaque"><b>Ничего не найдено</b><div class="muted">в этом автомобиле</div></div>');
+  }
+  function favIds() {
+    try { var a = JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function toggleFav(id) {
+    var a = favIds(), on = a.indexOf(id) < 0;
+    a = on ? a.concat([id]) : a.filter(function (x) { return x !== id; });
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(a)); } catch (e) { /* хранилище недоступно */ }
+    return on;
+  }
+  function copyText(s) {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) { toast("Не удалось скопировать"); return; }
+    navigator.clipboard.writeText(s).then(function () { toast("Скопировано"); }, function () { toast("Не удалось скопировать"); });
+  }
+
   /* ---------- Страница автомобиля ---------- */
   function renderVehicle(app, id, modId) {
     var v = findVehicle(id);
     if (!v) { app.innerHTML = '<div class="card empty">Автомобиль не найден. <a href="#/">К списку</a></div>'; return; }
-    var sec = SECTIONS.filter(function (s) { return s.id === modId; })[0] || SECTIONS[0];
+    var sec = SECTIONS.filter(function (s) { return s.id === modId; })[0];
+    var isSum = !sec;
 
     rememberRecent(v.id);
     var specs = VEHICLE_FIELDS.slice(2).map(function (f) {
       return "<div><dt>" + esc(f[1]) + "</dt><dd title=\"" + esc(v[f[0]]) + '">' + show(v[f[0]]) + "</dd></div>";
     }).join("");
     var mk = filled(v.make) ? '<a href="#/make/' + encodeURIComponent(v.make) + '">' + esc(v.make) + "</a>" : "Без марки";
+    var isFav = favIds().indexOf(v.id) >= 0;
 
     var html = '<div class="crumbs"><a href="#/">Автомобили</a> › ' + mk + " › " + esc(v.model || "") + "</div>" +
       '<div class="card"><div class="vehicle-head"><h1 style="flex:1 1 auto;min-width:0">' + esc(vehicleTitle(v)) + "</h1>" +
-      '<div class="row"><button class="btn" data-act="print" aria-label="Печать" title="Печать">🖨</button>' +
+      '<div class="row"><button class="btn" data-fav="' + esc(v.id) + '" aria-pressed="' + isFav + '" aria-label="В избранное" title="В избранное">' + (isFav ? "★" : "☆") + "</button>" +
+      '<button class="btn" data-act="print" aria-label="Печать" title="Печать">🖨</button>' +
       '<button class="btn edit-only" data-act="edit-vehicle">✎ Данные авто</button></div>' +
       '<dl class="specs">' + specs + "</dl></div></div>";
 
-    html += '<div class="layout"><nav class="modules">' + SECTIONS.map(function (s) {
-      return '<a href="#/v/' + encodeURIComponent(v.id) + "/" + s.id + '" class="' + (s.id === sec.id ? "active" : "") + (moduleHasData(v, s) ? "" : " todo") + '">' +
-        '<span class="ico">' + s.icon + '</span><span class="lbl-t">' + esc(s.title) + "</span>" + sectionBadge(v, s) + "</a>";
-    }).join("") + "</nav>";
+    html += '<div class="field vsearch"><input id="vsearch" type="search" autocomplete="off" aria-label="Найти в этом авто" placeholder="Найти в этом авто…"></div>';
+    html += '<div class="layout"><nav class="modules">' +
+      '<a href="#/v/' + encodeURIComponent(v.id) + '" class="' + (isSum ? "active" : "") + '"><span class="ico">📋</span><span class="lbl-t">Сводка</span></a>' +
+      SECTIONS.map(function (s) {
+        return '<a href="#/v/' + encodeURIComponent(v.id) + "/" + s.id + '" class="' + (sec && s.id === sec.id ? "active" : "") + (moduleHasData(v, s) ? "" : " todo") + '">' +
+          '<span class="ico">' + s.icon + '</span><span class="lbl-t">' + esc(s.title) + "</span>" + sectionBadge(v, s) + "</a>";
+      }).join("") + "</nav>";
 
     html += '<section class="card module" id="module"></section></div>';
     app.innerHTML = html;
-    renderModule($("#module"), v, sec);
+    var box = $("#module");
+    function drawMain() {
+      if (!isSum) { renderModule(box, v, sec); return; }
+      box.innerHTML = "<h2>📋 Сводка</h2>" + (editing ? '<p class="hint">Сводка собирается автоматически, правьте данные в разделах.</p>' : "") + summaryHtml(v);
+    }
+    drawMain();
+    var vs = $("#vsearch");
+    vs.addEventListener("input", function () {
+      var q = vs.value.trim();
+      if (q.length < 2) drawMain(); else box.innerHTML = vehicleSearchHtml(v, q);
+    });
     var act = $(".modules a.active");
     if (act && window.innerWidth < 900) act.parentNode.scrollLeft = act.offsetLeft - 20;
   }
@@ -384,11 +539,14 @@
     var h = '<div class="table-wrap"><table class="data" data-tid="' + tid + '"><thead><tr>' +
       cols.map(function (c) { return "<th>" + esc(c[1]) + "</th>"; }).join("") + (editing ? "<th></th>" : "") + "</tr></thead><tbody>";
     rows.forEach(function (r, ri) {
-      h += "<tr>" + cols.map(function (c) {
+      h += "<tr>" + cols.map(function (c, ci) {
         var cls = c[2] ? "num" : "";
         if (editing) return '<td class="' + cls + '" contenteditable="true" data-r="' + ri + '" data-k="' + c[0] + '">' + esc(r[c[0]]) + "</td>";
         if (c[0] === "note") cls += " cell-note";
-        return '<td class="' + cls.trim() + '" data-label="' + esc(c[1]) + '">' + linkify(show(r[c[0]])) + "</td>";
+        var extra = "";
+        if (ci === 0 && STALE_RE.test(r.note || "")) extra += " " + CHIP_STALE;
+        if (c[0] === "oem" && filled(r.oem)) extra += ' <button class="copy-btn" data-copy="' + esc(r.oem) + '" aria-label="Скопировать номер" title="Скопировать номер">⧉</button>';
+        return '<td class="' + cls.trim() + '" data-label="' + esc(c[1]) + '">' + linkify(show(c[0] === "km" ? fmtKm(r.km) : r[c[0]])) + extra + "</td>";
       }).join("") + (editing ? '<td class="tools"><button class="btn-icon" title="Удалить строку" data-del="' + ri + '">✕</button></td>' : "") + "</tr>";
     });
     h += "</tbody></table></div>";
@@ -636,15 +794,15 @@
 
   /* ---------- Поиск ---------- */
   function searchAll(q) {
-    q = q.trim().toLowerCase(); if (q.length < 2) return [];
+    q = norm(q.trim()); if (q.length < 2) return [];
     var out = [];
     visibleVehicles().forEach(function (v) {
-      var hay =[v.make, v.model, v.years, v.engine, v.engineCode, v.fuel, v.transmission].join(" ").toLowerCase();
+      var hay = norm([v.make, v.model, v.years, v.engine, v.engineCode, v.fuel, v.transmission, ruAliases(v)].join(" "));
       if (q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; }))
         out.push({ kind: "Автомобиль", title: vehicleTitle(v), sub: vehicleSub(v), href: "#/v/" + encodeURIComponent(v.id) });
     });
     data.dtc.forEach(function (d) {
-      if ((d.code + " " + d.title).toLowerCase().indexOf(q) >= 0)
+      if (norm(d.code + " " + d.title).indexOf(q) >= 0)
         out.push({ kind: "Код ошибки", title: d.code + " — " + d.title, sub: "", href: "#/dtc/" + encodeURIComponent(d.code) });
     });
     visibleVehicles().forEach(function (v) {
@@ -658,7 +816,7 @@
           var vals = Object.keys(r).map(function (k) { return r[k]; });
           var text = vals.join(" · ");
           if (!vals.slice(1).some(filled) && sec.kind !== "timing" && sec.kind !== "text") return; // пустые строки шаблона не ищем
-          if (text.toLowerCase().indexOf(q) >= 0)
+          if (norm(text).indexOf(q) >= 0)
             out.push({ kind: sec.title, title: vehicleTitle(v) + " " + (v.engine || ""), sub: text.length > 110 ? text.slice(0, 110) + "…" : text, href: "#/v/" + encodeURIComponent(v.id) + "/" + sec.id });
         });
       });
@@ -699,6 +857,14 @@
 
   /* ---------- Глобальные действия ---------- */
   document.addEventListener("click", function (e) {
+    var cp = e.target.closest("[data-copy]");
+    if (cp) { copyText(cp.getAttribute("data-copy")); return; }
+    var fv = e.target.closest("[data-fav]");
+    if (fv) {
+      var on = toggleFav(fv.getAttribute("data-fav"));
+      fv.textContent = on ? "★" : "☆"; fv.setAttribute("aria-pressed", on ? "true" : "false");
+      return;
+    }
     var t = e.target.closest("[data-act]"); if (!t) return;
     var act = t.getAttribute("data-act");
     if (act === "download") downloadData();
@@ -714,6 +880,14 @@
   try { if (sessionStorage.getItem("avtospravochnik-editing")) setEditing(true); else setEditing(false); } catch (e) { setEditing(false); }
   $("#edit-toggle").addEventListener("click", function () { setEditing(!editing); route(); });
   bindSearch();
+  // Клавиша «/» ставит фокус в поиск, если пользователь не печатает в поле
+  document.addEventListener("keydown", function (e) {
+    var t = e.target, tag = t && t.tagName;
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    var inp = $("#search"); if (!inp) return;
+    e.preventDefault(); inp.focus();
+  });
   renderBanner();
   // Высота шапки меняется на телефоне (два ряда): липкие панели берут её из переменной
   function setTopH() { document.documentElement.style.setProperty("--topbar-h", $(".topbar").offsetHeight + "px"); }

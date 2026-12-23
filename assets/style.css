@@ -307,6 +307,32 @@ body.editing .edit-only.flex { display: flex; }
 .pill { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 20px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: .88rem; }
 .pill.on { background: var(--navy-2); color: #fff; border-color: var(--navy-2); }
 
+/* ---------- Сводка, поиск в авто, метки, копирование ---------- */
+.vsearch { margin: 14px 0 0; }
+body.editing .vsearch { display: none; }
+.sum-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.sum-card { background: var(--subtle); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; }
+.sum-head { font-weight: 700; margin-bottom: 4px; }
+.sum-head a { color: var(--ink); text-decoration: none; }
+.sum-head a:hover { color: var(--accent); }
+.sum-row { padding: 8px 0; border-top: 1px solid var(--line); }
+.sum-name { font-size: .8rem; color: var(--muted); }
+.sum-val { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sum-val.warn { color: var(--warn); }
+.sum-spec { font-size: .9rem; }
+.sum-note { font-size: .84rem; color: var(--muted); margin-top: 2px; }
+.sum-more { margin-top: 6px; }
+.sum-more summary { cursor: pointer; color: var(--link); font-size: .88rem; }
+.chip-warn { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 10px; background: var(--warn-soft); color: var(--warn); font-size: .74rem; font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.copy-btn { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 0 4px; font-size: .95rem; }
+.copy-btn:hover { color: var(--accent); }
+.vs-group { margin-bottom: 18px; }
+.vs-head { font-weight: 700; margin-bottom: 4px; }
+.vs-head a { color: var(--ink); text-decoration: none; }
+.vs-head .count { color: var(--muted); font-weight: 400; font-size: .88rem; }
+.vs-list { margin: 0; padding-left: 18px; }
+.vs-list li { padding: 3px 0; font-size: .94rem; }
+
 /* ---------- Модальное окно ---------- */
 .modal-back { position: fixed; inset: 0; background: rgba(10, 18, 28, .55); display: grid; place-items: center; z-index: 40; padding: 16px; }
 .modal { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; width: 100%; max-width: 640px; max-height: 90vh; overflow: auto; box-shadow: var(--shadow-lg); }
@@ -350,8 +376,9 @@ body.editing .edit-only.flex { display: flex; }
   body:not(.editing) .module table.data td:first-child { font-weight: 700; font-size: 1.02rem; padding-bottom: 6px; }
   body:not(.editing) .module table.data td:first-child::before { content: none; }
   .plaque, .vehicle-grid { gap: 10px; }
-  .vehicle-grid { grid-template-columns: 1fr; }
+  .vehicle-grid, .sum-grid { grid-template-columns: 1fr; }
   .tile-grid { grid-template-columns: repeat(2, 1fr); }
+  .btn, .btn-sm, .pill { min-height: 40px; }
 }
 @media screen and (max-width: 520px) {
   .btn-ghost .lbl { display: none; }
@@ -371,7 +398,7 @@ body.editing .edit-only.flex { display: flex; }
 
 /* ---------- Печать ---------- */
 @media print {
-  .topbar, .modules, .footer, .banner, .module-actions, .edit-only, .crumbs, .btn, .hint-search { display: none !important; }
+  .topbar, .modules, .footer, .banner, .module-actions, .edit-only, .crumbs, .btn, .hint-search, .vsearch, .copy-btn { display: none !important; }
   body { background: #fff; color: #000; }
   .layout { display: block; }
   .card { box-shadow: none; border: 0; padding: 0; }
