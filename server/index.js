@@ -29,9 +29,24 @@ function date(v) {
 function list(v) { if (!Array.isArray(v) || v.length > 100000) throw fail(400, "Неверный список."); return v; }
 function version(v) { if (!Number.isInteger(v) || v < 1) throw fail(400, "Неверная версия записи."); return v; }
 
+/* ---------- Граница между автосервисами ---------- */
+// Все данные кабинета читаются и пишутся только здесь: под ролью sto_cabinet база видит один сервис (schema.sql).
+// pool.query напрямую обходит эту границу, поэтому он только для входа и сессий.
+async function tenant(pool, me, fn) {
+  const q = await pool.connect();
+  try {
+    await q.query("BEGIN");
+    await q.query("SET LOCAL ROLE sto_cabinet");
+    await q.query("SELECT set_config('app.shop', $1, true)", [String(me.shop_id)]);
+    const r = await fn(q);
+    await q.query("COMMIT");
+    return r;
+  } catch (e) { await q.query("ROLLBACK").catch(() => {}); throw e; } finally { q.release(); }
+}
+
 /* ---------- Чтение: та же структура, что кабинет хранит в браузере ---------- */
 const STATE = `SELECT json_build_object(
-  'seq', (SELECT seq FROM settings), 'shop', (SELECT shop FROM settings),
+  'seq', (SELECT seq FROM shops), 'shop', (SELECT name FROM shops),
   'clients', (SELECT coalesce(json_agg(json_build_object('id', c.id, 'name', c.name, 'phone', c.phone, 'note', c.note, 'version', c.version,
       'cars', (SELECT coalesce(json_agg(json_build_object('id', a.id, 'plate', a.plate, 'model', a.model, 'vin', a.vin) ORDER BY a.pos), '[]') FROM cars a WHERE a.client_id = c.id)
     ) ORDER BY c.pos), '[]') FROM clients c WHERE $1 OR EXISTS (SELECT 1 FROM orders o WHERE o.client_id = c.id AND o.master_id = $2)),
@@ -82,12 +97,12 @@ const save = {
   async master(q, x) { await upsert(q, "masters", x, { name: must(x.name, "имя"), phone: str(x.phone), percent: num(x.percent) }); },
   async expense(q, x) { await upsert(q, "expenses", x, { date: date(x.date), title: must(x.title, "на что"), amount: num(x.amount) }); },
   async order(q, x, me) {
-    if (me.role === "master") { // мастер: только статус и строки своего наряда
+    if (me.role !== "owner") { // мастер: только статус и строки своего наряда
       const r = await q.query("UPDATE orders SET status = $3, version = version + 1 WHERE id = $1 AND version = $2 AND master_id = $4", [id(x.id), version(x.version), str(x.status), me.master_id]);
       if (!r.rowCount) throw fail(409, STALE);
     } else {
       const cols = { date: date(x.date), client_id: id(x.clientId), car_id: str(x.carId, 40), master_id: x.masterId ? id(x.masterId) : null, status: str(x.status) };
-      if (x.version == null) cols.num = (await q.query("UPDATE settings SET seq = seq + 1 RETURNING seq")).rows[0].seq;
+      if (x.version == null) cols.num = (await q.query("UPDATE shops SET seq = seq + 1 RETURNING seq")).rows[0].seq;
       await upsert(q, "orders", x, cols);
       await q.query("DELETE FROM payments WHERE order_id = $1", [x.id]);
       await writePays(q, x.id, x.payments);
@@ -95,11 +110,14 @@ const save = {
     await q.query("DELETE FROM order_lines WHERE order_id = $1", [x.id]);
     await writeLines(q, x.id, x.lines);
   },
-  async shop(q, x) { await q.query("UPDATE settings SET shop = $1", [str(x.shop)]); },
-  async user(q, x) { await setUser(q, x.login, x.pass, "master", id(x.masterId)); },
+  async shop(q, x) { await q.query("UPDATE shops SET name = $1", [str(x.shop)]); },
+  async user(q, x, me) {
+    if (x.role !== "master" && x.role !== "viewer") throw fail(400, "Неверная роль.");
+    await setUser(q, { login: x.login, pass: x.pass, role: x.role, shopId: me.shop_id, masterId: x.role === "master" ? id(x.masterId) : null });
+  },
   // Перенос копии из браузера: только в пустую базу, чтобы ничего не затереть.
   async import(q, d) {
-    await q.query("SELECT 1 FROM settings FOR UPDATE");
+    await q.query("SELECT 1 FROM shops FOR UPDATE");
     const busy = await q.query("SELECT 1 WHERE EXISTS (SELECT 1 FROM clients) OR EXISTS (SELECT 1 FROM orders) OR EXISTS (SELECT 1 FROM masters) OR EXISTS (SELECT 1 FROM expenses)");
     if (busy.rowCount) throw fail(409, "В базе уже есть данные. Загрузить копию можно только в пустую базу.");
     for (const c of list(d.clients)) await save.client(q, { ...c, version: null });
@@ -115,13 +133,13 @@ const save = {
       await writePays(q, o.id, o.payments);
     }
     for (const x of list(d.expenses)) await save.expense(q, { ...x, version: null });
-    await q.query("UPDATE settings SET seq = $1, shop = $2", [seq, str(d.shop)]);
+    await q.query("UPDATE shops SET seq = $1, name = $2", [seq, str(d.shop)]);
   },
 };
 const TABLES = { client: "clients", master: "masters", expense: "expenses", order: "orders" };
 async function remove(q, kind, key, ver) {
-  if (kind === "user") { // себя не удалить, иначе можно остаться без владельца
-    if (!(await q.query("DELETE FROM users WHERE id = $1 AND role = 'master'", [+key])).rowCount) throw fail(409, "Этот вход удалить нельзя.");
+  if (kind === "user") { // себя не удалить, иначе можно остаться без руководителя
+    if (!(await q.query("DELETE FROM users WHERE id = $1 AND role <> 'owner'", [+key])).rowCount) throw fail(409, "Этот вход удалить нельзя.");
     return;
   }
   if (!TABLES[kind]) throw fail(404, "Нет такого адреса.");
@@ -140,8 +158,8 @@ const SNAP = {
     'lines', (SELECT coalesce(json_agg(json_build_object('type', type, 'name', name, 'qty', qty, 'price', price) ORDER BY pos), '[]') FROM order_lines WHERE order_id = o.id),
     'payments', (SELECT coalesce(json_agg(json_build_object('date', date, 'amount', amount) ORDER BY pos), '[]') FROM payments WHERE order_id = o.id)) AS x
     FROM orders o JOIN clients c ON c.id = o.client_id LEFT JOIN cars a ON a.client_id = o.client_id AND a.id = o.car_id LEFT JOIN masters m ON m.id = o.master_id WHERE o.id = $1`,
-  shop: "SELECT json_build_object('shop', shop) AS x FROM settings WHERE $1::text IS NOT NULL",
-  user: "SELECT json_build_object('login', u.login, 'master', m.name) AS x FROM users u LEFT JOIN masters m ON m.id = u.master_id WHERE u.id::text = $1",
+  shop: "SELECT json_build_object('shop', name) AS x FROM shops WHERE $1::text IS NOT NULL",
+  user: "SELECT json_build_object('login', u.login, 'role', u.role, 'master', coalesce(m.name, '')) AS x FROM users u LEFT JOIN masters m ON m.id = u.master_id WHERE u.id::text = $1",
 };
 async function snap(q, kind, key) { return SNAP[kind] ? ((await q.query(SNAP[kind], [key])).rows[0] || { x: null }).x : null; }
 async function record(q, me, kind, key, before, after) {
@@ -185,34 +203,38 @@ function createApp(pool) {
     const token = newToken();
     await pool.query("DELETE FROM sessions WHERE expires < now()");
     await pool.query("INSERT INTO sessions VALUES ($1, $2, now() + $3 * interval '1 day')", [hashToken(token), u.id, DAYS]);
-    send(res, 200, await state(pool, u), cookie(token, DAYS * 86400));
+    send(res, 200, await tenant(pool, u, (q) => state(q, u)), cookie(token, DAYS * 86400));
+  }
+
+  const sidOf = (req) => (/(?:^|;\s*)sid=([\w-]+)/.exec(req.headers.cookie || "") || [])[1];
+  async function who(req) {
+    const sid = sidOf(req);
+    return sid && (await pool.query("SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1 AND s.expires > now()", [hashToken(sid)])).rows[0];
   }
 
   async function api(req, res, url) {
     const [, , kind, key] = url.pathname.split("/").map(decodeURIComponent);
     if (req.method === "POST" && kind === "login") return login(req, res);
-    const sid = /(?:^|;\s*)sid=([\w-]+)/.exec(req.headers.cookie || "");
-    const me = sid && (await pool.query("SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1 AND s.expires > now()", [hashToken(sid[1])])).rows[0];
+    const me = await who(req);
     if (!me) throw fail(401, "Нужно войти.");
-    if (req.method === "GET" && kind === "state") return send(res, 200, await state(pool, me));
+    if (req.method === "GET" && kind === "state") return send(res, 200, await tenant(pool, me, (q) => state(q, me)));
     if (req.method === "POST" && kind === "logout") {
-      await pool.query("DELETE FROM sessions WHERE token_hash = $1", [hashToken(sid[1])]);
+      await pool.query("DELETE FROM sessions WHERE token_hash = $1", [hashToken(sidOf(req))]);
       return send(res, 200, {}, cookie("", 0));
     }
     const write = req.method === "POST" && Object.hasOwn(save, kind), del = req.method === "DELETE";
     const log = req.method === "GET" && kind === "log";
     if (!write && !del && !log) throw fail(404, "Нет такого адреса.");
-    if (me.role !== "owner" && !(write && kind === "order")) throw fail(403, "Недостаточно прав.");
+    // руководителю можно всё, мастеру — свои наряды, наблюдателю — только справочник
+    if (!(me.role === "owner" || (me.role === "master" && write && kind === "order"))) throw fail(403, "Недостаточно прав.");
     if (log) {
       const p = url.searchParams, before = p.has("before") ? +p.get("before") : null;
       if (before !== null && !(Number.isInteger(before) && before > 0 && before < 2 ** 31)) throw fail(400, "Неверный номер записи.");
-      return send(res, 200, (await pool.query(LOG, [before, p.has("order") ? id(p.get("order")) : null])).rows);
+      return send(res, 200, (await tenant(pool, me, (q) => q.query(LOG, [before, p.has("order") ? id(p.get("order")) : null]))).rows);
     }
     const data = write && await body(req, kind === "import" ? 50e6 : 1e6);
     if (write && TABLES[kind]) id(data.id);
-    const q = await pool.connect();
-    try {
-      await q.query("BEGIN");
+    const s = await tenant(pool, me, async (q) => {
       const userId = async () => ((await q.query("SELECT id::text FROM users WHERE login = $1", [str(data.login).toLowerCase()])).rows[0] || {}).id;
       let rec = del ? key : data.id || "";
       if (write && kind === "user") rec = await userId() || "";
@@ -221,23 +243,27 @@ function createApp(pool) {
       if (write && kind === "user") rec = await userId();
       const now = kind === "import" ? { clients: data.clients.length, orders: data.orders.length, masters: data.masters.length, expenses: data.expenses.length } : await snap(q, kind, rec);
       await record(q, me, kind, rec, was, now);
-      const s = await state(q, me);
-      await q.query("COMMIT");
-      send(res, 200, s);
-    } catch (e) {
-      await q.query("ROLLBACK").catch(() => {});
+      return state(q, me);
+    }).catch((e) => {
       if (e.code === "23503") throw fail(409, del ? "Нельзя удалить: запись указана в заказ-нарядах." : "Клиент или мастер уже удалён.");
       if (e.code === "23505") throw fail(409, kind === "import" ? "В копии повторяются номера или записи." : "Запись уже сохранена.");
+      if (e.code === "42501" && kind === "user") throw fail(409, "Этот логин уже занят."); // вход другого сервиса: база не дала его тронуть
       if (/^2[23]/.test(e.code || "")) throw fail(400, "Неверные данные.");
       throw e;
-    } finally { q.release(); }
+    });
+    send(res, 200, s);
   }
 
-  function file(req, res, url) {
+  async function file(req, res, url) {
     let p; try { p = decodeURIComponent(url.pathname); } catch { p = ""; }
     if (p === "/") p = "/index.html";
     // только сам сайт: .git, server и остальное наружу не отдаём
     if (!/^\/(index\.html|cabinet\.html|assets\/[\w.-]+|data\/data\.js)$/.test(p) || !/^(GET|HEAD)$/.test(req.method)) { res.writeHead(404); return res.end("404"); }
+    // справочник — только сотрудникам с входом; страница входа и её файлы открыты
+    if ((p === "/index.html" || p === "/data/data.js") && !(await who(req))) {
+      res.writeHead(p === "/index.html" ? 302 : 401, { Location: "/cabinet.html", "Cache-Control": "no-store" });
+      return res.end();
+    }
     fs.stat(path.join(ROOT, p), (err, st) => {
       if (err || !st.isFile()) { res.writeHead(404); return res.end("404"); }
       const h = { "Content-Type": (TYPES[path.extname(p)] || "application/octet-stream") + "; charset=utf-8", "Cache-Control": "no-cache", "ETag": `"${st.size}-${+st.mtime}"` };
@@ -254,7 +280,7 @@ function createApp(pool) {
     res.setHeader("Referrer-Policy", "same-origin");
     try {
       const url = new URL(req.url, "http://x");
-      if (url.pathname.startsWith("/api/")) await api(req, res, url); else file(req, res, url);
+      if (url.pathname.startsWith("/api/")) await api(req, res, url); else await file(req, res, url);
     } catch (e) {
       const known = e.status || (e instanceof URIError || e.code === "ERR_INVALID_URL" ? 400 : 0);
       if (!known) console.error(new Date().toISOString(), req.method, e.code || "", e.message); // без тел запросов: там данные клиентов

@@ -76,7 +76,13 @@
   function local() { db = load(); render(); }
   function start() {
     document.querySelector(".footer").textContent = "Кабинет · данные хранятся на сервере · вход: " + me.login;
+    if (me.role === "viewer") return viewerCard();
     tab = me.role === "owner" ? "home" : "orders"; render();
+  }
+  function logout() { api("POST", "logout", {}).then(boot, function () { alert("Нет связи с сервером, вы ещё не вышли."); }); }
+  function viewerCard() { // наблюдателю кабинет закрыт, доступен только справочник
+    app.innerHTML = '<div class="cab-card"><h2>Вам открыт автосправочник</h2><p>Заказ-наряды и клиентов видят руководитель и мастера.</p><a class="cab-btn" href="index.html">Открыть автосправочник</a> <button class="cab-btn ghost" id="out">Выйти</button></div>';
+    $("out").onclick = logout;
   }
   function offline() { // в браузер не переключаемся: иначе часть нарядов останется мимо базы
     app.innerHTML = '<div class="cab-card"><h2>Нет связи с сервером</h2><p>Кабинет откроется, когда связь появится.</p><button class="cab-btn" id="again">Попробовать ещё раз</button></div>';
@@ -90,7 +96,7 @@
       e.preventDefault();
       var f = e.target;
       api("POST", "login", { login: f.login.value, pass: f.pass.value }).then(function (r) {
-        if (r.status === 200) { accept(r.body); start(); } else $("err").textContent = r.body.error || "Сервер не отвечает.";
+        if (r.status === 200) { accept(r.body); if (me.role === "viewer") location.href = "index.html"; else start(); } else $("err").textContent = r.body.error || "Сервер не отвечает.";
       }, function () { $("err").textContent = "Нет связи с сервером."; });
     };
   }
@@ -138,7 +144,7 @@
     app.innerHTML = '<div class="tabs">' + tabs.map(function (t) {
       return '<button data-tab="' + t[0] + '"' + (t[0] === tab ? ' class="on"' : "") + ">" + t[1] + "</button>";
     }).join("") + (me ? '<button id="out">Выйти</button>' : "") + '</div><div id="view"></div>';
-    if (me) $("out").onclick = function () { api("POST", "logout", {}).then(boot, function () { alert("Нет связи с сервером, вы ещё не вышли."); }); };
+    if (me) $("out").onclick = logout;
     app.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; openClient = editOrder = filt.log = null; refresh(); }; });
     ({ home: viewHome, orders: viewOrders, clients: viewClients, masters: viewMasters, expenses: viewExpenses, reports: viewReports, data: viewData, log: viewLog })[tab]();
     labelCells();
@@ -383,10 +389,11 @@
     $("rm").onchange = function () { filt.rmonth = this.value; viewReports(); };
   }
 
-  /* ---------- Журнал: только владелец и только на своём сервере ---------- */
-  var KINDS = { client: "Клиент", master: "Мастер", expense: "Расход", order: "Заказ-наряд", shop: "Название сервиса", user: "Вход мастера", import: "Перенос копии" };
+  /* ---------- Журнал: только руководитель и только на своём сервере ---------- */
+  var KINDS = { client: "Клиент", master: "Мастер", expense: "Расход", order: "Заказ-наряд", shop: "Название сервиса", user: "Вход сотрудника", import: "Перенос копии" };
   var FIELDS = { name: "Имя", phone: "Телефон", note: "Заметка", cars: "Авто", percent: "% от работ", date: "Дата", title: "На что", amount: "Сумма", client: "Клиент", car: "Авто", master: "Мастер", status: "Статус",
     lines: "Строка", payments: "Платёж", shop: "Название", login: "Логин", clients: "Клиентов", orders: "Заказ-нарядов", masters: "Мастеров", expenses: "Расходов" };
+  function roleName(role, master) { return role === "owner" ? "Руководитель" : role === "viewer" ? "Наблюдатель" : "Мастер: " + master; }
   function exact(n) { return Number(n).toLocaleString("ru-RU", { maximumFractionDigits: 10 }); } // money() округляет, а в журнале важна каждая цифра
   function show(v) {
     if (v && v.type) return v.type + " «" + v.name + "»: " + exact(v.qty) + " × " + exact(v.price) + " ₸";
@@ -394,7 +401,7 @@
     return typeof v === "number" ? exact(v) : v === "" || v == null ? "пусто" : String(v);
   }
   function changes(x) {
-    if (x.kind === "user" && x.before && x.after) return ["Сменён пароль или мастер: " + esc(x.after.master)];
+    if (x.kind === "user") { var u = x.after || x.before; return [(x.before && x.after ? "Сменён пароль или роль: " : "") + esc(roleName(u.role, u.master))]; }
     var a = x.before || {}, b = x.after || {}, out = [];
     Object.keys(FIELDS).forEach(function (k) {
       if (!(k in a) && !(k in b)) return;
@@ -462,20 +469,23 @@
   }
   function staffHtml() {
     var rows = users.map(function (u) {
-      return "<tr><td>" + esc(u.login) + "</td><td>" + (u.role === "owner" ? "Владелец" : "Мастер: " + esc(masterName(u))) + "</td><td>" + (u.role === "owner" ? "" : "<button class='cab-btn ghost sm' data-id='" + u.id + "'>✕</button>") + "</td></tr>";
+      return "<tr><td>" + esc(u.login) + "</td><td>" + esc(roleName(u.role, masterName(u))) + "</td><td>" + (u.role === "owner" ? "" : "<button class='cab-btn ghost sm' data-id='" + u.id + "'>✕</button>") + "</td></tr>";
     }).join("");
-    return '<div class="cab-card"><h2>Вход для мастеров</h2><p>Мастер видит только свои заказ-наряды и меняет в них статус, работы и запчасти. Расходы, отчёты и чужие наряды ему недоступны.</p>' + table(["Логин", "Кто", ""], rows, "") +
-      (db.masters.length ? '<form id="uf" class="cab-form" style="margin-top:10px"><label>Мастер<select name="masterId">' + db.masters.map(function (m) { return '<option value="' + m.id + '">' + esc(m.name) + "</option>"; }).join("") +
-        '</select></label><label>Логин<input name="login" autocomplete="off" autocapitalize="none" required></label><label>Пароль, от 10 символов<input name="pass" type="password" autocomplete="new-password" minlength="10" required></label></form><button class="cab-btn" form="uf">Дать вход или сменить пароль</button>'
-        : "<p>Сначала добавьте мастера на вкладке «Мастера».</p>") + "</div>";
+    return '<div class="cab-card"><h2>Сотрудники и роли</h2><p>Мастер видит только свои заказ-наряды и меняет в них статус, работы и запчасти. Наблюдатель пользуется только автосправочником: клиентов, наряды и деньги он не видит.</p>' + table(["Логин", "Роль", ""], rows, "") +
+      '<form id="uf" class="cab-form" style="margin-top:10px"><label>Роль<select name="role"><option value="master">Мастер</option><option value="viewer">Наблюдатель</option></select></label><label>Мастер<select name="masterId" required>' + db.masters.map(function (m) { return '<option value="' + m.id + '">' + esc(m.name) + "</option>"; }).join("") +
+        '</select></label><label>Логин<input name="login" autocomplete="off" autocapitalize="none" required></label><label>Пароль, от 10 символов<input name="pass" type="password" autocomplete="new-password" minlength="10" required></label></form><button class="cab-btn" form="uf">Дать вход или сменить пароль</button></div>';
   }
   function bindStaff() {
-    if ($("uf")) $("uf").onsubmit = function (e) {
+    var role = $("uf").role, pick = $("uf").masterId;
+    if (!db.masters.length) { pick.innerHTML = '<option value="">— добавьте на вкладке «Мастера» —</option>'; role.value = "viewer"; }
+    role.onchange = function () { pick.disabled = role.value === "viewer"; pick.parentNode.hidden = pick.disabled; };
+    role.onchange();
+    $("uf").onsubmit = function (e) {
       e.preventDefault();
       var f = e.target;
-      send("POST", "user", { masterId: f.masterId.value, login: f.login.value, pass: f.pass.value }, function () { render(); alert("Готово. Мастер может войти."); });
+      send("POST", "user", { role: f.role.value, masterId: f.masterId.value, login: f.login.value, pass: f.pass.value }, function () { render(); alert("Готово. Сотрудник может войти."); });
     };
-    on("button[data-id]", function (id) { if (confirm("Закрыть мастеру вход?")) send("DELETE", "user/" + id, null, render); });
+    on("button[data-id]", function (id) { if (confirm("Закрыть сотруднику вход?")) send("DELETE", "user/" + id, null, render); });
   }
 
   boot();

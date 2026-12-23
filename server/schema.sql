@@ -1,80 +1,99 @@
 -- Выполняется при каждом запуске сервера, поэтому только IF NOT EXISTS.
-CREATE TABLE IF NOT EXISTS settings (
-  id int PRIMARY KEY DEFAULT 1 CHECK (id = 1),
-  shop text NOT NULL DEFAULT '',
+-- Один сервер — много автосервисов. Каждая строка принадлежит сервису (shop_id), границу держит сама база: см. конец файла.
+CREATE TABLE IF NOT EXISTS shops (
+  id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name text NOT NULL DEFAULT '',
   seq int NOT NULL DEFAULT 0            -- последний выданный номер заказ-наряда
 );
-INSERT INTO settings DEFAULT VALUES ON CONFLICT DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS clients (
-  id text PRIMARY KEY,
+  shop_id int NOT NULL DEFAULT current_setting('app.shop')::int REFERENCES shops,
+  id text NOT NULL,
   name text NOT NULL,
   phone text NOT NULL DEFAULT '',
   note text NOT NULL DEFAULT '',
   version int NOT NULL DEFAULT 1,       -- растёт при каждой правке: защита от затирания чужих изменений
-  pos bigint GENERATED ALWAYS AS IDENTITY -- порядок добавления
+  pos bigint GENERATED ALWAYS AS IDENTITY, -- порядок добавления
+  PRIMARY KEY (shop_id, id)
 );
 CREATE TABLE IF NOT EXISTS cars (
-  client_id text NOT NULL REFERENCES clients ON DELETE CASCADE,
+  shop_id int NOT NULL DEFAULT current_setting('app.shop')::int REFERENCES shops,
+  client_id text NOT NULL,
   id text NOT NULL,
   pos int NOT NULL,
   plate text NOT NULL DEFAULT '',
   model text NOT NULL DEFAULT '',
   vin text NOT NULL DEFAULT '',
-  PRIMARY KEY (client_id, id)
+  PRIMARY KEY (shop_id, client_id, id),
+  FOREIGN KEY (shop_id, client_id) REFERENCES clients ON DELETE CASCADE
 );
 CREATE TABLE IF NOT EXISTS masters (
-  id text PRIMARY KEY,
+  shop_id int NOT NULL DEFAULT current_setting('app.shop')::int REFERENCES shops,
+  id text NOT NULL,
   name text NOT NULL,
   phone text NOT NULL DEFAULT '',
   percent numeric NOT NULL DEFAULT 0 CHECK (percent BETWEEN 0 AND 100),
   version int NOT NULL DEFAULT 1,
-  pos bigint GENERATED ALWAYS AS IDENTITY
+  pos bigint GENERATED ALWAYS AS IDENTITY,
+  PRIMARY KEY (shop_id, id)
 );
 CREATE TABLE IF NOT EXISTS orders (
-  id text PRIMARY KEY,
-  num int NOT NULL UNIQUE,
+  shop_id int NOT NULL DEFAULT current_setting('app.shop')::int REFERENCES shops,
+  id text NOT NULL,
+  num int NOT NULL,
   date date NOT NULL,
-  client_id text NOT NULL REFERENCES clients,
+  client_id text NOT NULL,
   car_id text NOT NULL DEFAULT '',      -- без внешнего ключа: авто могли удалить из карточки клиента
   car text NOT NULL DEFAULT '',         -- авто текстом из старых копий кабинета
-  master_id text REFERENCES masters,
+  master_id text,
   status text NOT NULL CHECK (status IN ('Новый', 'В работе', 'Готов', 'Выдан')),
-  version int NOT NULL DEFAULT 1
+  version int NOT NULL DEFAULT 1,
+  PRIMARY KEY (shop_id, id),
+  UNIQUE (shop_id, num),
+  FOREIGN KEY (shop_id, client_id) REFERENCES clients,
+  FOREIGN KEY (shop_id, master_id) REFERENCES masters
 );
-CREATE INDEX IF NOT EXISTS orders_client ON orders (client_id);
-CREATE INDEX IF NOT EXISTS orders_master ON orders (master_id);
+CREATE INDEX IF NOT EXISTS orders_client ON orders (shop_id, client_id);
+CREATE INDEX IF NOT EXISTS orders_master ON orders (shop_id, master_id);
 CREATE TABLE IF NOT EXISTS order_lines (
-  order_id text NOT NULL REFERENCES orders ON DELETE CASCADE,
+  shop_id int NOT NULL DEFAULT current_setting('app.shop')::int REFERENCES shops,
+  order_id text NOT NULL,
   pos int NOT NULL,
   type text NOT NULL CHECK (type IN ('Работа', 'Запчасть')),
   name text NOT NULL,
   qty numeric NOT NULL CHECK (qty >= 0),
   price numeric NOT NULL CHECK (price >= 0),
-  PRIMARY KEY (order_id, pos)
+  PRIMARY KEY (shop_id, order_id, pos),
+  FOREIGN KEY (shop_id, order_id) REFERENCES orders ON DELETE CASCADE
 );
 CREATE TABLE IF NOT EXISTS payments (
-  order_id text NOT NULL REFERENCES orders ON DELETE CASCADE,
+  shop_id int NOT NULL DEFAULT current_setting('app.shop')::int REFERENCES shops,
+  order_id text NOT NULL,
   pos int NOT NULL,
   date date NOT NULL,
   amount numeric NOT NULL CHECK (amount >= 0),
-  PRIMARY KEY (order_id, pos)
+  PRIMARY KEY (shop_id, order_id, pos),
+  FOREIGN KEY (shop_id, order_id) REFERENCES orders ON DELETE CASCADE
 );
 CREATE TABLE IF NOT EXISTS expenses (
-  id text PRIMARY KEY,
+  shop_id int NOT NULL DEFAULT current_setting('app.shop')::int REFERENCES shops,
+  id text NOT NULL,
   date date NOT NULL,
   title text NOT NULL,
   amount numeric NOT NULL CHECK (amount >= 0),
   version int NOT NULL DEFAULT 1,
-  pos bigint GENERATED ALWAYS AS IDENTITY
+  pos bigint GENERATED ALWAYS AS IDENTITY,
+  PRIMARY KEY (shop_id, id)
 );
 
 CREATE TABLE IF NOT EXISTS users (
   id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  login text NOT NULL UNIQUE,
+  shop_id int NOT NULL DEFAULT current_setting('app.shop')::int REFERENCES shops,
+  login text NOT NULL UNIQUE,           -- один на все сервисы: при входе сервис не спрашиваем
   pass text NOT NULL,                   -- scrypt: соль:хеш
-  role text NOT NULL CHECK (role IN ('owner', 'master')),
-  master_id text REFERENCES masters ON DELETE CASCADE,
+  role text NOT NULL CHECK (role IN ('owner', 'master', 'viewer')), -- руководитель, мастер, наблюдатель
+  master_id text,
+  FOREIGN KEY (shop_id, master_id) REFERENCES masters ON DELETE CASCADE,
   CHECK ((role = 'master') = (master_id IS NOT NULL))
 );
 CREATE TABLE IF NOT EXISTS sessions (
@@ -85,6 +104,7 @@ CREATE TABLE IF NOT EXISTS sessions (
 
 -- Журнал: кто, когда и что изменил. Только добавление; вход мастера могут удалить, поэтому логин текстом.
 CREATE TABLE IF NOT EXISTS audit (
+  shop_id int NOT NULL DEFAULT current_setting('app.shop')::int REFERENCES shops,
   id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   at timestamptz NOT NULL DEFAULT now(),
   login text NOT NULL,
@@ -93,4 +113,25 @@ CREATE TABLE IF NOT EXISTS audit (
   before jsonb,                         -- NULL: запись создана
   after jsonb                           -- NULL: запись удалена
 );
-CREATE INDEX IF NOT EXISTS audit_key ON audit (kind, key);
+CREATE INDEX IF NOT EXISTS audit_key ON audit (shop_id, kind, key);
+
+-- Изоляция сервисов. Запросы кабинета идут под ролью sto_cabinet (tenant() в index.js), и база сама
+-- оставляет только строки сервиса из app.shop. Без app.shop запрос падает, а не показывает всё.
+DO $$ BEGIN CREATE ROLE sto_cabinet NOLOGIN; EXCEPTION WHEN duplicate_object OR unique_violation THEN NULL; END $$;
+DO $$ DECLARE t text; BEGIN
+  FOREACH t IN ARRAY ARRAY['clients', 'cars', 'masters', 'orders', 'order_lines', 'payments', 'expenses', 'users', 'audit'] LOOP
+    EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);
+    EXECUTE format('DROP POLICY IF EXISTS shop ON %I', t);
+    EXECUTE format('CREATE POLICY shop ON %I USING (shop_id = current_setting(''app.shop'')::int)', t);
+  END LOOP;
+END $$;
+ALTER TABLE shops ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS shop ON shops;
+CREATE POLICY shop ON shops USING (id = current_setting('app.shop')::int);
+ALTER TABLE sessions ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS shop ON sessions;
+CREATE POLICY shop ON sessions USING (user_id IN (SELECT id FROM users)); -- users здесь уже только своего сервиса
+GRANT SELECT, INSERT, UPDATE, DELETE ON clients, cars, masters, orders, order_lines, payments, expenses, users TO sto_cabinet;
+GRANT SELECT, UPDATE ON shops TO sto_cabinet;
+GRANT SELECT, DELETE ON sessions TO sto_cabinet;
+GRANT SELECT, INSERT ON audit TO sto_cabinet; -- журнал только дополняется

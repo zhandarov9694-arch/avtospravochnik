@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const http = require("node:http");
 const { Pool } = require("pg");
 const { createApp, migrate } = require("./index");
-const { setUser } = require("./auth");
+const { addShop, setUser } = require("./auth");
 
 const ADMIN = process.env.TEST_DATABASE_URL || "postgres://postgres@127.0.0.1:5439/postgres";
 const PASS = "test-password-1";
@@ -47,14 +47,14 @@ before(async () => {
 });
 after(async () => { server.closeAllConnections(); server.close(); await pool.end(); });
 
-let owner, m1;
+let shop, owner, m1;
 beforeEach(async () => {
-  await pool.query("TRUNCATE clients, masters, orders, expenses, users, sessions, audit CASCADE; UPDATE settings SET seq = 0, shop = ''");
-  await setUser(pool, "owner", PASS, "owner");
+  await pool.query("TRUNCATE shops CASCADE");
+  shop = await addShop(pool, "", "owner", PASS);
   owner = await login("owner");
   const r = await call(owner, "POST", "import", fixture());
   assert.equal(r.status, 200, r.body.error);
-  assert.equal((await call(owner, "POST", "user", { login: "m1", pass: PASS, masterId: "m1" })).status, 200);
+  assert.equal((await call(owner, "POST", "user", { role: "master", login: "m1", pass: PASS, masterId: "m1" })).status, 200);
   m1 = await login("m1");
 });
 
@@ -110,13 +110,14 @@ test("вход: без сессии 401, выход и смена пароля �
   assert.equal((await call(null, "GET", "state")).status, 401);
   assert.equal((await call("x".repeat(43), "GET", "state")).status, 401);
   assert.equal((await call(null, "POST", "import", {})).status, 401);
-  await call(owner, "POST", "user", { login: "m1", pass: PASS + "new", masterId: "m1" });
+  await call(owner, "POST", "user", { role: "master", login: "m1", pass: PASS + "new", masterId: "m1" });
   assert.equal((await call(m1, "GET", "state")).status, 401);
   await call(owner, "POST", "logout");
   assert.equal((await call(owner, "GET", "state")).status, 401);
 });
 test("нельзя перехватить вход владельца или удалить его", async () => {
-  assert.equal((await call(owner, "POST", "user", { login: "OWNER", pass: PASS + "x", masterId: "m1" })).status, 409);
+  assert.equal((await call(owner, "POST", "user", { role: "master", login: "OWNER", pass: PASS + "x", masterId: "m1" })).status, 409);
+  assert.equal((await call(owner, "POST", "user", { role: "owner", login: "boss2", pass: PASS })).status, 400);
   const { users } = (await call(owner, "GET", "state")).body;
   assert.equal((await call(owner, "DELETE", "user/" + users.find((u) => u.role === "owner").id)).status, 409);
   await login("owner");
@@ -137,8 +138,8 @@ test("неверные данные отклоняются", async () => {
 });
 test("наружу отдаётся только сайт", async () => {
   // fetch сам убирает «..», поэтому путь шлём как есть
-  const get = (p) => new Promise((ok, no) => http.get({ port: server.address().port, host: "127.0.0.1", path: p }, (r) => { r.resume(); ok(r.statusCode); }).on("error", no));
-  for (const p of ["/", "/cabinet.html", "/assets/cabinet.js", "/data/data.js"]) assert.equal(await get(p), 200, p);
+  const get = (p, sid = "") => new Promise((ok, no) => http.get({ port: server.address().port, host: "127.0.0.1", path: p, headers: { Cookie: "sid=" + sid } }, (r) => { r.resume(); ok(r.statusCode); }).on("error", no));
+  for (const p of ["/cabinet.html", "/assets/cabinet.js"]) assert.equal(await get(p), 200, p);
   for (const p of ["/.git/config", "/server/.env", "/server/index.js", "/AGENTS.md", "/assets/../.git/config", "/assets/%2e%2e/.git/config", "/assets/..%2f.git%2fconfig", "/assets/", "/%"]) assert.notEqual(await get(p), 200, p);
 });
 test("журнал: кто и что изменил, без паролей и пустых сохранений", async () => {
@@ -152,10 +153,75 @@ test("журнал: кто и что изменил, без паролей и п
   assert.equal(log[0].before.client, "Клиент <1>");
   await call(owner, "POST", "client", { id: "c9", name: "Новый", cars: [] });
   await call(owner, "POST", "shop", { shop: "Другое" });
-  await call(owner, "POST", "user", { login: "m1", pass: PASS + "2", masterId: "m1" });
+  await call(owner, "POST", "user", { role: "master", login: "m1", pass: PASS + "2", masterId: "m1" });
   const all = (await call(owner, "GET", "log")).body;
   assert.deepEqual(all.map((x) => x.kind), ["user", "shop", "client", "order", "order", "user", "import"]);
   assert.ok(!JSON.stringify(all).includes(PASS));
   assert.deepEqual((await call(owner, "GET", "log?before=" + all[4].id)).body.map((x) => x.id), [all[5].id, all[6].id]);
   assert.equal((await call(owner, "GET", "log?before=x")).status, 400);
+});
+
+test("наблюдатель: справочник открыт, кабинет закрыт; без входа справочника нет", async () => {
+  assert.equal((await call(owner, "POST", "user", { role: "viewer", login: "look", pass: PASS })).status, 200);
+  const v = await login("look");
+  const get = (p, sid) => fetch(base + p, { redirect: "manual", headers: sid ? { Cookie: "sid=" + sid } : {} });
+  for (const p of ["/", "/index.html", "/data/data.js"]) {
+    for (const sid of [v, m1, owner]) assert.equal((await get(p, sid)).status, 200, p);
+    assert.equal((await get(p)).status, p === "/data/data.js" ? 401 : 302, p);
+  }
+  const s = (await call(v, "GET", "state")).body;
+  assert.deepEqual([s.me.role, s.db.orders, s.db.clients, s.db.masters, s.db.expenses, s.users], ["viewer", [], [], [], [], null]);
+  const o = fixture().orders[0];
+  for (const [m, u, d] of [["POST", "order", { ...o, version: 1 }], ["POST", "order", { ...o, id: "n" }], ["DELETE", "order/o1?v=1"], ["POST", "client", {}], ["POST", "master", {}], ["POST", "expense", {}], ["POST", "user", {}], ["POST", "shop", {}], ["POST", "import", {}], ["GET", "log"]])
+    assert.equal((await call(v, m, u, d)).status, 403, m + " " + u);
+  // мастера можно сделать наблюдателем: старый вход закрывается, наряды больше не видны
+  assert.equal((await call(owner, "POST", "user", { role: "viewer", login: "m1", pass: PASS })).status, 200);
+  assert.equal((await call(m1, "GET", "state")).status, 401);
+  assert.deepEqual((await call(await login("m1"), "GET", "state")).body.db.orders, []);
+});
+test("автосервисы не видят и не меняют данные друг друга, даже при одинаковых номерах записей", async () => {
+  await addShop(pool, "Второй", "owner2", PASS);
+  const other = await login("owner2");
+  assert.equal((await call(other, "GET", "state")).body.db.orders.length, 0);
+  assert.equal((await call(other, "POST", "import", fixture())).status, 200); // те же id, что в первом сервисе
+  assert.equal((await call(other, "POST", "user", { role: "master", login: "m2", pass: PASS, masterId: "m2" })).status, 200);
+  const all = async () => [(await call(other, "GET", "state")).body, (await call(other, "GET", "log")).body];
+  const was = await all(), m2 = was[0].users.find((u) => u.login === "m2").id;
+  const f = fixture(), ok = async (m, u, d) => assert.equal((await call(owner, m, u, d)).status, 200, m + " " + u);
+  await ok("POST", "client", { ...f.clients[0], name: "Чужой", cars: [], version: 1 });
+  await ok("POST", "master", { ...f.masters[0], percent: 99, version: 1 });
+  await ok("POST", "expense", { ...f.expenses[0], amount: 77, version: 1 });
+  await ok("POST", "order", { ...f.orders[0], lines: [], payments: [], version: 1 });
+  await ok("POST", "order", { ...f.orders[1], id: "o3" });
+  await ok("POST", "shop", { shop: "Первый" });
+  await ok("DELETE", "order/o3?v=1"); await ok("DELETE", "order/o1?v=2"); await ok("DELETE", "order/o2?v=1");
+  await ok("DELETE", "client/c1?v=2"); await ok("DELETE", "expense/e1?v=2"); await ok("DELETE", "master/m2?v=1");
+  // чужой вход не перехватить и не удалить
+  assert.equal((await call(owner, "POST", "user", { role: "viewer", login: "m2", pass: PASS + "x" })).status, 409);
+  assert.equal((await call(owner, "DELETE", "user/" + m2)).status, 409);
+  assert.deepEqual(await all(), was);
+  await login("m2");
+  // ссылка на запись, которая есть только в другом сервисе
+  assert.equal((await call(owner, "POST", "order", { ...f.orders[0], id: "x", masterId: "m2" })).status, 409);
+  assert.ok(!JSON.stringify((await call(owner, "GET", "log")).body).includes("owner2"));
+});
+test("граница держится в самой базе: без сервиса запрос падает, журнал не переписать", async () => {
+  const q = await pool.connect();
+  try {
+    await q.query("BEGIN; SET LOCAL ROLE sto_cabinet");
+    await assert.rejects(q.query("SELECT * FROM clients"));
+    await q.query("ROLLBACK; BEGIN; SET LOCAL ROLE sto_cabinet");
+    await q.query("SELECT set_config('app.shop', $1, true)", [String(shop)]);
+    await assert.rejects(q.query("DELETE FROM audit"), { code: "42501" });
+    await q.query("ROLLBACK");
+    const open = await q.query("SELECT relname FROM pg_class WHERE relkind = 'r' AND relnamespace = 'public'::regnamespace AND NOT relrowsecurity");
+    assert.deepEqual(open.rows, []); // новую таблицу без правила доступа не забыть
+  } finally { await q.query("ROLLBACK"); q.release(); }
+});
+test("новый автосервис не создаётся наполовину", async () => {
+  await assert.rejects(addShop(pool, "Третий", "owner", PASS), { status: 409 });
+  await assert.rejects(addShop(pool, "Третий", "short", "123"), { status: 400 });
+  assert.equal((await pool.query("SELECT count(*)::int AS n FROM shops")).rows[0].n, 1);
+  await setUser(pool, { login: "owner", pass: PASS + "z", role: "owner", shopId: shop });
+  await login("owner", PASS + "z");
 });
