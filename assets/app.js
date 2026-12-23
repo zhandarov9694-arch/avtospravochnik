@@ -367,7 +367,8 @@
     "sport": "спорт", "eclipse": "эклипс", "cross": "кросс", "lancer": "лансер", "alphard": "альфард", "fortuner": "фортунер",
     "hiace": "хайс", "hilux": "хайлюкс", "land cruiser": "ленд крузер", "forester": "форестер", "crosstrek": "кросстрек",
     "outback": "аутбек", "terrano": "террано", "arrizo": "арризо", "tiggo": "тигго", "logan": "логан", "sandero": "сандеро",
-    "granta": "гранта", "vesta": "веста", "niva": "нива", "priora": "приора", "largus": "ларгус", "x-ray": "иксрей"
+    "granta": "гранта", "vesta": "веста", "niva": "нива", "priora": "приора", "largus": "ларгус", "x-ray": "иксрей",
+    "camry": "камри", "corolla": "королла", "highlander": "хайлендер", "prado": "прадо", "prius": "приус", "rav4": "рав4 рав 4", "c-hr": "схр"
   };
   function ruAliases(v) {
     var model = String(v.model || "").toLowerCase();

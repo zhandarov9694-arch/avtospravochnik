@@ -20,7 +20,7 @@ tail -n +2 tools/sources.tsv | while IFS=$'\t' read -r id pdf pages method; do
       echo '```text'
       for r in $pages; do
         f=${r%-*}; l=${r#*-}
-        pdftotext -layout -f "$f" -l "$l" "$BOOKS/$pdf" - | sed -e 's/[[:space:]]*$//' | cat -s
+        pdftotext -layout -f "$f" -l "$l" "$BOOKS/$pdf" - | if [ "$method" = shift ]; then perl -CSD -pe 's/([\x{23A}-\x{27A}])/chr(ord($1)+0x1D6)/ge'; else cat; fi | sed -e 's/[[:space:]]*$//' | cat -s
       done
       echo '```'
     fi
