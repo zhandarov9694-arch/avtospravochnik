@@ -223,14 +223,14 @@
     }
     function draw() {
       var q = $("gq").value.toLowerCase();
-      var list = goods.filter(function (g) { return (g.title + " " + g.descr + " " + g.shop).toLowerCase().indexOf(q) >= 0; });
+      var list = goods.filter(function (g) { return (g.title + " " + g.descr + " " + g.shop + " " + g.info.city).toLowerCase().indexOf(q) >= 0; });
       box.innerHTML = list.length ? '<div class="goods">' + list.map(function (g) {
         var i = goods.indexOf(g);
         return '<article class="good">' + (g.photos.length ? '<div class="pics">' + g.photos.map(function (p, n) {
           return '<a href="' + photoSrc(p) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + photoSrc(p) + '" alt="' + esc(g.title) + ", фото " + (n + 1) + " из " + g.photos.length + '"></a>';
         }).join("") + "</div>" : '<div class="pics none">Без фото</div>') +
           "<h3>" + esc(g.title) + '</h3><div class="price">' + (g.price ? money(g.price) : "Договорная") + "</div>" + (g.descr ? '<p class="descr">' + esc(g.descr) + "</p>" : "") +
-          "<p>" + esc(g.shop || "Автосервис") + '<br><a href="tel:' + g.phone.replace(/[^\d+]/g, "") + '">' + esc(g.phone) + "</a><br><small>" + new Date(g.created).toLocaleDateString("ru-RU") + "</small></p>" +
+          seller(g) + "<p>" + tel(g.phone) + "<br><small>" + new Date(g.created).toLocaleDateString("ru-RU") + "</small></p>" +
           (g.mine && owner ? '<button class="cab-btn ghost sm" data-edit="' + i + '">Изменить</button> ' : "") + (g.mine && owner || me.role === "admin" ? '<button class="cab-btn ghost sm" data-rm="' + i + '">Снять с продажи</button>' : "") + "</article>";
       }).join("") + "</div>" : "<p>" + (goods.length ? "Ничего не найдено" : "Пока никто ничего не продаёт") + "</p>";
       box.querySelectorAll("[data-edit]").forEach(function (b) { b.onclick = function () { itemForm(goods[b.dataset.edit]); }; });
@@ -242,11 +242,17 @@
         };
       });
     }
+    function tel(p) { return '<a href="tel:' + p.replace(/[^\d+]/g, "") + '">' + esc(p) + "</a>"; }
+    function seller(g) { // название и город видны сразу, остальное раскрывается
+      var i = g.info, head = esc((g.shop || "Автосервис") + (i.city ? ", " + i.city : ""));
+      var more = [i.address && "Адрес: " + esc(i.address), i.hours && "Часы работы: " + esc(i.hours), i.phone && i.phone !== g.phone && "Телефон сервиса: " + tel(i.phone), i.about && esc(i.about)].filter(Boolean);
+      return more.length ? '<details class="seller"><summary>' + head + '</summary><p class="descr">' + more.join("\n") + "</p></details>" : "<p>" + head + "</p>";
+    }
     function itemForm(g) {
       var newId = uid(), photos = g ? g.photos.slice() : [], last = goods.filter(function (x) { return x.mine; })[0];
       $("iform").innerHTML = '<div class="cab-card"><h2>' + (g ? "Изменить товар" : "Новый товар") + '</h2><form id="f"><div class="cab-form"><label>Название<input name="title" maxlength="200" required value="' + esc(g ? g.title : "") + '"></label>' +
-        '<label>Цена, ₸ (0 — договорная)<input name="price" type="number" min="0" step="any" required value="' + (g ? g.price : "") + '"></label><label>Телефон для связи<input name="phone" type="tel" maxlength="60" required value="' + esc(g ? g.phone : last ? last.phone : "") + '"></label></div>' +
-        '<div class="cab-form"><label>Описание<textarea name="descr" rows="4" maxlength="3000">' + esc(g ? g.descr : "") + '</textarea></label></div><div id="shots" class="shots"></div><p id="perr" class="debt" role="alert"></p>' +
+        '<label>Цена, ₸ (0 — договорная)<input name="price" type="number" min="0" step="any" required value="' + (g ? g.price : "") + '"></label><label>Телефон для связи<input name="phone" type="tel" maxlength="60" required value="' + esc(g ? g.phone : last ? last.phone : db.info.phone) + '"></label></div>' +
+        '<div class="cab-form"><label>Описание<textarea name="descr" rows="4" maxlength="3000">' + esc(g ? g.descr : "") + '</textarea></label></div><p>Название, город, адрес и часы работы подставятся сами с вкладки «Данные».</p><div id="shots" class="shots"></div><p id="perr" class="debt" role="alert"></p>' +
         '<label class="cab-btn ghost">+ Фото<input id="pick" type="file" accept="image/*" multiple hidden></label> <button class="cab-btn">' + (g ? "Сохранить" : "Выставить") + '</button> <button type="button" class="cab-btn ghost" id="cancel">Отмена</button></form></div>';
       window.scrollTo(0, 0);
       function shots() {
@@ -511,9 +517,9 @@
   }
 
   /* ---------- Журнал: только руководитель и только на своём сервере ---------- */
-  var KINDS = { client: "Клиент", master: "Мастер", expense: "Расход", order: "Заказ-наряд", item: "Товар", shop: "Название сервиса", user: "Вход сотрудника", import: "Перенос копии" };
+  var KINDS = { client: "Клиент", master: "Мастер", expense: "Расход", order: "Заказ-наряд", item: "Товар", shop: "Данные автосервиса", user: "Вход сотрудника", import: "Перенос копии" };
   var FIELDS = { goods: "Название", price: "Цена", descr: "Описание", photos: "Фото, шт.", name: "Имя", phone: "Телефон", note: "Заметка", cars: "Авто", percent: "% от работ", date: "Дата", title: "На что", amount: "Сумма", client: "Клиент", car: "Авто", master: "Мастер", status: "Статус",
-    lines: "Строка", payments: "Платёж", shop: "Название", login: "Логин", clients: "Клиентов", orders: "Заказ-нарядов", masters: "Мастеров", expenses: "Расходов" };
+    lines: "Строка", payments: "Платёж", shop: "Название", city: "Город", address: "Адрес", hours: "Часы работы", about: "О сервисе", login: "Логин", clients: "Клиентов", orders: "Заказ-нарядов", masters: "Мастеров", expenses: "Расходов" };
   function roleName(role, master) { return role === "owner" ? "Руководитель" : role === "viewer" ? "Наблюдатель" : "Мастер: " + master; }
   function exact(n) { return Number(n).toLocaleString("ru-RU", { maximumFractionDigits: 10 }); } // money() округляет, а в журнале важна каждая цифра
   function show(v) {
@@ -563,10 +569,18 @@
 
   /* ---------- Данные ---------- */
   function viewData() {
-    $("view").innerHTML = '<div class="cab-card"><h2>Название сервиса (для печати)</h2><div class="cab-form"><label><input id="shop" value="' + esc(db.shop) + '" placeholder="Автосервис «…»"></label></div></div>' +
+    $("view").innerHTML = (me ? infoHtml() : '<div class="cab-card"><h2>Название сервиса (для печати)</h2><div class="cab-form"><label><input id="shop" value="' + esc(db.shop) + '" placeholder="Автосервис «…»"></label></div></div>') +
       '<div class="cab-card"><h2>Резервная копия</h2><p>' + (me ? "Данные хранятся на сервере. Загрузить копию из браузера можно, пока база пустая." : "Данные живут только в этом браузере. Если очистить браузер, они пропадут, поэтому регулярно скачивайте копию.") + '</p>' +
       '<button class="cab-btn" id="exp">Скачать JSON</button> <label class="cab-btn ghost" style="display:inline-block">Загрузить из файла<input id="imp" type="file" accept=".json" hidden></label></div>' + (me ? staffHtml() : "");
-    if (me) { bindStaff(); $("shop").onchange = function () { send("POST", "shop", { shop: this.value }, function () {}); }; }
+    if (me) {
+      bindStaff();
+      $("sf").onsubmit = function (e) {
+        e.preventDefault();
+        var f = e.target.elements, x = {};
+        ["city", "address", "phone", "hours", "about"].forEach(function (k) { x[k] = f[k].value; });
+        send("POST", "shop", { shop: f.shop.value, info: x }, function () { render(); alert("Сохранено."); });
+      };
+    }
     else $("shop").oninput = function () { db.shop = this.value; save(); };
     $("exp").onclick = function () {
       var a = document.createElement("a");
@@ -587,6 +601,13 @@
       r.readAsText(e.target.files[0]);
       e.target.value = ""; // тот же файл можно выбрать ещё раз
     };
+  }
+  function infoHtml() {
+    function field(label, name, value, max, more) { return "<label>" + label + '<input name="' + name + '" maxlength="' + max + '" value="' + esc(value) + '"' + (more || "") + "></label>"; }
+    var i = db.info;
+    return '<div class="cab-card"><h2>Об автосервисе</h2><p>Эти данные видны в карточках ваших товаров в барахолке. Название печатается и в заказ-наряде.</p><form id="sf"><div class="cab-form">' +
+      field("Название", "shop", db.shop, 500) + field("Город", "city", i.city, 100) + field("Адрес", "address", i.address, 300) + field("Телефон", "phone", i.phone, 60, ' type="tel"') + field("Часы работы", "hours", i.hours, 200, ' placeholder="Пн–Сб 9:00–19:00"') +
+      '</div><div class="cab-form"><label>О сервисе<textarea name="about" rows="3" maxlength="2000">' + esc(i.about) + '</textarea></label></div><button class="cab-btn">Сохранить</button></form></div>';
   }
   function staffHtml() {
     var rows = users.map(function (u) {

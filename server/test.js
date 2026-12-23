@@ -24,7 +24,7 @@ async function login(name, pass = PASS) {
 }
 // удалённое авто (carId "gone"), авто текстом, копейки, пустой мастер — всё это есть в старых копиях
 const fixture = () => ({
-  seq: 7, shop: "Тест", clients: [
+  seq: 7, shop: "Тест", info: { city: "Алматы", address: "Абая, 1", phone: "+7 727", hours: "9–19", about: "Ходовая" }, clients: [
     { id: "c1", name: "Клиент <1>", phone: "1", note: "", cars: [{ id: "a1", plate: "001AAA", model: "Cobalt", vin: "X" }] },
     { id: "c2", name: "Клиент 2", phone: "", note: "", cars: [] }],
   masters: [{ id: "m1", name: "Мастер 1", phone: "", percent: 40.5 }, { id: "m2", name: "Мастер 2", phone: "", percent: 0 }],
@@ -285,6 +285,14 @@ test("барахолка: чужие товары видны, но меняет 
   const seen = (await call(other, "GET", "market")).body;
   assert.deepEqual(seen.map((g) => [g.title, g.price, g.shop, g.mine, g.photos.length]), [["Подъёмник", 1500.5, "Тест", false, 2]]);
   const [p1, p2] = seen[0].photos;
+  // данные продавца идут в карточку и обновляются в уже выставленных товарах; лишних полей не хранится
+  assert.deepEqual(seen[0].info, fixture().info);
+  assert.equal((await call(owner, "POST", "shop", { shop: "Тест", info: { city: "Астана", role: "admin" } })).status, 200);
+  assert.deepEqual((await call(other, "GET", "market")).body[0].info, { city: "Астана", address: "", phone: "", hours: "", about: "" });
+  assert.equal((await call(other, "GET", "state")).body.db.info.city, "");
+  const edit = (await call(owner, "GET", "log")).body[0];
+  assert.deepEqual([edit.kind, edit.before.city, edit.after.city], ["shop", "Алматы", "Астана"]);
+  assert.equal((await call(owner, "POST", "shop", { shop: "Тест", info: { city: "я".repeat(101) } })).status, 400);
   const r = await photo(other, p1);
   assert.deepEqual([r.status, r.headers.get("content-type"), (await r.arrayBuffer()).byteLength], [200, "image/jpeg", 4]);
   // чужой товар не изменить и не снять; тот же id в другом сервисе — это другой товар, чужое фото к нему не привязать

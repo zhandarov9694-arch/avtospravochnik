@@ -29,6 +29,8 @@ function date(v) {
   if (typeof v !== "string" || !/^\d{4}-\d\d-\d\d$/.test(v) || isNaN(new Date(v)) || new Date(v).toISOString().slice(0, 10) !== v) throw fail(400, "Неверная дата.");
   return v;
 }
+const INFO = { city: 100, address: 300, phone: 60, hours: 200, about: 2000 }; // об автосервисе: поле → длина
+const info = (x) => Object.fromEntries(Object.entries(INFO).map(([k, max]) => [k, str((x || {})[k], max)]));
 function list(v) { if (!Array.isArray(v) || v.length > 100000) throw fail(400, "Неверный список."); return v; }
 function version(v) { if (!Number.isInteger(v) || v < 1) throw fail(400, "Неверная версия записи."); return v; }
 
@@ -62,7 +64,7 @@ async function savePhoto(p, files) {
 
 /* ---------- Чтение: та же структура, что кабинет хранит в браузере ---------- */
 const STATE = `SELECT json_build_object(
-  'seq', (SELECT seq FROM shops), 'shop', (SELECT name FROM shops),
+  'seq', (SELECT seq FROM shops), 'shop', (SELECT name FROM shops), 'info', (SELECT info FROM shops),
   'clients', (SELECT coalesce(json_agg(json_build_object('id', c.id, 'name', c.name, 'phone', c.phone, 'note', c.note, 'version', c.version,
       'cars', (SELECT coalesce(json_agg(json_build_object('id', a.id, 'plate', a.plate, 'model', a.model, 'vin', a.vin) ORDER BY a.pos), '[]') FROM cars a WHERE a.client_id = c.id)
     ) ORDER BY c.pos), '[]') FROM clients c WHERE $1 OR EXISTS (SELECT 1 FROM orders o WHERE o.client_id = c.id AND o.master_id = $2)),
@@ -175,7 +177,7 @@ const save = {
     await upsert(q, "items", x, { title: must(x.title, "название"), descr: str(x.descr, 3000), price: num(x.price), phone: must(x.phone, "телефон"), photos });
     if (old) files.drop.push(...old.photos.filter((p) => !photos.includes(p)));
   },
-  async shop(q, x) { await q.query("UPDATE shops SET name = $1", [str(x.shop)]); },
+  async shop(q, x) { await q.query("UPDATE shops SET name = $1, info = $2", [str(x.shop), info(x.info)]); },
   async user(q, x, me) {
     if (x.role !== "master" && x.role !== "viewer") throw fail(400, "Неверная роль.");
     await setUser(q, { login: x.login, pass: x.pass, role: x.role, shopId: me.shop_id, masterId: x.role === "master" ? id(x.masterId) : null });
@@ -198,7 +200,7 @@ const save = {
       await writePays(q, o.id, o.payments);
     }
     for (const x of list(d.expenses)) await save.expense(q, { ...x, version: null });
-    await q.query("UPDATE shops SET seq = $1, name = $2", [seq, str(d.shop)]);
+    await q.query("UPDATE shops SET seq = $1, name = $2, info = $3", [seq, str(d.shop), info(d.info)]);
   },
 };
 const TABLES = { client: "clients", master: "masters", expense: "expenses", order: "orders", item: "items" };
@@ -225,7 +227,7 @@ const SNAP = {
     'payments', (SELECT coalesce(json_agg(json_build_object('date', date, 'amount', amount) ORDER BY pos), '[]') FROM payments WHERE order_id = o.id)) AS x
     FROM orders o JOIN clients c ON c.id = o.client_id LEFT JOIN cars a ON a.client_id = o.client_id AND a.id = o.car_id LEFT JOIN masters m ON m.id = o.master_id WHERE o.id = $1`,
   item: "SELECT json_build_object('goods', title, 'price', price, 'phone', phone, 'descr', descr, 'photos', cardinality(photos)) AS x FROM items WHERE id = $1",
-  shop: "SELECT json_build_object('shop', name) AS x FROM shops WHERE $1::text IS NOT NULL",
+  shop: "SELECT jsonb_build_object('shop', name) || info AS x FROM shops WHERE $1::text IS NOT NULL",
   user: "SELECT json_build_object('login', u.login, 'role', u.role, 'master', coalesce(m.name, '')) AS x FROM users u LEFT JOIN masters m ON m.id = u.master_id WHERE u.id::text = $1",
 };
 async function snap(q, kind, key) { return SNAP[kind] ? ((await q.query(SNAP[kind], [key])).rows[0] || { x: null }).x : null; }

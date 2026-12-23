@@ -8,6 +8,8 @@ CREATE TABLE IF NOT EXISTS shops (
   -- кому в сервисе видна барахолка: никому, руководителю, ему и мастерам, всем
   market text NOT NULL DEFAULT 'owner' CHECK (market IN ('none', 'owner', 'master', 'all'))
 );
+-- об автосервисе: показывается всем в карточках его товаров; поля — INFO в index.js
+ALTER TABLE shops ADD COLUMN IF NOT EXISTS info jsonb NOT NULL DEFAULT '{"city": "", "address": "", "phone": "", "hours": "", "about": ""}';
 
 CREATE TABLE IF NOT EXISTS clients (
   shop_id int NOT NULL DEFAULT current_setting('app.shop')::int REFERENCES shops,
@@ -156,6 +158,6 @@ GRANT SELECT, INSERT ON audit TO sto_cabinet; -- журнал только до�
 -- Единственное место, где сервис видит чужое: представление читает таблицы в обход правил выше, поэтому
 -- сюда — только то, что продавец сам показывает другим. Кому из сотрудников его отдавать, решает index.js.
 CREATE OR REPLACE VIEW market AS
-  SELECT i.shop_id, i.id, i.title, i.descr, i.price::float8 AS price, i.phone, i.photos, i.created, i.version, s.name AS shop
+  SELECT i.shop_id, i.id, i.title, i.descr, i.price::float8 AS price, i.phone, i.photos, i.created, i.version, s.name AS shop, s.info
   FROM items i JOIN shops s ON s.id = i.shop_id WHERE NOT s.closed AND s.market <> 'none';
 GRANT SELECT ON market TO sto_cabinet;
