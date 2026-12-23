@@ -76,8 +76,7 @@
   function local() { db = load(); render(); }
   function start() {
     document.querySelector(".footer").textContent = "Кабинет · данные хранятся на сервере · вход: " + me.login;
-    if (me.role === "viewer") return viewerCard();
-    tab = me.role === "owner" ? "home" : "orders"; render();
+    tab = { owner: "home", master: "orders", viewer: "market", admin: "shops" }[me.role]; render();
   }
   function logout() { api("POST", "logout", {}).then(boot, function () { alert("Нет связи с сервером, вы ещё не вышли."); }); }
   function viewerCard() { // наблюдателю кабинет закрыт, доступен только справочник
@@ -139,15 +138,19 @@
   }
 
   function render() {
-    if (me && me.role === "admin") return viewAdmin();
     var tabs = [["home", "Обзор"], ["orders", "Заказ-наряды"], ["clients", "Клиенты"], ["masters", "Мастера"], ["expenses", "Расходы"], ["reports", "Отчёты"], ["data", "Данные"]];
-    if (me) tabs = me.role === "owner" ? tabs.concat([["log", "Журнал"]]) : [tabs[1]];
+    if (me) {
+      tabs = { owner: tabs.concat([["log", "Журнал"]]), master: [tabs[1]], viewer: [], admin: [["shops", "Автосервисы"]] }[me.role];
+      if (me.market) tabs.splice(me.role === "owner" ? 2 : 1, 0, ["market", "Барахолка"]);
+      if (!tabs.length) return viewerCard();
+      if (!tabs.some(function (t) { return t[0] === tab; })) tab = tabs[0][0]; // вкладку могли закрыть, пока кабинет открыт
+    }
     app.innerHTML = '<div class="tabs">' + tabs.map(function (t) {
       return '<button data-tab="' + t[0] + '"' + (t[0] === tab ? ' class="on"' : "") + ">" + t[1] + "</button>";
     }).join("") + (me ? '<button id="out">Выйти</button>' : "") + '</div><div id="view"></div>';
     if (me) $("out").onclick = logout;
     app.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; openClient = editOrder = filt.log = null; refresh(); }; });
-    ({ home: viewHome, orders: viewOrders, clients: viewClients, masters: viewMasters, expenses: viewExpenses, reports: viewReports, data: viewData, log: viewLog })[tab]();
+    ({ home: viewHome, orders: viewOrders, clients: viewClients, masters: viewMasters, expenses: viewExpenses, reports: viewReports, data: viewData, log: viewLog, market: viewMarket, shops: viewAdmin })[tab]();
     labelCells();
   }
   function goOrder(id) { tab = "orders"; editOrder = id; render(); window.scrollTo(0, 0); }
@@ -155,18 +158,19 @@
   /* ---------- Администратор сервера: автосервисы ---------- */
   function viewAdmin() {
     var pass = '<label>Пароль, от 10 символов<input name="pass" type="password" autocomplete="new-password" minlength="10" required></label>';
-    app.innerHTML = '<div class="tabs"><button class="on">Автосервисы</button><button id="out">Выйти</button></div><div id="view">' +
-      '<div class="cab-card"><h2>Автосервисы</h2>' + table(["Название", "Руководитель", ">Сотрудников", "Доступ", ""], shops.map(function (s) {
-        return "<tr><td>" + esc(s.name || "Без названия") + "</td><td>" + esc(s.owner) + "</td><td class='n'>" + s.staff + "</td><td>" + (s.closed ? "Закрыт" : "Открыт") +
+    var levels = [["none", "Никому"], ["owner", "Руководителю"], ["master", "Руководителю и мастерам"], ["all", "Всем сотрудникам"]];
+    $("view").innerHTML =
+      '<div class="cab-card"><h2>Автосервисы</h2>' + table(["Название", "Руководитель", ">Сотрудников", "Кому видна барахолка", "Доступ", ""], shops.map(function (s) {
+        return "<tr><td>" + esc(s.name || "Без названия") + "</td><td>" + esc(s.owner) + "</td><td class='n'>" + s.staff + "</td><td><select class='cab-sel' data-id='" + s.id + "' aria-label='Кому видна барахолка'>" +
+          levels.map(function (l) { return "<option value='" + l[0] + "'" + (s.market === l[0] ? " selected" : "") + ">" + l[1] + "</option>"; }).join("") + "</select></td><td>" + (s.closed ? "Закрыт" : "Открыт") +
           "</td><td><button class='cab-btn ghost sm' data-id='" + s.id + "'>" + (s.closed ? "Открыть доступ" : "Закрыть доступ") + "</button></td></tr>";
       }).join(""), "Пока нет ни одного") + "</div>" +
       '<div class="cab-card"><h2>Новый автосервис</h2><form id="f" class="cab-form"><label>Название<input name="name" required></label><label>Логин руководителя<input name="login" autocomplete="off" autocapitalize="none" required></label>' + pass +
       '</form><button class="cab-btn" form="f">Создать</button></div>' +
       (shops.length ? '<div class="cab-card"><h2>Новый пароль руководителю</h2><p>Если руководитель забыл пароль. Его открытые входы закроются.</p><form id="pf" class="cab-form"><label>Автосервис<select name="shop">' + shops.map(function (s) {
         return '<option value="' + s.id + '">' + esc((s.name || "Без названия") + " (" + s.owner + ")") + "</option>";
-      }).join("") + "</select></label>" + pass + '</form><button class="cab-btn" form="pf">Сменить пароль</button></div>' : "") + "</div>";
-    labelCells();
-    $("out").onclick = logout;
+      }).join("") + "</select></label>" + pass + '</form><button class="cab-btn" form="pf">Сменить пароль</button></div>' : "");
+    $("view").querySelectorAll("select[data-id]").forEach(function (s) { s.onchange = function () { send("POST", "market", { id: +s.dataset.id, level: s.value }, render); }; });
     on("button[data-id]", function (id) {
       var s = shops.filter(function (x) { return x.id === +id; })[0];
       if (s.closed || confirm("Закрыть доступ всем сотрудникам «" + s.name + "»? Данные останутся.")) send("POST", "access", { id: s.id, closed: !s.closed }, render);
@@ -181,6 +185,91 @@
       var f = e.target.elements;
       send("POST", "ownerpass", { id: +f.shop.value, pass: f.pass.value }, function () { render(); alert("Пароль сменён."); });
     };
+  }
+
+  /* ---------- Барахолка: общая для всех автосервисов, только на своём сервере ---------- */
+  function shrink(file) { // уменьшаем до отправки; заодно из фото пропадают место съёмки и прочие метки
+    return new Promise(function (ok, no) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+        var x = c.getContext("2d");
+        x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        ok(c.toDataURL("image/jpeg", .8).split(",")[1]);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); no(); };
+      img.src = url;
+    });
+  }
+  function photoSrc(p) { return p.length === 36 ? "api/photo/" + p : "data:image/jpeg;base64," + p; }
+  function viewMarket() {
+    var goods = [], owner = me.role === "owner";
+    $("view").innerHTML = (owner ? '<div id="iform"><p><button class="cab-btn" id="newi">+ Выставить товар</button></p></div>' : "") +
+      '<div class="cab-card"><h2>Барахолка</h2><p>Товары всех автосервисов. О покупке договаривайтесь с продавцом по телефону.</p><div class="cab-form"><label>Поиск<input id="gq" type="search"></label></div><div id="goods">Загружаю…</div></div>';
+    if (owner) $("newi").onclick = function () { itemForm(null); };
+    $("gq").oninput = draw;
+    var box = $("goods");
+    api("GET", "market").then(function (r) {
+      if (!box.isConnected) return; // уже ушли на другую вкладку
+      if (r.status === 401) return loginForm();
+      if (r.status !== 200) return fail(r.body.error);
+      goods = r.body; draw();
+    }, function () { fail(); });
+    function fail(text) {
+      if (!box.isConnected) return;
+      box.innerHTML = "<p>" + esc(text || "Товары не загрузились.") + '</p><button class="cab-btn ghost" id="again">Попробовать ещё раз</button>'; $("again").onclick = viewMarket;
+    }
+    function draw() {
+      var q = $("gq").value.toLowerCase();
+      var list = goods.filter(function (g) { return (g.title + " " + g.descr + " " + g.shop).toLowerCase().indexOf(q) >= 0; });
+      box.innerHTML = list.length ? '<div class="goods">' + list.map(function (g) {
+        var i = goods.indexOf(g);
+        return '<article class="good">' + (g.photos.length ? '<div class="pics">' + g.photos.map(function (p, n) {
+          return '<a href="' + photoSrc(p) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + photoSrc(p) + '" alt="' + esc(g.title) + ", фото " + (n + 1) + " из " + g.photos.length + '"></a>';
+        }).join("") + "</div>" : '<div class="pics none">Без фото</div>') +
+          "<h3>" + esc(g.title) + '</h3><div class="price">' + (g.price ? money(g.price) : "Договорная") + "</div>" + (g.descr ? '<p class="descr">' + esc(g.descr) + "</p>" : "") +
+          "<p>" + esc(g.shop || "Автосервис") + '<br><a href="tel:' + g.phone.replace(/[^\d+]/g, "") + '">' + esc(g.phone) + "</a><br><small>" + new Date(g.created).toLocaleDateString("ru-RU") + "</small></p>" +
+          (g.mine && owner ? '<button class="cab-btn ghost sm" data-edit="' + i + '">Изменить</button> ' : "") + (g.mine && owner || me.role === "admin" ? '<button class="cab-btn ghost sm" data-rm="' + i + '">Снять с продажи</button>' : "") + "</article>";
+      }).join("") + "</div>" : "<p>" + (goods.length ? "Ничего не найдено" : "Пока никто ничего не продаёт") + "</p>";
+      box.querySelectorAll("[data-edit]").forEach(function (b) { b.onclick = function () { itemForm(goods[b.dataset.edit]); }; });
+      box.querySelectorAll("[data-rm]").forEach(function (b) {
+        b.onclick = function () {
+          var g = goods[b.dataset.rm];
+          if (!confirm("Снять с продажи «" + g.title + "»? Товар и фото удалятся.")) return;
+          if (me.role === "admin") send("POST", "unlist", { shopId: g.shop_id, id: g.id, version: g.version }, render); else drop("item", g, render);
+        };
+      });
+    }
+    function itemForm(g) {
+      var newId = uid(), photos = g ? g.photos.slice() : [], last = goods.filter(function (x) { return x.mine; })[0];
+      $("iform").innerHTML = '<div class="cab-card"><h2>' + (g ? "Изменить товар" : "Новый товар") + '</h2><form id="f"><div class="cab-form"><label>Название<input name="title" maxlength="200" required value="' + esc(g ? g.title : "") + '"></label>' +
+        '<label>Цена, ₸ (0 — договорная)<input name="price" type="number" min="0" step="any" required value="' + (g ? g.price : "") + '"></label><label>Телефон для связи<input name="phone" type="tel" maxlength="60" required value="' + esc(g ? g.phone : last ? last.phone : "") + '"></label></div>' +
+        '<div class="cab-form"><label>Описание<textarea name="descr" rows="4" maxlength="3000">' + esc(g ? g.descr : "") + '</textarea></label></div><div id="shots" class="shots"></div><p id="perr" class="debt" role="alert"></p>' +
+        '<label class="cab-btn ghost">+ Фото<input id="pick" type="file" accept="image/*" multiple hidden></label> <button class="cab-btn">' + (g ? "Сохранить" : "Выставить") + '</button> <button type="button" class="cab-btn ghost" id="cancel">Отмена</button></form></div>';
+      window.scrollTo(0, 0);
+      function shots() {
+        $("shots").innerHTML = photos.map(function (p, i) { return '<div><img src="' + photoSrc(p) + '" alt="Фото ' + (i + 1) + '"><button type="button" class="cab-btn ghost sm" data-i="' + i + '" aria-label="Убрать фото ' + (i + 1) + '">✕</button></div>'; }).join("");
+        $("shots").querySelectorAll("button").forEach(function (b) { b.onclick = function () { photos.splice(+b.dataset.i, 1); shots(); }; });
+      }
+      shots();
+      $("pick").onchange = function (e) {
+        var form = $("f"), files = Array.prototype.slice.call(e.target.files), room = 8 - photos.length, bad = files.length > room ? "Можно не больше 8 фото, лишние не добавлены." : "";
+        e.target.value = "";
+        form.classList.add("busy"); // пока фото готовятся, форму не отправить без них
+        files.slice(0, Math.max(0, room)).reduce(function (p, file) {
+          return p.then(function () { return shrink(file); }).then(function (b) { photos.push(b); }, function () { bad = "Файл «" + file.name + "» не открылся. Подойдёт JPEG или PNG."; });
+        }, Promise.resolve()).then(function () { form.classList.remove("busy"); if (form.isConnected) { $("perr").textContent = bad; shots(); } });
+      };
+      $("cancel").onclick = viewMarket;
+      $("f").onsubmit = function (e) {
+        e.preventDefault();
+        var f = e.target.elements;
+        if (e.target.classList.contains("busy")) return;
+        send("POST", "item", { id: g ? g.id : newId, version: g ? g.version : undefined, title: f.title.value, price: +f.price.value, phone: f.phone.value, descr: f.descr.value, photos: photos }, render);
+      };
+    }
   }
 
   /* ---------- Обзор ---------- */
@@ -422,8 +511,8 @@
   }
 
   /* ---------- Журнал: только руководитель и только на своём сервере ---------- */
-  var KINDS = { client: "Клиент", master: "Мастер", expense: "Расход", order: "Заказ-наряд", shop: "Название сервиса", user: "Вход сотрудника", import: "Перенос копии" };
-  var FIELDS = { name: "Имя", phone: "Телефон", note: "Заметка", cars: "Авто", percent: "% от работ", date: "Дата", title: "На что", amount: "Сумма", client: "Клиент", car: "Авто", master: "Мастер", status: "Статус",
+  var KINDS = { client: "Клиент", master: "Мастер", expense: "Расход", order: "Заказ-наряд", item: "Товар", shop: "Название сервиса", user: "Вход сотрудника", import: "Перенос копии" };
+  var FIELDS = { goods: "Название", price: "Цена", descr: "Описание", photos: "Фото, шт.", name: "Имя", phone: "Телефон", note: "Заметка", cars: "Авто", percent: "% от работ", date: "Дата", title: "На что", amount: "Сумма", client: "Клиент", car: "Авто", master: "Мастер", status: "Статус",
     lines: "Строка", payments: "Платёж", shop: "Название", login: "Логин", clients: "Клиентов", orders: "Заказ-нарядов", masters: "Мастеров", expenses: "Расходов" };
   function roleName(role, master) { return role === "owner" ? "Руководитель" : role === "viewer" ? "Наблюдатель" : "Мастер: " + master; }
   function exact(n) { return Number(n).toLocaleString("ru-RU", { maximumFractionDigits: 10 }); } // money() округляет, а в журнале важна каждая цифра
@@ -460,7 +549,7 @@
         if (r.status !== 200) return fail();
         items = items.concat(r.body);
         box.innerHTML = table(["Когда", "Кто", "Что", "Изменения"], items.map(function (x) {
-          var d = x.after || x.before || {}, name = x.kind === "order" ? "№" + d.num : x.kind === "shop" || x.kind === "import" ? "" : d.name || d.title || d.login || "";
+          var d = x.after || x.before || {}, name = x.kind === "order" ? "№" + d.num : x.kind === "shop" || x.kind === "import" ? "" : d.goods || d.name || d.title || d.login || "";
           return "<tr><td>" + new Date(x.at).toLocaleString("ru-RU", { dateStyle: "short", timeStyle: "short" }) + "</td><td>" + esc(x.login) + "</td><td>" + KINDS[x.kind] + " " + esc(name) +
             (x.after ? x.before || x.kind === "import" ? "" : ": добавлено" : ": удалено") + '</td><td class="log">' + changes(x).map(function (t) { return "<div>" + t + "</div>"; }).join("") + "</td></tr>";
         }).join(""), "Изменений пока нет") + (r.body.length === 50 ? '<p><button class="cab-btn ghost" id="more">Показать ещё</button></p>' : "");

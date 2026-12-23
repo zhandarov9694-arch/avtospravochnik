@@ -3,3 +3,4 @@ node_modules/
 backups/
 *.dump
 .DS_Store
+server/photos/

@@ -1,5 +1,6 @@
 // Сервер кабинета: API к Postgres и файлы сайта с одного адреса (поэтому cookie, без CORS).
 "use strict";
+const { randomUUID } = require("node:crypto");
 const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
@@ -7,6 +8,8 @@ const { Pool } = require("pg");
 const { addShop, checkPassword, hashPassword, hashToken, newToken, setUser, tx } = require("./auth");
 
 const ROOT = process.env.SITE_ROOT || path.join(__dirname, "..");
+const PHOTOS = process.env.PHOTOS || path.join(__dirname, "photos"); // фото барахолки: обычная папка, доступ проверяет api()
+const PHOTO = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, PHOTO_MAX = 1.5e6, PER_ITEM = 8, PER_SHOP = 200;
 const DAYS = 14; // срок входа
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png" };
 
@@ -38,6 +41,25 @@ const tenant = (pool, me, fn) => tx(pool, async (q) => {
   return fn(q);
 });
 
+/* ---------- Барахолка ---------- */
+const SEES = { none: [], owner: ["owner"], master: ["owner", "master"], all: ["owner", "master", "viewer"] };
+const seesMarket = (me) => me.role === "admin" || SEES[me.market].includes(me.role);
+// shortcut: последние 500 товаров одним списком, поиск в браузере; станет больше — искать и листать на сервере
+const MARKET = "SELECT *, shop_id = $1 AS mine FROM market ORDER BY created DESC, id LIMIT 500";
+const photoPath = (name) => path.join(PHOTOS, name + ".jpg");
+async function dropPhotos(names) {
+  for (const n of names) await fs.promises.unlink(photoPath(n)).catch((e) => { if (e.code !== "ENOENT") console.error("Фото не удалено:", n, e.code); });
+}
+// files: новые файлы удаляем, если запись не прошла, старые — только когда прошла
+async function savePhoto(p, files) {
+  const b = Buffer.from(p, "base64");
+  if (b.length > PHOTO_MAX || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff) throw fail(400, "Фото не подходит: нужен JPEG до 1,5 МБ.");
+  const name = randomUUID();
+  files.add.push(name);
+  await fs.promises.writeFile(photoPath(name), b, { flag: "wx" });
+  return name;
+}
+
 /* ---------- Чтение: та же структура, что кабинет хранит в браузере ---------- */
 const STATE = `SELECT json_build_object(
   'seq', (SELECT seq FROM shops), 'shop', (SELECT name FROM shops),
@@ -56,11 +78,11 @@ const STATE = `SELECT json_build_object(
 // shortcut: после каждой записи отдаём всё состояние; когда нарядов станет больше ~10 тысяч, отдавать по периодам
 async function state(q, me) {
   const r = (await q.query(STATE, [me.role === "owner", me.master_id])).rows[0];
-  return { me: { login: me.login, role: me.role }, db: r.db, users: r.users };
+  return { me: { login: me.login, role: me.role, market: seesMarket(me) }, db: r.db, users: r.users };
 }
 
 /* ---------- Администратор сервера: автосервисы и их руководители, но не данные клиентов ---------- */
-const SHOPS = `SELECT id, name, closed, (SELECT string_agg(login, ', ') FROM users WHERE shop_id = h.id AND role = 'owner') AS owner,
+const SHOPS = `SELECT id, name, closed, market, (SELECT string_agg(login, ', ') FROM users WHERE shop_id = h.id AND role = 'owner') AS owner,
   (SELECT count(*)::int FROM users WHERE shop_id = h.id AND role <> 'owner') AS staff FROM shops h ORDER BY id`;
 const admin = {
   async newshop(pool, x) { await addShop(pool, must(x.name, "название"), x.login, x.pass); },
@@ -72,6 +94,21 @@ const admin = {
     const d = { login: u.login, role: "owner", master: "" };
     await q.query("INSERT INTO audit (shop_id, login, kind, key, before, after) VALUES ($1, $2, 'user', $3, $4, $4)", [u.shop_id, me.login, String(u.id), d]);
   }),
+  async market(pool, x) {
+    if (!Object.hasOwn(SEES, x.level)) throw fail(400, "Неверные данные.");
+    if (!(await pool.query("UPDATE shops SET market = $2 WHERE id = $1", [version(x.id), x.level])).rowCount) throw fail(404, "Нет такого автосервиса.");
+  },
+  // снять чужой товар; запись попадает в журнал его сервиса
+  async unlist(pool, x, me) {
+    const files = { add: [], drop: [] };
+    await tenant(pool, { shop_id: version(x.shopId) }, async (q) => {
+      const was = await snap(q, "item", id(x.id));
+      if (!was) throw fail(404, "Этот товар уже снят.");
+      await remove(q, "item", x.id, x.version, files);
+      await record(q, me, "item", x.id, was, null);
+    });
+    await dropPhotos(files.drop);
+  },
   async access(pool, x) {
     if (typeof x.closed !== "boolean") throw fail(400, "Неверные данные.");
     if (!(await pool.query("UPDATE shops SET closed = $2 WHERE id = $1", [version(x.id), x.closed])).rowCount) throw fail(404, "Нет такого автосервиса.");
@@ -123,6 +160,21 @@ const save = {
     await q.query("DELETE FROM order_lines WHERE order_id = $1", [x.id]);
     await writeLines(q, x.id, x.lines);
   },
+  async item(q, x, me, files) {
+    if (me.market === "none") throw fail(403, "Барахолка вашему автосервису закрыта.");
+    const old = (await q.query("SELECT photos FROM items WHERE id = $1 FOR UPDATE", [id(x.id)])).rows[0];
+    if (x.version == null && (await q.query("SELECT count(*)::int AS n FROM items")).rows[0].n >= PER_SHOP) throw fail(409, "Можно выставить не больше " + PER_SHOP + " товаров.");
+    if (list(x.photos).length > PER_ITEM) throw fail(400, "Не больше " + PER_ITEM + " фото.");
+    const photos = [];
+    for (const p of x.photos) {
+      if (typeof p !== "string") throw fail(400, "Неверное фото.");
+      if (!PHOTO.test(p)) photos.push(await savePhoto(p, files));
+      else if (old && old.photos.includes(p) && !photos.includes(p)) photos.push(p);
+      else throw fail(400, "Неверное фото.");
+    }
+    await upsert(q, "items", x, { title: must(x.title, "название"), descr: str(x.descr, 3000), price: num(x.price), phone: must(x.phone, "телефон"), photos });
+    if (old) files.drop.push(...old.photos.filter((p) => !photos.includes(p)));
+  },
   async shop(q, x) { await q.query("UPDATE shops SET name = $1", [str(x.shop)]); },
   async user(q, x, me) {
     if (x.role !== "master" && x.role !== "viewer") throw fail(400, "Неверная роль.");
@@ -149,13 +201,14 @@ const save = {
     await q.query("UPDATE shops SET seq = $1, name = $2", [seq, str(d.shop)]);
   },
 };
-const TABLES = { client: "clients", master: "masters", expense: "expenses", order: "orders" };
-async function remove(q, kind, key, ver) {
+const TABLES = { client: "clients", master: "masters", expense: "expenses", order: "orders", item: "items" };
+async function remove(q, kind, key, ver, files) {
   if (kind === "user") { // себя не удалить, иначе можно остаться без руководителя
     if (!(await q.query("DELETE FROM users WHERE id = $1 AND role <> 'owner'", [+key])).rowCount) throw fail(409, "Этот вход удалить нельзя.");
     return;
   }
   if (!TABLES[kind]) throw fail(404, "Нет такого адреса.");
+  if (kind === "item") files.drop.push(...((await q.query("SELECT photos FROM items WHERE id = $1", [id(key)])).rows[0] || { photos: [] }).photos);
   if (!(await q.query(`DELETE FROM ${TABLES[kind]} WHERE id = $1 AND version = $2`, [id(key), version(+ver)])).rowCount) throw fail(409, STALE);
 }
 
@@ -171,6 +224,7 @@ const SNAP = {
     'lines', (SELECT coalesce(json_agg(json_build_object('type', type, 'name', name, 'qty', qty, 'price', price) ORDER BY pos), '[]') FROM order_lines WHERE order_id = o.id),
     'payments', (SELECT coalesce(json_agg(json_build_object('date', date, 'amount', amount) ORDER BY pos), '[]') FROM payments WHERE order_id = o.id)) AS x
     FROM orders o JOIN clients c ON c.id = o.client_id LEFT JOIN cars a ON a.client_id = o.client_id AND a.id = o.car_id LEFT JOIN masters m ON m.id = o.master_id WHERE o.id = $1`,
+  item: "SELECT json_build_object('goods', title, 'price', price, 'phone', phone, 'descr', descr, 'photos', cardinality(photos)) AS x FROM items WHERE id = $1",
   shop: "SELECT json_build_object('shop', name) AS x FROM shops WHERE $1::text IS NOT NULL",
   user: "SELECT json_build_object('login', u.login, 'role', u.role, 'master', coalesce(m.name, '')) AS x FROM users u LEFT JOIN masters m ON m.id = u.master_id WHERE u.id::text = $1",
 };
@@ -198,6 +252,7 @@ function send(res, status, data, headers) {
 const cookie = (token, age) => ({ "Set-Cookie": `sid=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${age}` });
 
 function createApp(pool) {
+  fs.mkdirSync(PHOTOS, { recursive: true });
   const tries = new Map(); // адрес или вход → { n, until }: 10 неверных паролей за 15 минут
   const dummy = hashPassword("нет такого пользователя");
 
@@ -209,7 +264,7 @@ function createApp(pool) {
     t.n++; tries.set(key, t);
   }
   const stateOf = async (me) => me.role === "admin"
-    ? { me: { login: me.login, role: me.role }, shops: (await pool.query(SHOPS)).rows }
+    ? { me: { login: me.login, role: me.role, market: true }, shops: (await pool.query(SHOPS)).rows }
     : tenant(pool, me, (q) => state(q, me));
 
   async function login(req, res) {
@@ -217,7 +272,7 @@ function createApp(pool) {
     const ip = (req.headers["x-forwarded-for"] || req.socket.remoteAddress).split(",").pop().trim();
     attempt(ip);
     const x = await body(req, 1e4);
-    const u = (await pool.query("SELECT u.*, h.closed FROM users u LEFT JOIN shops h ON h.id = u.shop_id WHERE u.login = $1", [str(x.login).toLowerCase()])).rows[0];
+    const u = (await pool.query("SELECT u.*, h.closed, h.market FROM users u LEFT JOIN shops h ON h.id = u.shop_id WHERE u.login = $1", [str(x.login).toLowerCase()])).rows[0];
     const ok = await checkPassword(str(x.pass) && x.pass, u ? u.pass : await dummy);
     if (!u || !ok) throw fail(403, "Неверный логин или пароль.");
     tries.delete(ip);
@@ -231,7 +286,15 @@ function createApp(pool) {
   const sidOf = (req) => (/(?:^|;\s*)sid=([\w-]+)/.exec(req.headers.cookie || "") || [])[1];
   async function who(req) {
     const sid = sidOf(req);
-    return sid && (await pool.query("SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id LEFT JOIN shops h ON h.id = u.shop_id WHERE s.token_hash = $1 AND s.expires > now() AND h.closed IS NOT TRUE", [hashToken(sid)])).rows[0];
+    return sid && (await pool.query("SELECT u.*, h.market FROM sessions s JOIN users u ON u.id = s.user_id LEFT JOIN shops h ON h.id = u.shop_id WHERE s.token_hash = $1 AND s.expires > now() AND h.closed IS NOT TRUE", [hashToken(sid)])).rows[0];
+  }
+
+  function photo(res, name) {
+    if (!PHOTO.test(name)) throw fail(404, "Нет такого фото.");
+    const f = fs.createReadStream(photoPath(name));
+    f.on("open", () => { res.writeHead(200, { "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=604800, immutable" }); f.pipe(res); });
+    f.on("error", () => { if (res.headersSent) res.destroy(); else send(res, 404, { error: "Нет такого фото." }); });
+    res.on("close", () => f.destroy());
   }
 
   async function api(req, res, url) {
@@ -243,6 +306,12 @@ function createApp(pool) {
     if (req.method === "POST" && kind === "logout") {
       await pool.query("DELETE FROM sessions WHERE token_hash = $1", [hashToken(sidOf(req))]);
       return send(res, 200, {}, cookie("", 0));
+    }
+    if (req.method === "GET" && (kind === "market" || kind === "photo")) {
+      if (!seesMarket(me)) throw fail(403, "Барахолка вам не открыта.");
+      if (kind === "photo") return photo(res, key);
+      const get = (q) => q.query(MARKET, [me.shop_id]);
+      return send(res, 200, (await (me.role === "admin" ? get(pool) : tenant(pool, me, get))).rows);
     }
     if (me.role === "admin") {
       if (req.method !== "POST" || !Object.hasOwn(admin, kind)) throw fail(404, "Нет такого адреса.");
@@ -271,25 +340,28 @@ function createApp(pool) {
       if (before !== null && !(Number.isInteger(before) && before > 0 && before < 2 ** 31)) throw fail(400, "Неверный номер записи.");
       return send(res, 200, (await tenant(pool, me, (q) => q.query(LOG, [before, p.has("order") ? id(p.get("order")) : null]))).rows);
     }
-    const data = write && await body(req, kind === "import" ? 50e6 : 1e6);
+    const data = write && await body(req, kind === "import" ? 50e6 : kind === "item" ? 17e6 : 1e6); // 8 фото по 1,5 МБ в base64
     if (write && TABLES[kind]) id(data.id);
+    const files = { add: [], drop: [] };
     const s = await tenant(pool, me, async (q) => {
       const userId = async () => ((await q.query("SELECT id::text FROM users WHERE login = $1", [str(data.login).toLowerCase()])).rows[0] || {}).id;
       let rec = del ? key : data.id || "";
       if (write && kind === "user") rec = await userId() || "";
       const was = await snap(q, kind, rec);
-      if (write) await save[kind](q, data, me); else await remove(q, kind, key, url.searchParams.get("v"));
+      if (write) await save[kind](q, data, me, files); else await remove(q, kind, key, url.searchParams.get("v"), files);
       if (write && kind === "user") rec = await userId();
       const now = kind === "import" ? { clients: data.clients.length, orders: data.orders.length, masters: data.masters.length, expenses: data.expenses.length } : await snap(q, kind, rec);
       await record(q, me, kind, rec, was, now);
       return state(q, me);
-    }).catch((e) => {
+    }).catch(async (e) => {
+      await dropPhotos(files.add);
       if (e.code === "23503") throw fail(409, del ? "Нельзя удалить: запись указана в заказ-нарядах." : "Клиент или мастер уже удалён.");
       if (e.code === "23505") throw fail(409, kind === "import" ? "В копии повторяются номера или записи." : "Запись уже сохранена.");
       if (e.code === "42501" && kind === "user") throw fail(409, "Этот логин уже занят."); // вход другого сервиса: база не дала его тронуть
       if (/^2[23]/.test(e.code || "")) throw fail(400, "Неверные данные.");
       throw e;
     });
+    await dropPhotos(files.drop);
     send(res, 200, s);
   }
 

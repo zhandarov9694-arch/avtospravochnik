@@ -4,7 +4,9 @@ CREATE TABLE IF NOT EXISTS shops (
   id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   name text NOT NULL DEFAULT '',
   seq int NOT NULL DEFAULT 0,           -- последний выданный номер заказ-наряда
-  closed boolean NOT NULL DEFAULT false -- доступ закрыт администратором, данные на месте
+  closed boolean NOT NULL DEFAULT false, -- доступ закрыт администратором, данные на месте
+  -- кому в сервисе видна барахолка: никому, руководителю, ему и мастерам, всем
+  market text NOT NULL DEFAULT 'owner' CHECK (market IN ('none', 'owner', 'master', 'all'))
 );
 
 CREATE TABLE IF NOT EXISTS clients (
@@ -87,6 +89,20 @@ CREATE TABLE IF NOT EXISTS expenses (
   PRIMARY KEY (shop_id, id)
 );
 
+-- Барахолка: товар принадлежит сервису, а видят его все через представление market (в конце файла)
+CREATE TABLE IF NOT EXISTS items (
+  shop_id int NOT NULL DEFAULT current_setting('app.shop')::int REFERENCES shops,
+  id text NOT NULL,
+  title text NOT NULL,
+  descr text NOT NULL DEFAULT '',
+  price numeric NOT NULL CHECK (price >= 0),
+  phone text NOT NULL,
+  photos text[] NOT NULL DEFAULT '{}',  -- имена файлов в папке фото
+  created timestamptz NOT NULL DEFAULT now(),
+  version int NOT NULL DEFAULT 1,
+  PRIMARY KEY (shop_id, id)
+);
+
 CREATE TABLE IF NOT EXISTS users (
   id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   shop_id int REFERENCES shops,         -- NULL только у администратора сервера
@@ -121,7 +137,7 @@ CREATE INDEX IF NOT EXISTS audit_key ON audit (shop_id, kind, key);
 -- оставляет только строки сервиса из app.shop. Без app.shop запрос падает, а не показывает всё.
 DO $$ BEGIN CREATE ROLE sto_cabinet NOLOGIN; EXCEPTION WHEN duplicate_object OR unique_violation THEN NULL; END $$;
 DO $$ DECLARE t text; BEGIN
-  FOREACH t IN ARRAY ARRAY['clients', 'cars', 'masters', 'orders', 'order_lines', 'payments', 'expenses', 'users', 'audit'] LOOP
+  FOREACH t IN ARRAY ARRAY['clients', 'cars', 'masters', 'orders', 'order_lines', 'payments', 'expenses', 'items', 'users', 'audit'] LOOP
     EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('DROP POLICY IF EXISTS shop ON %I', t);
     EXECUTE format('CREATE POLICY shop ON %I USING (shop_id = current_setting(''app.shop'')::int)', t);
@@ -133,7 +149,13 @@ CREATE POLICY shop ON shops USING (id = current_setting('app.shop')::int);
 ALTER TABLE sessions ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS shop ON sessions;
 CREATE POLICY shop ON sessions USING (user_id IN (SELECT id FROM users)); -- users здесь уже только своего сервиса
-GRANT SELECT, INSERT, UPDATE, DELETE ON clients, cars, masters, orders, order_lines, payments, expenses, users TO sto_cabinet;
+GRANT SELECT, INSERT, UPDATE, DELETE ON clients, cars, masters, orders, order_lines, payments, expenses, items, users TO sto_cabinet;
 GRANT SELECT, UPDATE ON shops TO sto_cabinet;
 GRANT SELECT, DELETE ON sessions TO sto_cabinet;
 GRANT SELECT, INSERT ON audit TO sto_cabinet; -- журнал только дополняется
+-- Единственное место, где сервис видит чужое: представление читает таблицы в обход правил выше, поэтому
+-- сюда — только то, что продавец сам показывает другим. Кому из сотрудников его отдавать, решает index.js.
+CREATE OR REPLACE VIEW market AS
+  SELECT i.shop_id, i.id, i.title, i.descr, i.price::float8 AS price, i.phone, i.photos, i.created, i.version, s.name AS shop
+  FROM items i JOIN shops s ON s.id = i.shop_id WHERE NOT s.closed AND s.market <> 'none';
+GRANT SELECT ON market TO sto_cabinet;

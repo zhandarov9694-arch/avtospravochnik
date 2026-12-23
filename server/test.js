@@ -2,8 +2,10 @@
 "use strict";
 const { test, before, after, beforeEach } = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
 const http = require("node:http");
 const { Pool } = require("pg");
+process.env.PHOTOS = fs.mkdtempSync(require("node:path").join(require("node:os").tmpdir(), "sto-photos-"));
 const { createApp, migrate } = require("./index");
 const { addShop, setUser } = require("./auth");
 
@@ -45,7 +47,7 @@ before(async () => {
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
   base = "http://127.0.0.1:" + server.address().port;
 });
-after(async () => { server.closeAllConnections(); server.close(); await pool.end(); });
+after(async () => { server.closeAllConnections(); server.close(); await pool.end(); fs.rmSync(process.env.PHOTOS, { recursive: true }); });
 
 let shop, owner, m1;
 beforeEach(async () => {
@@ -268,4 +270,55 @@ test("руководитель меняет свой пароль, только 
   assert.ok(!JSON.stringify(log).includes(PASS));
   for (let i = 0; i < 10; i++) assert.equal((await go(now, "wrong", PASS)).status, 403);
   assert.equal((await go(now, PASS + "n", PASS)).status, 429);
+});
+
+test("барахолка: чужие товары видны, но меняет их только продавец; видимость задаёт администратор", async () => {
+  const jpg = (n) => Buffer.from([0xff, 0xd8, 0xff, n]).toString("base64"), files = () => fs.readdirSync(process.env.PHOTOS).length;
+  const photo = (sid, p) => fetch(base + "/api/photo/" + p, { headers: sid ? { Cookie: "sid=" + sid } : {} });
+  await setUser(pool, { login: "root", pass: PASS, role: "admin" });
+  await addShop(pool, "Второй", "owner2", PASS);
+  await call(owner, "POST", "user", { role: "viewer", login: "look", pass: PASS });
+  const root = await login("root"), other = await login("owner2"), v = await login("look");
+  const item = { id: "i1", title: "Подъёмник", descr: "б/у", price: 1500.5, phone: "+7 700", photos: [jpg(1), jpg(2)] };
+  assert.equal((await call(owner, "POST", "item", item)).status, 200);
+  assert.equal(files(), 2);
+  const seen = (await call(other, "GET", "market")).body;
+  assert.deepEqual(seen.map((g) => [g.title, g.price, g.shop, g.mine, g.photos.length]), [["Подъёмник", 1500.5, "Тест", false, 2]]);
+  const [p1, p2] = seen[0].photos;
+  const r = await photo(other, p1);
+  assert.deepEqual([r.status, r.headers.get("content-type"), (await r.arrayBuffer()).byteLength], [200, "image/jpeg", 4]);
+  // чужой товар не изменить и не снять; тот же id в другом сервисе — это другой товар, чужое фото к нему не привязать
+  assert.equal((await call(other, "POST", "item", { ...item, version: 1, photos: [] })).status, 409);
+  assert.equal((await call(other, "DELETE", "item/i1?v=1")).status, 409);
+  assert.equal((await call(other, "POST", "item", { ...item, photos: [p1] })).status, 400);
+  assert.equal((await call(other, "POST", "item", { ...item, title: "Свой", photos: [] })).status, 200);
+  // отклонённая запись не оставляет файлов
+  for (const bad of [{ photos: [jpg(3), Buffer.from("<svg>").toString("base64")] }, { photos: [jpg(3)], price: -1 }, { photos: [jpg(3)], title: "" }, { photos: Array(9).fill(jpg(3)) }, { photos: [jpg(3), "../../x"] }, { photos: [p1, p1] }])
+    assert.equal((await call(owner, "POST", "item", { ...item, version: 1, ...bad })).status, 400, JSON.stringify(bad).slice(0, 60));
+  assert.equal((await call(owner, "POST", "item", { ...item, version: 7, photos: [jpg(3)] })).status, 409);
+  assert.equal(files(), 2);
+  // правка: одно фото оставили, одно убрали, одно добавили
+  assert.equal((await call(owner, "POST", "item", { ...item, version: 1, photos: [p2, jpg(4)] })).status, 200);
+  assert.deepEqual([files(), (await photo(owner, p1)).status, (await photo(owner, p2)).status], [2, 404, 200]);
+  // видимость
+  const who = async () => { const a = []; for (const s of [owner, m1, v]) a.push((await call(s, "GET", "market")).status); return a; };
+  const level = async (level) => assert.equal((await call(root, "POST", "market", { id: shop, level })).status, 200);
+  assert.deepEqual(await who(), [200, 403, 403]);
+  assert.equal((await photo(m1, p2)).status, 403); assert.equal((await photo(null, p2)).status, 401);
+  await level("master"); assert.deepEqual(await who(), [200, 200, 403]);
+  await level("all"); assert.deepEqual(await who(), [200, 200, 200]);
+  for (const s of [m1, v]) assert.equal((await call(s, "POST", "item", { ...item, id: "z" })).status, 403);
+  await level("none"); assert.deepEqual(await who(), [403, 403, 403]);
+  assert.equal((await call(owner, "POST", "item", { ...item, id: "z" })).status, 403);
+  assert.deepEqual((await call(other, "GET", "market")).body.map((g) => g.title), ["Свой"]); // и товары этого сервиса скрыты
+  assert.equal((await call(root, "POST", "market", { id: shop, level: "constructor" })).status, 400);
+  await level("owner");
+  assert.equal((await call(owner, "POST", "market", { id: shop, level: "all" })).status, 404);
+  // администратор снимает товар: фото удалены, запись в журнале продавца
+  assert.equal((await call(root, "GET", "market")).body.length, 2);
+  assert.equal((await call(root, "POST", "unlist", { shopId: shop, id: "i1", version: 2 })).status, 200);
+  assert.equal(files(), 0);
+  const log = (await call(owner, "GET", "log")).body[0];
+  assert.deepEqual([log.login, log.kind, log.before.goods, log.after], ["root", "item", "Подъёмник", null]);
+  assert.equal((await call(other, "DELETE", "item/i1?v=1")).status, 200);
 });

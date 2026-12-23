@@ -108,3 +108,19 @@
 .log div + div { margin-top: 4px; }
 .log del { color: var(--muted); }
 .log ins { text-decoration: none; font-weight: 700; }
+
+/* Барахолка */
+.goods { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px 20px; }
+.good { min-width: 0; overflow-wrap: anywhere; }
+.good h3 { margin: 12px 0 4px; }
+.good p { margin: 8px 0; }
+.good .descr { white-space: pre-line; }
+.good .price { font-family: var(--cond); font-weight: 800; font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pics { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 8px; background: var(--subtle); aspect-ratio: 4 / 3; }
+.pics a { flex: 0 0 100%; scroll-snap-align: start; }
+.pics img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pics.none { align-items: center; justify-content: center; color: var(--muted); }
+.shots { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.shots img { display: block; width: 110px; height: 84px; object-fit: cover; border-radius: 8px; margin-bottom: 4px; }
+.shots button { width: 100%; }
+.cab-sel { min-height: 44px; max-width: 100%; font: inherit; font-size: 1rem; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--ink); }

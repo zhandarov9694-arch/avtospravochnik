@@ -6,6 +6,7 @@ COPY server/*.js server/schema.sql ./
 COPY index.html cabinet.html /app/
 COPY assets /app/assets
 COPY data/data.js /app/data/
-ENV HOST=0.0.0.0 PORT=8790
+RUN mkdir /photos && chown node /photos
+ENV HOST=0.0.0.0 PORT=8790 PHOTOS=/photos
 USER node
 CMD ["node", "index.js"]

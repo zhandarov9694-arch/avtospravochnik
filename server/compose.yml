@@ -13,6 +13,7 @@ services:
     build: { context: .., dockerfile: server/Dockerfile }
     restart: unless-stopped
     environment: { DATABASE_URL: "postgres://sto:${DB_PASSWORD}@db/sto" }
+    volumes: ["photos:/photos"] # фото барахолки
     depends_on: { db: { condition: service_healthy } }
   web:
     image: caddy:2-alpine
@@ -25,7 +26,7 @@ services:
     image: postgres:17-alpine
     restart: unless-stopped
     environment: { PGPASSWORD: "${DB_PASSWORD}" }
-    volumes: ["./backups:/backups"]
+    volumes: ["./backups:/backups", "photos:/photos:ro"]
     depends_on: { db: { condition: service_healthy } }
     entrypoint: ["sh", "/backup.sh"]
     configs: [{ source: backup, target: /backup.sh }]
@@ -37,8 +38,10 @@ configs:
       while true; do
         name=/backups/sto-$$(date +%Y-%m-%d-%H%M%S)
         pg_dump -h db -U sto -Fc -f $$name.part sto && mv $$name.part $$name.dump || echo "КОПИЯ НЕ СДЕЛАНА"
+        cp -Rn /photos /backups/ || echo "ФОТО НЕ СКОПИРОВАНЫ" # только новые; удалённые из барахолки в копии остаются
         sleep 86400
       done
 volumes:
   db:
+  photos:
   caddy:
