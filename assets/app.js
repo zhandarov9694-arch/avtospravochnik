@@ -240,7 +240,7 @@
         '<button class="btn btn-primary" data-act="reload">Загрузить снова</button></div>';
       return;
     }
-    if (parts[0] === "v" && parts[1]) { setNav("home"); renderVehicle(app, parts[1], parts[2] || "summary"); }
+    if (parts[0] === "v" && parts[1]) { setNav("home"); renderVehicle(app, parts[1], parts[2] || "summary", parts[3]); }
     else if (parts[0] === "make" && parts[1] !== undefined) { setNav("home"); renderMake(app, parts[1]); }
     else if (parts[0] === "dtc") { setNav("dtc"); renderDtc(app, parts[1] || ""); }
     else if (parts[0] === "data") { setNav("data"); renderDataPage(app); }
@@ -428,7 +428,7 @@
     else if (sec.kind === "table" || sec.kind === "media") rows = s || [];
     else if (sec.kind === "timing") {
       rows = [["Тип привода", s.type], ["Интервал замены", s.interval], ["Встреча клапанов с поршнями", s.interference], ["Примечание", s.note]]
-        .concat(s.steps.map(function (x) { return ["Порядок работ", x]; }))
+        .concat(s.steps.map(function (x) { return ["Порядок работ", stepText(x)]; }))
         .filter(function (p) { return filled(p[1]); })
         .map(function (p) { return { _: "", label: p[0], text: p[1] }; });
     } else if (sec.kind === "text" && filled(s)) rows = [{ _: "", label: "Заметки мастера", text: s }];
@@ -447,6 +447,16 @@
         '</a> <span class="count">' + hits.length + '</span></div><ul class="vs-list">' +
         hits.map(function (r) { return "<li>" + esc(rowText(r)) + "</li>"; }).join("") + "</ul></div>";
     }).join("");
+    var units = (v.units || []).filter(function (u) {
+      var hay = norm([u.title, u.stepsTitle].concat(u.points.map(function (p) { return p.title; }), unitSteps(v, u)).join(" "));
+      return words.every(function (w) { return hay.indexOf(w) >= 0; });
+    });
+    if (units.length) {
+      total += units.length;
+      groups = '<div class="vs-group"><div class="vs-head">Ремонт по схеме</div><ul class="vs-list">' + units.map(function (u) {
+        return '<li><a href="' + unitHref(v, u) + '">' + esc(u.stepsTitle) + "</a></li>";
+      }).join("") + "</ul></div>" + groups;
+    }
     return "<h2>Поиск: " + esc(q) + "</h2>" +
       (total ? groups : '<div class="plaque"><b>Ничего не найдено</b><div class="muted">в этом автомобиле</div></div>');
   }
@@ -465,11 +475,12 @@
   }
 
   /* ---------- Страница автомобиля ---------- */
-  function renderVehicle(app, id, modId) {
+  function renderVehicle(app, id, modId, unitId) {
     var v = findVehicle(id);
     if (!v) { app.innerHTML = '<div class="card empty">Автомобиль не найден. <a href="#/">К списку</a></div>'; return; }
     var sec = SECTIONS.filter(function (s) { return s.id === modId; })[0];
-    var isSum = !sec;
+    var unit = modId === "units" && (v.units || []).filter(function (u, i) { return unitId ? u.id === unitId : i === 0; })[0];
+    var isSum = !sec && !unit;
 
     rememberRecent(v.id);
     var specs = VEHICLE_FIELDS.slice(2).map(function (f) {
@@ -488,6 +499,7 @@
     html += '<div class="layout"><div class="field vsearch"><input id="vsearch" type="search" autocomplete="off" aria-label="Найти в этом авто" placeholder="Найти в этом авто…"></div>' +
       '<nav class="modules">' +
       '<a href="#/v/' + encodeURIComponent(v.id) + '" class="' + (isSum ? "active" : "") + '"><span class="lbl-t">Сводка</span></a>' +
+      (v.units && v.units.length ? '<a href="' + unitHref(v, v.units[0]) + '" class="' + (unit ? "active" : "") + '"><span class="lbl-t">Ремонт по схеме</span><span class="badge">' + v.units.length + "</span></a>" : "") +
       SECTIONS.map(function (s) {
         return '<a href="#/v/' + encodeURIComponent(v.id) + "/" + s.id + '" class="' + (sec && s.id === sec.id ? "active" : "") + (moduleHasData(v, s) ? "" : " todo") + '">' +
           '<span class="lbl-t">' + esc(s.title) + "</span>" + sectionBadge(v, s) + "</a>";
@@ -497,6 +509,7 @@
     app.innerHTML = html;
     var box = $("#module");
     function drawMain() {
+      if (unit) { renderUnit(box, v, unit); return; }
       if (!isSum) { renderModule(box, v, sec); return; }
       box.innerHTML = "<h2>Сводка</h2>" +(editing ? '<p class="hint">Сводка собирается автоматически, правьте данные в разделах.</p>' : "") + summaryHtml(v);
     }
@@ -508,6 +521,84 @@
     });
     var act = $(".modules a.active");
     if (act && window.innerWidth < 900) act.parentNode.scrollLeft = act.offsetLeft - 20;
+  }
+
+  /* ---------- Ремонт по схеме: v.units, рисунки в assets/schemes.js ---------- */
+  var STEPS_KEY = "avtospravochnik-steps"; // отметки шагов; отдельно от базы, чтобы не создавать её локальную копию
+  function unitHref(v, u) { return "#/v/" + encodeURIComponent(v.id) + "/units/" + encodeURIComponent(u.id); }
+  function unitSteps(v, u) { return (u.stepsFrom ? v.sections[u.stepsFrom].steps : u.steps) || []; }
+  function stepText(s) { return String(s).replace(/\s*\[\d+\]/g, ""); } // [3] в шаге — номер точки на схеме
+  function stepMarks() {
+    try { return JSON.parse(localStorage.getItem(STEPS_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function renderUnit(box, v, u) {
+    var sch = (window.SCHEMES || {})[u.scheme], steps = unitSteps(v, u), key = v.id + "/" + u.id;
+    var pts = u.points.map(function (p) {
+      var row = v.sections.torque.filter(function (r) { return p.torque && r.part === p.torque; })[0] || {};
+      return { title: p.title, value: row.value, note: [p.note, row.note].filter(filled).join(". ") };
+    });
+    function short(p) { return filled(p.value) ? p.value + " Н·м" : ""; }
+    var svg = !sch ? "" : '<svg class="scheme" viewBox="' + sch.box + '" role="group" aria-label="' + esc(sch.title) + '">' + sch.svg +
+      Object.keys(sch.pts).map(function (n) {
+        var a = sch.pts[n], p = pts[n - 1]; if (!p) return "";
+        return '<g class="s-pt" role="button" tabindex="0" data-pt="' + n + '" aria-label="' + esc(n + ". " + p.title + " " + short(p)) + '">' +
+          a.to.map(function (t) { return '<path d="M' + a.at.join(" ") + " L" + t.join(" ") + '"/>'; }).join("") +
+          '<circle class="s-hit" cx="' + a.at[0] + '" cy="' + a.at[1] + '" r="27"/><circle class="s-num" cx="' + a.at[0] + '" cy="' + a.at[1] + '" r="17"/>' +
+          '<text x="' + a.at[0] + '" y="' + (a.at[1] + 7) + '">' + n + "</text></g>";
+      }).join("") + "</svg>";
+    box.innerHTML = "<h2>Ремонт по схеме</h2>" +
+      '<div class="row unit-tabs">' + v.units.map(function (x) {
+        return '<a class="btn" href="' + unitHref(v, x) + '"' + (x === u ? ' aria-current="page"' : "") + ">" + esc(x.title) + "</a>";
+      }).join("") + "</div>" +
+      (filled(u.warn) ? '<div class="warn-box">' + esc(u.warn) + "</div>" : "") +
+      '<div class="unit"><div class="unit-pic">' + svg + '<div class="unit-read" aria-live="polite"></div>' +
+      (sch ? '<p class="hint">' + esc(sch.title) + ". Схема упрощённая, не в масштабе.</p>" : "") + "</div>" +
+      '<ul class="unit-list">' + pts.map(function (p, i) {
+        return '<li><button data-pt="' + (i + 1) + '"><b>' + (i + 1) + "</b><span>" + esc(p.title) + "</span><i>" + esc(short(p)) + "</i></button></li>";
+      }).join("") + "</ul></div>" +
+      '<div class="row unit-steps-head"><h3>' + esc(u.stepsTitle) + '</h3><span class="muted" id="st-count"></span><span class="spacer"></span><button class="btn btn-sm" id="st-reset">Сбросить отметки</button></div>' +
+      '<ol class="steps checks">' + steps.map(function (s, i) {
+        var nums = (String(s).match(/\[\d+\]/g) || []).map(function (m) { return +m.slice(1, -1); }).filter(function (n) { return pts[n - 1]; });
+        return '<li><label><input type="checkbox" data-st="' + i + '"><span>' + esc(stepText(s)) + "</span></label>" +
+          (nums.length ? '<div class="step-pts">' + nums.map(function (n) {
+            var p = pts[n - 1];
+            return '<button data-pt="' + n + '" data-jump="1"><b>' + n + "</b> " + esc(p.title) + (short(p) ? ": <strong>" + esc(short(p)) + "</strong>" : "") + "</button>";
+          }).join("") + "</div>" : "") + "</li>";
+      }).join("") + "</ol>" +
+      (filled(u.note || (u.stepsFrom && v.sections[u.stepsFrom].note)) ? '<div class="note-box">' + esc(u.note || v.sections[u.stepsFrom].note) + "</div>" : "");
+
+    function select(n) {
+      var p = pts[n - 1];
+      $all(".unit [data-pt]", box).forEach(function (el) {
+        var on = +el.getAttribute("data-pt") === n;
+        el.classList.toggle("on", on); el.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      $(".unit-read", box).innerHTML = '<div class="sum-name">' + n + ". " + esc(p.title) + (STALE_RE.test(p.note) ? " " + CHIP_STALE : "") + "</div>" +
+        (filled(p.value) ? '<div class="sum-val' + (p.value.length > 14 ? " long" : "") + '">' + esc(p.value) + " Н·м</div>" : "") +
+        '<div class="sum-note">' + esc(p.note) + "</div>" +
+        (sch && !sch.pts[n] ? '<div class="sum-note">На схеме не показано.</div>' : "");
+    }
+    $all("[data-pt]", box).forEach(function (el) {
+      function go() {
+        select(+el.getAttribute("data-pt"));
+        if (el.hasAttribute("data-jump")) $(".unit-pic", box).scrollIntoView({ block: "start" });
+      }
+      el.addEventListener("click", go);
+      if (el.tagName === "g") el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+    if (pts.length) select(1);
+
+    var done = stepMarks()[key] || [], checks = $all("[data-st]", box);
+    function count() { $("#st-count").textContent = "Готово " + checks.filter(function (c) { return c.checked; }).length + " из " + checks.length; }
+    function store() {
+      var all = stepMarks();
+      all[key] = checks.filter(function (c) { return c.checked; }).map(function (c) { return +c.getAttribute("data-st"); });
+      try { localStorage.setItem(STEPS_KEY, JSON.stringify(all)); } catch (e) { /* хранилище недоступно */ }
+      count();
+    }
+    checks.forEach(function (c, i) { c.checked = done.indexOf(i) >= 0; c.addEventListener("change", store); });
+    $("#st-reset").addEventListener("click", function () { checks.forEach(function (c) { c.checked = false; }); store(); });
+    count();
   }
 
   function renderModule(box, v, sec) {
@@ -612,7 +703,7 @@
         kv("Встреча клапанов с поршнями", t.interference, /^да/i.test(t.interference || "") ? "warn" : "") + "</div>";
       if (/^да/i.test(t.interference || "")) h += '<div class="warn-box">⚠ Двигатель с встречей клапанов и поршней: при обрыве или перескоке ремня (цепи) клапаны гнёт.</div>';
       h += "<h3>Порядок работ</h3>" + (t.steps.length
-        ? '<ol class="steps">' + t.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>"
+        ? '<ol class="steps">' + t.steps.map(function (s) { return "<li>" + esc(stepText(s)) + "</li>"; }).join("") + "</ol>"
         : '<p class="muted">Порядок работ пока не заполнен.</p>');
       if (filled(t.note)) h += '<div class="note-box">' + esc(t.note) + "</div>";
     }
@@ -820,11 +911,15 @@
         out.push({ kind: "Код ошибки", title: d.code + " — " + d.title, sub: "", href: "#/dtc/" + encodeURIComponent(d.code) });
     });
     visibleVehicles().forEach(function (v) {
+      (v.units || []).forEach(function (u) {
+        if (norm(vehicleTitle(v) + " " + ruAliases(v) + " " + u.title + " " + u.stepsTitle).indexOf(q) >= 0)
+          out.push({ kind: "Ремонт по схеме", title: vehicleTitle(v), sub: u.stepsTitle, href: unitHref(v, u) });
+      });
       SECTIONS.forEach(function (sec) {
         var s = v.sections[sec.id], rows = [];
         if (sec.kind === "group") sec.parts.forEach(function (p) { rows = rows.concat(s[p.key] || []); });
         else if (sec.kind === "table" || sec.kind === "media") rows = s || [];
-        else if (sec.kind === "timing") rows = s.steps.map(function (x) { return { t: x }; });
+        else if (sec.kind === "timing") rows = s.steps.map(function (x) { return { t: stepText(x) }; });
         else if (sec.kind === "text") rows = filled(s) ? [{ t: s }] : [];
         rows.forEach(function (r) {
           var vals = Object.keys(r).map(function (k) { return r[k]; });

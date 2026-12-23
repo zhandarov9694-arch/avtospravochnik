@@ -19,6 +19,10 @@ for (const v of data.vehicles) {
   if (ids.has(v.id)) throw new Error("dup id " + v.id);
   ids.add(v.id);
   if (!v.make || !v.model || !v.sections || !v.sections.service) throw new Error("bad record " + v.id);
+  for (const u of v.units || []) {
+    for (const p of u.points) if (p.torque && !v.sections.torque.some(r => r.part === p.torque)) throw new Error(`${v.id}/${u.id}: нет момента «${p.torque}»`);
+    for (const t of u.stepsFrom ? v.sections[u.stepsFrom].steps : u.steps) for (const m of t.matchAll(/\[(\d+)\]/g)) if (!u.points[m[1] - 1]) throw new Error(`${v.id}/${u.id}: нет точки ${m[0]}`);
+  }
 }
 if (data.vehicles.length !== before + expectedAdd) throw new Error(`count ${data.vehicles.length} != ${before}+${expectedAdd}`);
 const out = ser(data);

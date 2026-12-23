@@ -291,6 +291,54 @@ table.data td[data-label="Номер OEM"] { min-width: 170px; font-weight: 600;
 .vs-list { margin: 4px 0 0; padding-left: 18px; }
 .vs-list li { padding: 4px 0; font-size: 1rem; }
 
+/* ---------- Ремонт по схеме ---------- */
+.unit-tabs { margin-bottom: 18px; }
+.unit-tabs .btn[aria-current] { background: var(--mark); border-color: var(--mark); color: var(--on-mark); }
+.unit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.unit-pic { scroll-margin-top: calc(var(--topbar-h) + 12px); }
+.scheme { display: block; width: 100%; max-width: 440px; margin: 0 auto; }
+.scheme .s-block { fill: var(--subtle); stroke: var(--line); stroke-width: 2; }
+.scheme .s-body { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
+.scheme .s-part { fill: var(--line); stroke: var(--ink); stroke-width: 2; }
+.scheme .s-line { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.scheme .s-shoe { fill: var(--petrol-2); stroke: var(--ink); stroke-width: 1.5; }
+.scheme .s-bolt { fill: var(--muted); stroke: var(--card); stroke-width: 2; }
+.scheme .s-hose { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.scheme .s-chain { fill: none; stroke: var(--ink); stroke-width: 11; }
+.scheme .s-chain-in { fill: none; stroke: var(--card); stroke-width: 5; stroke-dasharray: 6 5; }
+.scheme .s-mark { fill: var(--mark); stroke: #1b2624; stroke-width: 1.5; }
+.s-pt { cursor: pointer; outline: none; }
+.s-pt path { stroke: var(--link); stroke-width: 2; }
+.s-pt .s-hit { fill: transparent; }
+.s-pt .s-num { fill: var(--card); stroke: var(--link); stroke-width: 2.5; }
+.s-pt text { font-family: var(--cond); font-weight: 800; font-size: 22px; text-anchor: middle; fill: var(--ink); }
+.s-pt.on path { stroke: var(--ink); stroke-width: 3.5; }
+.s-pt.on .s-num { fill: var(--mark); stroke: #1b2624; }
+.s-pt.on text { fill: var(--on-mark); }
+.s-pt:focus-visible .s-num { stroke: var(--focus); stroke-width: 6; }
+.unit-read { border-top: 2px solid var(--ink); padding-top: 10px; margin-top: 12px; min-height: 130px; }
+.unit-list { list-style: none; margin: 0; padding: 0; }
+.unit-list li { border-bottom: 1px solid var(--line); }
+.unit-list button {
+ display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 10px; width: 100%; min-height: 44px; padding: 9px 10px 9px 14px;
+ border: 0; border-left: 6px solid transparent; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.unit-list button:hover, .unit-list button.on { border-left-color: var(--mark); background: var(--subtle); }
+.unit-list b, .step-pts b { font-family: var(--cond); font-weight: 800; font-size: 1.3rem; line-height: 1.2; }
+.unit-list i { grid-column: 2; font-style: normal; font-weight: 700; }
+.unit-list i:empty { display: none; }
+.unit-steps-head { margin-top: 34px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.unit-steps-head h3 { margin: 0; }
+.checks label { display: flex; gap: 14px; min-height: 28px; cursor: pointer; }
+.checks input { flex: none; width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--petrol-2); }
+.checks input:checked + span { color: var(--muted); text-decoration: line-through; }
+.step-pts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0 38px; }
+.step-pts button {
+ min-height: 44px; padding: 6px 12px; border: 0; border-radius: 8px; background: var(--subtle); color: var(--ink);
+ font: inherit; font-size: .95rem; text-align: left; cursor: pointer;
+}
+.step-pts button:hover { background: var(--line); }
+
 /* ---------- Модальное окно и toast ---------- */
 .modal-back { position: fixed; inset: 0; background: var(--scrim); display: grid; place-items: center; z-index: 40; padding: 16px; }
 .modal { background: var(--card); color: var(--ink); border-radius: 10px; padding: 28px; width: 100%; max-width: 640px; max-height: 90vh; overflow: auto; box-shadow: var(--shadow-lg); }
@@ -352,6 +400,11 @@ body.home .examples { display: block; }
  .module { padding: 18px; }
  .vehicle-head .specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
  .sum-grid { columns: 1; }
+ .unit { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+ .unit-pic { scroll-margin-top: 60px; }
+ .checks li { padding-left: 34px !important; }
+ .checks li::before { width: 28px; font-size: 1.4rem !important; }
+ .step-pts { margin-left: 0; }
  .sum-val { font-size: 2.6rem; }
  .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
  .tile .t-name { font-size: 2rem; }
@@ -392,7 +445,7 @@ body.home .examples { display: block; }
 
 /* ---------- Печать справочника: чёрным на белом, без шапки, меню и кнопок ---------- */
 @media print {
- .topbar, .modules, .footer, .banner, .module-actions, .edit-only, .crumbs, .btn, .vsearch, .copy-btn, .examples, .search-results { display: none !important; }
+ .topbar, .modules, .footer, .banner, .module-actions, .edit-only, .crumbs, .btn, .vsearch, .copy-btn, .examples, .search-results, .unit-tabs, #st-reset { display: none !important; }
  body { background: #fff; color: #000; display: block; }
  .layout { display: block; }
  .card, .module, .vehicle-grid, .sum-card, .sum-grid { background: none; box-shadow: none; border: 0; padding: 0; border-radius: 0; }
