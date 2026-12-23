@@ -8,7 +8,7 @@
   <title>АвтоСправочник: кабинет автосервиса и справочник по ремонту</title>
   <meta name="description" content="Заказ-наряды, клиенты, оплаты и отчёты автосервиса в одном кабинете. Справочник по ремонту на 256 автомобилей открыт бесплатно.">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/landing.css">
 </head>
@@ -30,7 +30,7 @@
           <p>Заказ-наряды, клиенты, оплаты и отчёты в одном кабинете. Справочник по ремонту рядом, и он бесплатный.</p>
           <div class="lp-act">
             <a class="btn btn-primary" href="#connect">Подключить автосервис</a>
-            <a class="btn btn-ghost" href="catalog.html">Открыть справочник</a>
+            <a class="btn" href="catalog.html">Открыть справочник</a>
           </div>
         </div>
         <figure class="lp-demo">
@@ -166,7 +166,7 @@
         var on = +el.getAttribute("data-pt") === n;
         el.classList.toggle("on", on); if (el.hasAttribute("role")) el.setAttribute("aria-pressed", on);
       });
-      read.innerHTML = "<b>" + P[n - 1][2] + "</b> " + P[n - 1][1] + (n === 3 ? "" : ' <i>сверить</i>');
+      read.innerHTML = "<b>" + P[n - 1][2] + "</b><span>" + P[n - 1][1] + "</span>" + (n === 3 ? "" : "<i>сверить</i>");
     }
     pic.addEventListener("click", function (e) { var g = e.target.closest("[data-pt]"); if (g) pick(+g.getAttribute("data-pt")); });
     pic.addEventListener("keydown", function (e) { var g = e.target.closest("[data-pt]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(+g.getAttribute("data-pt")); } });

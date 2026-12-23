@@ -1,92 +1,48 @@
 /* Кабинет: токены из style.css (светлая и тёмная тема). Цвета только через переменные. */
 
 @media screen {
- /* Вкладки — текстом; активная подчёркнута жёлтой полосой */
- .tabs { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 24px; border-bottom: 1px solid var(--line); }
- .tabs button {
-  min-height: 44px; padding: 8px 0 6px; border: 0; border-bottom: 4px solid transparent; margin-bottom: -1px;
-  background: none; color: var(--muted); font: inherit; font-size: 1.05rem; font-weight: 600; cursor: pointer;
-  transition: background-color .12s;
- }
- .tabs button:hover { color: var(--ink); }
- .tabs button.on { color: var(--ink); font-weight: 700; border-bottom-color: var(--mark); }
-
- /* Листы — белые, без рамок и теней */
- .cab-card { background: var(--card); border-radius: 10px; padding: 28px; margin-bottom: 16px; overflow-x: auto; }
- .cab-card h2 { font-family: var(--cond); font-weight: 800; font-size: 2rem; line-height: 1.05; margin: 0 0 14px; }
- .cab-card h3 { font-family: var(--cond); font-weight: 800; font-size: 1.5rem; line-height: 1.05; margin: 20px 0 8px; }
-
- /* Таблицы */
- .cab-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
- .cab-table th { text-align: left; font-size: .9rem; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--ink); }
- .cab-table td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
- .cab-table tr:last-child td { border-bottom: 0; }
+ .cab-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; margin-bottom: 18px; overflow-x: auto; }
+ .cab-card h2 { margin: 0 0 14px; }
+ .cab-card h3 { margin: 22px 0 8px; }
  .cab-table th.n, .cab-table td.n { text-align: right; white-space: nowrap; }
- .cab-table td.n { font-family: var(--cond); font-weight: 800; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
-
- /* Формы: поля 44px, подписи обычным регистром */
  .cab-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 14px; }
- .cab-form label { display: flex; flex-direction: column; gap: 4px; font-size: .95rem; color: var(--muted); font-weight: 600; }
- .cab-form input, .cab-form select, .cab-form textarea, .line input, .line select, .pay input {
-  min-height: 44px; font: inherit; font-size: 1rem; font-weight: 400; padding: 8px 12px;
-  border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--ink);
+ .cab-form label { display: flex; flex-direction: column; gap: 4px; font-size: .95rem; color: var(--muted); font-weight: 500; }
+ .cab-form input, .cab-form select, .cab-form textarea, .line input, .line select, .pay input, .cab-sel {
+  min-height: 46px; max-width: 100%; font: inherit; font-size: 1rem; font-weight: 400; padding: 9px 14px;
+  border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); color: var(--ink);
  }
- .cab-form input:focus, .cab-form select:focus, .cab-form textarea:focus, .line input:focus, .line select:focus, .pay input:focus { outline: 3px solid var(--focus); outline-offset: 1px; }
- .line { display: grid; grid-template-columns: 110px 1fr 80px 120px 44px; gap: 8px; margin-bottom: 8px; }
+ .cab-form :is(input, select, textarea):focus, .line :is(input, select):focus, .pay input:focus, .cab-sel:focus { outline: 3px solid var(--accent-line); border-color: var(--accent); }
+ .line { display: grid; grid-template-columns: 120px 1fr 80px 120px 44px; gap: 8px; margin-bottom: 8px; }
  .pay { display: grid; grid-template-columns: 160px 160px 44px; gap: 8px; margin-bottom: 8px; }
- @media (max-width: 640px) {
-  .line { grid-template-columns: 1fr 1fr; }
-  .pay { grid-template-columns: 1fr 1fr 44px; }
- }
-
- /* Кнопки: основная — жёлтая, обычная — с рамкой */
- .cab-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 18px;
-  border: 2px solid var(--mark); border-radius: 8px; background: var(--mark); color: var(--on-mark);
-  font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; text-decoration: none;
-  transition: background-color .12s;
- }
- .cab-btn:hover { border-color: var(--ink); }
- .cab-btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); font-weight: 600; }
- .cab-btn.ghost:hover { border-color: var(--muted); }
- .cab-btn.sm { min-height: 44px; padding: 6px 12px; font-size: .95rem; }
-
- /* Итоги, долги, плитки обзора — «показания» без коробок */
- .cab-total { text-align: right; font-family: var(--cond); font-weight: 800; font-size: 1.6rem; line-height: 1.1; margin: 10px 0; color: var(--ink); }
- .debt { color: var(--danger); font-weight: 700; }
- .stat { display: flex; flex-wrap: wrap; gap: 0 28px; margin-bottom: 18px; }
- .stat div { flex: 1 1 160px; min-width: 150px; padding: 12px 0 0; border-top: 2px solid var(--ink); color: var(--muted); font-size: .95rem; }
- .stat b { display: block; font-family: var(--cond); font-weight: 800; font-size: 2.6rem; line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; }
+ .line > *, .pay > * { min-width: 0; }
+ .cab-btn.ghost { background: var(--card); color: var(--ink); border-color: var(--line); font-weight: 500; }
+ .cab-btn.ghost:hover { background: var(--subtle); border-color: var(--accent-line); }
+ .cab-btn.sm { padding: 6px 12px; font-size: .95rem; }
+ .cab-total { text-align: right; font-weight: 700; font-size: 1.25rem; margin: 12px 0; }
+ .debt { color: var(--danger); font-weight: 600; }
+ .stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+ .stat div { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px; color: var(--muted); font-size: .95rem; }
+ .stat b { display: block; font-size: 1.7rem; line-height: 1.25; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
  .stat b.debt { color: var(--danger); }
-
- /* Телефон: вкладки в одну строку с прокруткой, таблицы — карточками */
- @media (max-width: 700px) {
-  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 18px; }
-  .tabs button { flex-shrink: 0; }
-  .cab-card { padding: 18px; }
-  .cab-table tr:first-child { display: none; }
-  .cab-table, .cab-table tbody { display: block; width: 100%; }
-  .cab-table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .cab-table tr:last-child { border-bottom: 0; }
-  .cab-table td { display: block; border: 0; padding: 3px 0; text-align: left; }
-  .cab-table td.n { white-space: normal; text-align: left; }
-  .cab-table td[data-label]::before {
-   content: attr(data-label); display: block; font-family: var(--font); font-size: .85rem; font-weight: 400;
-   line-height: 1.4; color: var(--muted); font-variant-numeric: normal;
-  }
-  .cab-table td:first-child { font-family: var(--cond); font-weight: 800; font-size: 1.3rem; padding-bottom: 6px; }
-  .cab-table td:first-child::before { content: none; }
- }
+}
+@media screen and (max-width: 700px) { /* телефон: таблицы — карточками */
+ .line { grid-template-columns: 1fr 1fr; }
+ .pay { grid-template-columns: 1fr 1fr 44px; }
+ .cab-card { padding: 18px; }
+ .stat { grid-template-columns: 1fr 1fr; gap: 8px; }
+ .stat div { padding: 14px; font-size: .9rem; }
+ .stat b { font-size: 1.2rem; }
+ .cab-table tr:first-child { display: none; }
+ .cab-table, .cab-table tbody { display: block; width: 100%; }
+ .cab-table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
+ .cab-table tr:last-child { border-bottom: 0; }
+ .cab-table td, .cab-table td.n { display: block; border: 0; padding: 3px 0; text-align: left; white-space: normal; }
+ .cab-table td[data-label]::before { content: attr(data-label); display: block; font-size: .85rem; font-weight: 400; color: var(--muted); }
+ .cab-table td:first-child { font-weight: 600; font-size: 1.05rem; }
+ .cab-table td:first-child::before { content: none; }
 }
 
-/* Печать заказ-наряда (/* Телефон: показания обзора в две колонки */
-@media screen and (max-width: 700px) {
- .stat { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
- .stat div { min-width: 0; }
- .stat b { font-size: 2.2rem; }
-}
-
-#print): как раньше — обычный шрифт, таблица и итог без плиток */
+/* Печать заказ-наряда (#print): как раньше — обычный шрифт, таблица и итог без плиток */
 #print { display: none; }
 @media print {
  body > *:not(#print) { display: none !important; }
@@ -104,7 +60,6 @@
 
 .busy { opacity: .6; pointer-events: none; }
 .cab-login { max-width: 420px; margin-inline: auto; }
-#out { margin-left: auto; }
 .log div + div { margin-top: 4px; }
 .log del { color: var(--muted); }
 .log ins { text-decoration: none; font-weight: 700; }
@@ -115,14 +70,13 @@
 .good h3 { margin: 12px 0 4px; }
 .good p { margin: 8px 0; }
 .good .descr { white-space: pre-line; }
-.good .price { font-family: var(--cond); font-weight: 800; font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.pics { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 8px; background: var(--subtle); aspect-ratio: 4 / 3; }
+.good .price { font-weight: 700; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.pics { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 14px; background: var(--subtle); aspect-ratio: 4 / 3; }
 .pics a { flex: 0 0 100%; scroll-snap-align: start; }
 .pics img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pics.none { align-items: center; justify-content: center; color: var(--muted); }
 .shots { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
 .shots img { display: block; width: 110px; height: 84px; object-fit: cover; border-radius: 8px; margin-bottom: 4px; }
 .shots button { width: 100%; }
-.cab-sel { min-height: 44px; max-width: 100%; font: inherit; font-size: 1rem; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--ink); }
 .seller { margin: 8px 0; }
 .seller summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 600; }

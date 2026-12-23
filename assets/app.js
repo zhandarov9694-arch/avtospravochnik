@@ -245,7 +245,6 @@
     else if (parts[0] === "dtc") { setNav("dtc"); renderDtc(app, parts[1] || ""); }
     else if (parts[0] === "data") { setNav("data"); renderDataPage(app); }
     else { setNav("home"); document.body.classList.add("home"); renderHome(app); }
-    setTopH();
     window.scrollTo(0, 0);
   }
 
@@ -413,6 +412,16 @@
     if (filled(t.note)) items.push(sumRowHtml("Примечание", "", "", t.note));
     return items;
   }
+  // Рисунок узла без номеров и ссылки на все работы: вход в «Ремонт по схеме» прямо из сводки
+  function unitsCardHtml(v) {
+    var u = (v.units || []).filter(function (x) { return SCHEMES[x.scheme]; })[0];
+    if (!u) return "";
+    var s = SCHEMES[u.scheme], keys = Object.keys(s.parts).filter(function (k) { return !s.parts[k].opt; });
+    function draw(under) { return keys.filter(function (k) { return !!s.parts[k].under === under; }).map(function (k) { return s.parts[k].svg; }).join(""); }
+    return '<div class="sum-card sum-unit"><div class="sum-head">Ремонт по схеме</div><a href="' + unitHref(v, u) + '" aria-label="' + esc(u.title) + '"><svg class="scheme" viewBox="' + s.box + '" aria-hidden="true">' +
+      s.svg + draw(true) + (s.over || "") + draw(false) + '</svg></a><ul class="sum-units">' +
+      v.units.map(function (x) { return '<li><a href="' + unitHref(v, x) + '">' + esc(x.title) + "</a></li>"; }).join("") + "</ul></div>";
+  }
   function summaryHtml(v) {
     var cards = SUM_CARDS.map(function (card) {
       var items = card.to === "timing" ? timingSumItems(v.sections.timing) :
@@ -420,7 +429,7 @@
           .map(function (r) { return sumRowHtml(nameOf(r), sumBig(r), r.spec, r.note); });
       return items.length ? sumCardHtml(v, card, items) : "";
     }).join("");
-    return cards ? '<div class="sum-grid">' + cards + "</div>"
+    return cards ? '<div class="sum-grid">' + cards + unitsCardHtml(v) + "</div>"
       : '<div class="plaque"><b>Данных пока нет</b><div class="muted">Можно заполнить в режиме редактирования</div></div>';
   }
   // Строки раздела для поиска; у таймингов и заметок строки собираются из полей
@@ -511,6 +520,7 @@
     app.innerHTML = html;
     var box = $("#module");
     function drawMain() {
+      box.classList.toggle("plain", isSum);
       if (unit) { renderUnit(box, v, unit); return; }
       if (!isSum) { renderModule(box, v, sec); return; }
       box.innerHTML = "<h2>Сводка</h2>" +(editing ? '<p class="hint">Сводка собирается автоматически, правьте данные в разделах.</p>' : "") + summaryHtml(v);
@@ -519,7 +529,7 @@
     var vs = $("#vsearch");
     vs.addEventListener("input", function () {
       var q = vs.value.trim();
-      if (q.length < 2) drawMain(); else box.innerHTML = vehicleSearchHtml(v, q);
+      if (q.length < 2) drawMain(); else { box.classList.remove("plain"); box.innerHTML = vehicleSearchHtml(v, q); }
     });
     var act = $(".modules a.active");
     if (act && window.innerWidth < 900) act.parentNode.scrollLeft = act.offsetLeft - 20;
@@ -1024,9 +1034,6 @@
     e.preventDefault(); inp.focus();
   });
   renderBanner();
-  // Высота шапки меняется на телефоне (два ряда): липкие панели берут её из переменной
-  function setTopH() { document.documentElement.style.setProperty("--topbar-h", $(".topbar").offsetHeight + "px"); }
-  setTopH(); window.addEventListener("resize", setTopH);
   window.addEventListener("hashchange", route);
   route();
 })();

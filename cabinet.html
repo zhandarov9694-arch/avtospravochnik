@@ -5,22 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Кабинет автосервиса — АвтоСправочник</title>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/cabinet.css">
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-text">АвтоСправочник</span>
-    </a>
-    <nav class="topnav">
-      <a href="catalog.html#/">Автомобили</a>
-      <a href="catalog.html#/dtc">Коды ошибок</a>
-      <a href="catalog.html#/data">Данные</a>
+<body class="shell">
+  <header class="side">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">АвтоСправочник</span></a>
+    <nav class="topnav" aria-label="Главное меню">
+      <a href="catalog.html#/" data-nav="home">Автомобили</a>
+      <a href="catalog.html#/dtc" data-nav="dtc">Коды ошибок</a>
+      <a href="catalog.html#/data" data-nav="data">Данные сайта</a>
+      <p class="side-t">Мой автосервис</p>
       <a href="cabinet.html" class="active">Кабинет</a>
     </nav>
+    <div class="tabs" id="cab-tabs"></div>
   </header>
   <main id="app" class="app"></main>
   <footer class="footer">Кабинет · данные хранятся только в этом браузере · делайте резервную копию (вкладка «Данные»)</footer>

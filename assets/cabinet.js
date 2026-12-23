@@ -73,21 +73,25 @@
       else offline();
     }, offline);
   }
-  function local() { db = load(); render(); }
+  function local() { db = load(); tab = wanted() || tab; render(); }
+  function wanted() { return (location.hash.match(/^#(orders|clients|reports)$/) || [])[1]; } // ссылки из меню справочника
   function start() {
     document.querySelector(".footer").textContent = "Кабинет · данные хранятся на сервере · вход: " + me.login;
-    tab = { owner: "home", master: "orders", viewer: "market", admin: "shops" }[me.role]; render();
+    tab = wanted() || { owner: "home", master: "orders", viewer: "market", admin: "shops" }[me.role]; render();
   }
   function logout() { api("POST", "logout", {}).then(boot, function () { alert("Нет связи с сервером, вы ещё не вышли."); }); }
   function viewerCard() { // наблюдателю кабинет закрыт, доступен только справочник
+    $("cab-tabs").innerHTML = "";
     app.innerHTML = '<div class="cab-card"><h2>Вам открыт автосправочник</h2><p>Заказ-наряды и клиентов видят руководитель и мастера.</p><a class="cab-btn" href="catalog.html">Открыть автосправочник</a> <button class="cab-btn ghost" id="out">Выйти</button></div>';
     $("out").onclick = logout;
   }
   function offline() { // в браузер не переключаемся: иначе часть нарядов останется мимо базы
+    $("cab-tabs").innerHTML = "";
     app.innerHTML = '<div class="cab-card"><h2>Нет связи с сервером</h2><p>Кабинет откроется, когда связь появится.</p><button class="cab-btn" id="again">Попробовать ещё раз</button></div>';
     $("again").onclick = boot;
   }
   function loginForm() {
+    $("cab-tabs").innerHTML = "";
     document.querySelector(".footer").textContent = "Кабинет · вход для сотрудников";
     app.innerHTML = '<div class="cab-card cab-login"><h2>Вход в кабинет</h2><form id="f"><div class="cab-form"><label>Логин<input name="login" autocomplete="username" autocapitalize="none" required></label>' +
       '<label>Пароль<input name="pass" type="password" autocomplete="current-password" required></label></div><p id="err" class="debt" role="alert"></p><button class="cab-btn">Войти</button></form></div>';
@@ -145,11 +149,12 @@
       if (!tabs.length) return viewerCard();
       if (!tabs.some(function (t) { return t[0] === tab; })) tab = tabs[0][0]; // вкладку могли закрыть, пока кабинет открыт
     }
-    app.innerHTML = '<div class="tabs">' + tabs.map(function (t) {
+    $("cab-tabs").innerHTML = tabs.map(function (t) {
       return '<button data-tab="' + t[0] + '"' + (t[0] === tab ? ' class="on"' : "") + ">" + t[1] + "</button>";
-    }).join("") + (me ? '<button id="out">Выйти</button>' : "") + '</div><div id="view"></div>';
+    }).join("") + (me ? '<button id="out">Выйти</button>' : "");
+    app.innerHTML = '<div id="view"></div>';
     if (me) $("out").onclick = logout;
-    app.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; openClient = editOrder = filt.log = null; refresh(); }; });
+    $("cab-tabs").querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { if (busy) return; tab = b.dataset.tab; openClient = editOrder = filt.log = null; refresh(); }; });
     ({ home: viewHome, orders: viewOrders, clients: viewClients, masters: viewMasters, expenses: viewExpenses, reports: viewReports, data: viewData, log: viewLog, market: viewMarket, shops: viewAdmin })[tab]();
     labelCells();
   }
@@ -391,7 +396,7 @@
       "<h3>Работы и запчасти</h3><div id='lines'>" + (o ? o.lines : [null]).map(lineHtml).join("") + '</div><button type="button" class="cab-btn ghost" id="add">+ Строка</button>' +
       "<h3>Платежи</h3><div id='pays'>" + (o ? o.payments : []).map(payHtml).join("") + '</div><button type="button" class="cab-btn ghost" id="addp">+ Платёж</button>' +
       '<div class="cab-total" id="sum"></div><button class="cab-btn">' + (o ? "Сохранить" : "Создать") + '</button> <button type="button" class="cab-btn ghost" id="cancel">' + (o ? "Закрыть" : "Отмена") + "</button>" +
-      (o ? ' <button type="button" class="cab-btn ghost" id="print">🖨 Печать</button> ' + (me && me.role === "owner" ? '<button type="button" class="cab-btn ghost" id="hist">История правок</button> ' : "") + '<button type="button" class="cab-btn ghost" id="del">Удалить</button>' : "") + "</form></div>";
+      (o ? ' <button type="button" class="cab-btn ghost" id="print">Печать</button> ' + (me && me.role === "owner" ? '<button type="button" class="cab-btn ghost" id="hist">История правок</button> ' : "") + '<button type="button" class="cab-btn ghost" id="del">Удалить</button>' : "") + "</form></div>";
   }
 
   function viewOrders() {
