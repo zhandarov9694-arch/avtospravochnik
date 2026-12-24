@@ -143,6 +143,17 @@ CREATE TABLE IF NOT EXISTS sessions (
   expires timestamptz NOT NULL
 );
 
+-- Чаты с ИИ-помощником: у каждого входа свои, руководитель чужих не видит. Привязаны к входу, а не к сервису: помощник есть и у администратора
+CREATE TABLE IF NOT EXISTS ai_chats (
+  id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id int NOT NULL DEFAULT current_setting('app.user')::int REFERENCES users ON DELETE CASCADE,
+  car text NOT NULL,                    -- номер записи справочника, пусто — без машины
+  title text NOT NULL,                  -- первый вопрос
+  at timestamptz NOT NULL DEFAULT now(), -- последний ответ
+  talk jsonb NOT NULL                   -- [{ q, text, rows, own, off }]
+);
+CREATE INDEX IF NOT EXISTS ai_chats_user ON ai_chats (user_id, at);
+
 -- Журнал: кто, когда и что изменил. Только добавление; вход мастера могут удалить, поэтому логин текстом.
 CREATE TABLE IF NOT EXISTS audit (
   shop_id int NOT NULL DEFAULT current_setting('app.shop')::int REFERENCES shops,
@@ -180,6 +191,10 @@ CREATE POLICY shop ON shops USING (id = current_setting('app.shop')::int);
 ALTER TABLE sessions ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS shop ON sessions;
 CREATE POLICY shop ON sessions USING (user_id IN (SELECT id FROM users)); -- users здесь уже только своего сервиса
+ALTER TABLE ai_chats ENABLE ROW LEVEL SECURITY; -- app.user ставит mine() в index.js
+DROP POLICY IF EXISTS mine ON ai_chats;
+CREATE POLICY mine ON ai_chats USING (user_id = current_setting('app.user')::int);
+GRANT SELECT, INSERT, UPDATE, DELETE ON ai_chats TO sto_cabinet;
 GRANT SELECT, INSERT, UPDATE, DELETE ON clients, cars, masters, orders, order_lines, payments, expenses, items, users TO sto_cabinet;
 GRANT SELECT, UPDATE ON shops TO sto_cabinet;
 GRANT SELECT, DELETE ON sessions TO sto_cabinet;

@@ -242,7 +242,7 @@
     }
     if (parts[0] === "v" && parts[1]) { setNav("home"); renderVehicle(app, parts[1], parts[2] || "summary", parts[3]); }
     else if (parts[0] === "make" && parts[1] !== undefined) { setNav("home"); renderMake(app, parts[1]); }
-    else if (parts[0] === "ask") { setNav("ask"); renderAsk(app, parts[1]); }
+    else if (parts[0] === "ask") { setNav("ask"); renderAsk(app, parts[1] || "", parts[2]); }
     else if (parts[0] === "dtc") { setNav("dtc"); renderDtc(app, parts[1] || ""); }
     else if (parts[0] === "data") { setNav("data"); renderDataPage(app); }
     else { setNav("home"); document.body.classList.add("home"); renderHome(app); }
@@ -931,11 +931,12 @@
   }
 
   /* ---------- ИИ-помощник: только на сервере с ключом (server/ask.js) ---------- */
-  var ai = { on: false, signed: false }, talks = {}, asking = false; // talks: машина → [{ q, text, rows, error }], живёт до обновления страницы
+  // Чаты хранит сервер. Чат: { id (null, пока нет ответа), car, talk: [{ q, text, rows, own, off, error }] }
+  var ai = { on: false, signed: false }, aiChats = null, aiCur = null, aiBusy = null; // список, открытый чат, чат, который ждёт ответа
   var ASK_EX = ["Сколько масла заливать и какого?", "Какой момент затяжки у колёсных болтов?", "Когда менять ремень или цепь ГРМ?", "Какие частые неисправности?"];
   var ASK_ANY = ["Стучит спереди на мелких кочках, что проверить?", "Чем отличаются масла 5W-30 и 5W-40?", "Не заводится на холодную, с чего начать?", "Как прокачать тормоза?"];
-  function askApi(body) {
-    return fetch("api/ask", body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) {
+  function askApi(path, body, method) {
+    return fetch("api/ask" + (path ? "/" + path : ""), method ? { method: method } : body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) {
       return r.json().then(function (d) { if (!r.ok) { if (r.status === 401) ai.signed = false; throw new Error(d.error); } return d; });
     });
   }
@@ -954,58 +955,94 @@
         '<a href="' + esc(r.href) + '">' + esc(r.kind) + "</a></li>";
     }).join("") + "</ul>" : "") + '<p class="hint">' + (m.rows.length ? "Текст написал ИИ, точные данные — в строках справочника. " : "") + 'Перед работой сверьте с руководством. Создано ИИ с помощью Cloud.ru Evolution Foundation Models.</p>';
   }
-  function renderAsk(app, id) {
-    var v = id && findVehicle(id), pick = id && !v, head = '<div class="ai"><h1>ИИ-помощник</h1>';
+  function aiError(e) { return e instanceof TypeError || e instanceof SyntaxError ? "Нет связи с сервером." : e.message; }
+  function aiHref(c) { return "#/ask/c/" + c.id; }
+  function loadChats() { return askApi("all").then(function (d) { aiChats = d; drawChats(); }, function () {}); }
+  function drawChats() {
+    var box = $("#ai-list"); if (!box) return;
+    $("#ai-count").textContent = aiChats ? "Мои чаты: " + aiChats.length : "Мои чаты";
+    box.innerHTML = (aiChats || []).map(function (c) {
+      var v = findVehicle(c.car), on = aiCur && aiCur.id === c.id;
+      return '<div class="ai-item' + (on ? " on" : "") + '"><a href="' + aiHref(c) + '"' + (on ? ' aria-current="true"' : "") + "><b>" + esc(c.title) + "</b><span>" +
+        esc([v ? vehicleTitle(v) : "", new Date(c.at).toLocaleDateString("ru", { day: "numeric", month: "short" })].filter(filled).join(", ")) + "</span></a>" +
+        '<button type="button" class="btn-icon" data-del="' + esc(c.id) + '" aria-label="' + esc("Удалить чат: " + c.title) + '" title="Удалить чат">✕</button></div>';
+    }).join("") || (aiChats ? '<p class="muted">Здесь появятся ваши чаты.</p>' : "");
+    $all("[data-del]", box).forEach(function (b) {
+      b.onclick = function () {
+        if (!confirm("Удалить этот чат? Вернуть его нельзя.")) return;
+        askApi(b.getAttribute("data-del"), null, "DELETE").catch(function (e) { if (e.message !== "Этот чат удалён.") throw e; }).then(function () {
+          if (aiCur && String(aiCur.id) === b.getAttribute("data-del")) { aiCur = null; location.hash = "#/ask"; }
+          return loadChats();
+        }).catch(function (e) { toast(aiError(e)); });
+      };
+    });
+  }
+  function redrawAsk(text) { // перерисовать открытый чат, не потеряв набранное
+    var box = $("#ai-q"); if (!box) return;
+    var draft = box.value || text || "", focus = document.activeElement === box;
+    route();
+    if (box = $("#ai-q")) { box.value = draft; if (focus) box.focus({ preventScroll: true }); }
+  }
+  function sendAsk(c, q) {
+    q = q.trim(); if (!q || aiBusy) return;
+    var m = { q: q }, isNew = !c.id;
+    c.talk.push(m); aiBusy = c; $("#ai-q").value = ""; redrawAsk();
+    askApi("", { chat: c.id, id: c.car, q: q }).then(function (d) {
+      m.text = d.text; m.rows = d.rows; m.own = d.own; m.off = d.off; c.id = d.chat;
+      loadChats();
+    }, function (e) { m.error = aiError(e) + " Отправьте вопрос ещё раз."; }).then(function () {
+      aiBusy = null;
+      if (isNew && c.id && aiCur === c && /^#\/ask(\/(?!pick|c\/)|\/?$)/.test(location.hash)) history.replaceState(null, "", aiHref(c)); // обновление страницы откроет этот же чат
+      redrawAsk(m.error && aiCur === c ? q : "");
+    });
+  }
+  function renderAsk(app, id, chatId) {
     if (!ai.on || !ai.signed) {
-      app.innerHTML = head + '<div class="card">' + (ai.on ? '<p>Помощник отвечает сотрудникам подключённых автосервисов.</p><a class="btn btn-primary" href="cabinet.html">Войти в кабинет</a>'
+      app.innerHTML = '<div class="ai"><h1>ИИ-помощник</h1><div class="card">' + (ai.on ? '<p>Помощник отвечает сотрудникам подключённых автосервисов.</p><a class="btn btn-primary" href="cabinet.html">Войти в кабинет</a>'
         : "<p>Здесь помощник не подключён. Справочник работает как обычно.</p>") + "</div></div>";
       return;
     }
-    if (pick) {
-      app.innerHTML = head + '<p class="lead">Выберите машину: возьму её данные из справочника. <a href="#/ask">Спросить без машины</a></p><div class="field"><label for="ai-car">Марка и модель</label>' +
-        '<input id="ai-car" type="search" autocomplete="off" placeholder="Например: кобальт"></div><div class="vehicle-grid ai-cars" id="ai-cars"></div></div>';
-      var inp = $("#ai-car"), cars = function () {
-        var q = norm(inp.value.trim()).split(/\s+/), found = inp.value.trim() ? visibleVehicles().filter(function (c) {
-          var hay = norm([c.make, c.model, c.years, c.engine, c.engineCode, ruAliases(c)].join(" "));
-          return q.every(function (w) { return hay.indexOf(w) >= 0; });
-        }).slice(0, 12) : recentIds().map(findVehicle).filter(Boolean).slice(0, 4);
-        $("#ai-cars").hidden = !found.length && !inp.value.trim();
-        $("#ai-cars").innerHTML = found.map(function (c) { return vehicleCardHtml(c, true).replace('href="#/v/', 'href="#/ask/'); }).join("") || '<p class="ai-none">Такой машины в справочнике нет.</p>';
-      };
-      inp.addEventListener("input", cars); cars(); inp.focus();
+    if (id === "pick") return renderPick(app);
+    var saved = id === "c";
+    aiCur = [aiCur, aiBusy].filter(function (c) { return c && (saved ? String(c.id) === chatId : !c.id && c.car === id); })[0] || (saved ? null : { id: null, car: findVehicle(id) ? id : "", talk: [] });
+    var c = aiCur, v = c && c.car && findVehicle(c.car), wide = window.innerWidth > 900;
+    app.innerHTML = '<div class="ai-wrap"><details class="ai-side"' + (wide ? " open" : "") + '><summary id="ai-count">Мои чаты</summary><div id="ai-list"></div></details>' +
+      '<div class="ai"><div class="ai-head"><h1>ИИ-помощник</h1><a class="btn" href="#/ask" id="ai-new">Новый чат</a></div>' +
+      (c ? '<p class="lead">' + (v ? esc(vehicleTitle(v)) + '<span class="ai-sub">' + esc(vehicleSub(v)) + '</span><a href="#/ask/pick">Другая машина</a> <a href="#/v/' + encodeURIComponent(v.id) + '">Карточка</a>'
+        : c.talk.length ? 'Разговор без машины. <a href="#/ask/pick">Начать чат по машине</a>' : 'Спросите о ремонте, обслуживании или выборе авто. <a href="#/ask/pick">Выбрать машину</a>, чтобы ответить по её данным.') + "</p>" +
+      '<div class="ai-log" id="ai-log"></div><form class="ai-form" id="ai-form"><label for="ai-q">' + (v ? "Вопрос по этой машине" : "Вопрос про автомобиль") + '</label><div>' +
+      '<textarea id="ai-q" rows="2" maxlength="500" placeholder="Например: ' + (v ? "какой момент у болтов стойки?" : "гудит на скорости, что это?") + '"></textarea><button class="btn btn-primary"' + (aiBusy ? " disabled" : "") + ">Спросить</button></div>" +
+      '<p class="hint">Помощник учитывает последние вопросы этого чата. Они уходят в Cloud.ru (Россия): не пишите имена, телефоны, госномера и VIN.</p></form>' : '<p class="ai-wait" id="ai-load" role="status">Открываю чат…</p>') + "</div></div>";
+    drawChats(); if (!aiChats) loadChats();
+    if (!c) {
+      askApi(encodeURIComponent(chatId || "0")).then(function (d) {
+        if (location.hash !== aiHref(d)) return;
+        aiCur = d; route();
+      }, function (e) { var p = $("#ai-load"); if (p) { p.className = "ai-err"; p.textContent = aiError(e); } });
       return;
     }
-    var key = v ? v.id : "", talk = talks[key] = talks[key] || [];
-    app.innerHTML = head + '<p class="lead">' + (v ? esc(vehicleTitle(v)) + '<span class="ai-sub">' + esc(vehicleSub(v)) + '</span><a href="#/ask/pick">Другая машина</a> <a href="#/v/' + encodeURIComponent(v.id) + '">Карточка</a> <a href="#/ask">Без машины</a>'
-      : 'Спросите о ремонте, обслуживании или выборе авто. <a href="#/ask/pick">Выбрать машину</a>, чтобы ответить по её данным.') + "</p>" +
-      '<div class="ai-log" id="ai-log"></div><form class="ai-form" id="ai-form"><label for="ai-q">' + (v ? "Вопрос по этой машине" : "Вопрос про автомобиль") + '</label><div>' +
-      '<textarea id="ai-q" rows="2" maxlength="500" placeholder="Например: ' + (v ? "какой момент у болтов стойки?" : "гудит на скорости, что это?") + '"></textarea><button class="btn btn-primary">Спросить</button></div>' +
-      '<p class="hint">Вопрос уходит в Cloud.ru (Россия): не пишите имена, телефоны, госномера и VIN.</p></form></div>';
-    var box = $("#ai-q"), btn = $("#ai-form button");
-    function draw() {
-      if (!document.body.contains(box)) return; // ушли на другую страницу, ответ останется в talks
-      btn.disabled = asking;
-      $("#ai-log").innerHTML = talk.length ? talk.map(function (m) { return '<p class="ai-q">' + esc(m.q) + '</p><div class="ai-a">' + answerHtml(m) + "</div>"; }).join("")
-        : '<div class="ai-ex">' + (v ? ASK_EX : ASK_ANY).map(function (x) { return '<button type="button" class="btn">' + esc(x) + "</button>"; }).join("") + "</div>";
-      $all(".ai-ex button").forEach(function (b) { b.onclick = function () { ask(b.textContent); }; });
-      var last = $all(".ai-q").pop(); if (last) last.scrollIntoView({ block: "start" });
-    }
-    function ask(q) {
-      q = q.trim(); if (!q || asking) return;
-      var past = talk.filter(function (x) { return x.text && !x.off; }).slice(-3).map(function (x) { return { q: x.q, text: x.text }; });
-      var m = { q: q }; talk.push(m); asking = true; box.value = ""; draw();
-      askApi({ id: key, q: q, past: past }).then(function (d) { m.text = d.text; m.rows = d.rows; m.own = d.own; m.off = d.off; }, function (e) {
-        m.error = e instanceof TypeError || e instanceof SyntaxError ? "Нет связи с сервером. Вопрос остался в поле, отправьте ещё раз." : e.message;
-        if (!box.value) box.value = q;
-      }).then(function () { 
-        asking = false; if (document.body.contains(box)) return draw();
-        var other = $("#ai-q"), draft = other && other.value; // открыт уже другой чат: перерисовать, не потеряв набранное
-        if (other) { route(); $("#ai-q").value = draft; }
-      });
-    }
-    $("#ai-form").onsubmit = function (e) { e.preventDefault(); ask(box.value); };
-    box.onkeydown = function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(box.value); } };
-    draw();
+    $("#ai-log").innerHTML = c.talk.length ? c.talk.map(function (m) { return '<p class="ai-q">' + esc(m.q) + '</p><div class="ai-a">' + answerHtml(m) + "</div>"; }).join("")
+      : '<div class="ai-ex">' + (v ? ASK_EX : ASK_ANY).map(function (x) { return '<button type="button" class="btn">' + esc(x) + "</button>"; }).join("") + "</div>";
+    $all(".ai-ex button").forEach(function (b) { b.onclick = function () { sendAsk(c, b.textContent); }; });
+    var box = $("#ai-q");
+    $("#ai-form").onsubmit = function (e) { e.preventDefault(); sendAsk(c, box.value); };
+    box.onkeydown = function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendAsk(c, box.value); } };
+    $("#ai-new").onclick = function () { if (!c.id && c !== aiBusy) { aiCur = null; if (location.hash === "#/ask") route(); } }; // остался вопрос с ошибкой: начать с чистого
+    var last = $all(".ai-q").pop();
+    if (last) setTimeout(function () { last.scrollIntoView({ block: "start" }); }, 0); // после прокрутки вверх в route()
+  }
+  function renderPick(app) {
+    app.innerHTML = '<div class="ai"><h1>ИИ-помощник</h1><p class="lead">Выберите машину: возьму её данные из справочника. <a href="#/ask">Спросить без машины</a></p><div class="field"><label for="ai-car">Марка и модель</label>' +
+      '<input id="ai-car" type="search" autocomplete="off" placeholder="Например: кобальт"></div><div class="vehicle-grid ai-cars" id="ai-cars"></div></div>';
+    var inp = $("#ai-car"), cars = function () {
+      var q = norm(inp.value.trim()).split(/\s+/), found = inp.value.trim() ? visibleVehicles().filter(function (c) {
+        var hay = norm([c.make, c.model, c.years, c.engine, c.engineCode, ruAliases(c)].join(" "));
+        return q.every(function (w) { return hay.indexOf(w) >= 0; });
+      }).slice(0, 12) : recentIds().map(findVehicle).filter(Boolean).slice(0, 4);
+      $("#ai-cars").hidden = !found.length && !inp.value.trim();
+      $("#ai-cars").innerHTML = found.map(function (c) { return vehicleCardHtml(c, true).replace('href="#/v/', 'href="#/ask/'); }).join("") || '<p class="ai-none">Такой машины в справочнике нет.</p>';
+    };
+    inp.addEventListener("input", cars); cars(); inp.focus();
   }
 
   /* ---------- Поиск ---------- */

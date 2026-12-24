@@ -65,7 +65,7 @@ const numbers = (s) => (flat(s).match(/\d+(?:\.\d+)?/g) || []).map(Number);
 function check(raw, rows) {
   if (raw.auto !== true) return { off: true, text: OFF, rows: [] };
   const picked = [...new Set(Array.isArray(raw.rows) ? raw.rows : [])].filter((n) => Number.isInteger(n) && rows[n - 1]).slice(0, 12).map((n) => rows[n - 1]);
-  const text = typeof raw.answer === "string" ? raw.answer.replace(/\s*\[\d+(?:,\s*\d+)*\]|\s*\(строк[аи] [\d\s,–-]+\)|строк[аи] \d+:\s*/gi, "").replace(/\*\*|^#+ /gm, "").trim().slice(0, 4000) : "";
+  const text = typeof raw.answer === "string" ? raw.answer.replace(/\s*\[\d+(?:,\s*\d+)*\]|\s*\(строк[аи] [\d\s,–-]+\)|строк[аи] \d+:\s*/gi, "").replace(/\*\*|^#+ /gm, "").replace(/\0/g, "").trim().slice(0, 4000).toWellFormed() : ""; // иначе база не примет текст
   if (!text && !picked.length) throw fail("Помощник ответил непонятно. Задайте вопрос ещё раз.");
   // число, которого нет в выбранных строках, модель взяла из своей памяти: страница об этом предупреждает
   const known = new Set(numbers(picked.map((r) => [r.name, r.value, r.note].join(" ; ")).join(" ; ")));

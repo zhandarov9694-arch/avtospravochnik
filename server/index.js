@@ -35,6 +35,33 @@ const info = (x) => Object.fromEntries(Object.entries(INFO).map(([k, max]) => [k
 function list(v, max = 1000) { if (!Array.isArray(v) || v.length > max) throw fail(400, "Неверный список."); return v; }
 function version(v) { if (!Number.isInteger(v) || v < 1) throw fail(400, "Неверная версия записи."); return v; }
 
+/* ---------- Чаты с ИИ-помощником ---------- */
+const AI_CHATS = 200, AI_TALK = 100, AI_PAST = 6; // чатов у человека, вопросов в чате, сколько прошлых видит модель
+// как tenant(), но граница — сам человек: база отдаёт только его чаты
+const mine = (pool, me, fn) => tx(pool, async (q) => {
+  await q.query("SET LOCAL ROLE sto_cabinet");
+  await q.query("SELECT set_config('app.user', $1, true)", [String(me.id)]);
+  return fn(q);
+});
+async function talkTo(pool, me, ask, x, count) {
+  const q = must(x.q, "вопрос").toWellFormed(), chat = x.chat == null ? null : int(String(x.chat));
+  const old = await mine(pool, me, async (db) => {
+    if (chat) return (await db.query("SELECT car, talk FROM ai_chats WHERE id = $1", [chat])).rows[0];
+    if ((await db.query("SELECT count(*)::int AS n FROM ai_chats")).rows[0].n >= AI_CHATS) throw fail(409, "Чатов уже " + AI_CHATS + ". Удалите ненужные.");
+  });
+  if (chat && !old) throw fail(404, "Этот чат удалён.");
+  if (old && old.talk.length >= AI_TALK) throw fail(409, "Чат стал слишком длинным. Начните новый.");
+  count();
+  const car = old ? old.car : str(x.id);
+  // модель отвечает до минуты, соединение с базой на это время не занимаем
+  const a = await ask(car, q, old ? old.talk.filter((m) => !m.off).slice(-AI_PAST) : []);
+  const saved = await mine(pool, me, (db) => old
+    ? db.query("UPDATE ai_chats SET talk = talk || jsonb_build_array($2::jsonb), at = now() WHERE id = $1 RETURNING id", [chat, JSON.stringify({ q, ...a })])
+    : db.query("INSERT INTO ai_chats (car, title, talk) VALUES ($1, $2, jsonb_build_array($3::jsonb)) RETURNING id", [car, q.slice(0, 120).toWellFormed(), JSON.stringify({ q, ...a })]));
+  if (!saved.rowCount) throw fail(404, "Этот чат удалён.");
+  return { ...a, chat: saved.rows[0].id };
+}
+
 /* ---------- Граница между автосервисами ---------- */
 // Все данные кабинета читаются и пишутся только здесь: под ролью sto_cabinet база видит один сервис (schema.sql).
 // pool.query напрямую обходит эту границу, поэтому он только для входа, сессий и администратора.
@@ -357,13 +384,15 @@ function createApp(pool, model = cloudru) { // model подменяют тест
     if (req.method !== "GET" && !["same-origin", "none", undefined].includes(req.headers["sec-fetch-site"])) throw fail(403, "Запрос с другого сайта отклонён.");
     if (req.method === "POST" && kind === "login") return login(req, res);
     const me = await who(req);
-    if (kind === "ask" && req.method === "GET") return send(res, 200, { on: !!process.env.CLOUDRU_API_KEY, signed: !!me });
+    if (kind === "ask" && req.method === "GET" && !key) return send(res, 200, { on: !!process.env.CLOUDRU_API_KEY, signed: !!me });
     if (!me) throw fail(401, "Нужно войти.");
-    if (kind === "ask" && req.method === "POST") { // без tenant(): модель отвечает до минуты, соединение с базой на это время не занимаем
-      const x = await body(req, 5e4), q = must(x.q, "вопрос");
-      attempt("ask:" + me.id, 20);
-      const past = list(x.past || [], 3).map((p) => ({ q: str(p && p.q), text: str(p && p.text, 4000) }));
-      return send(res, 200, await ask(str(x.id), q, past));
+    if (kind === "ask" && !key && req.method === "POST") return send(res, 200, await talkTo(pool, me, ask, await body(req, 1e4), () => attempt("ask:" + me.id, 20)));
+    if (kind === "ask" && key === "all" && req.method === "GET") return send(res, 200, (await mine(pool, me, (q) => q.query("SELECT id, car, title, at FROM ai_chats ORDER BY at DESC, id DESC"))).rows);
+    if (kind === "ask" && key && (req.method === "GET" || req.method === "DELETE")) {
+      const sql = req.method === "GET" ? "SELECT id, car, talk FROM ai_chats WHERE id = $1" : "DELETE FROM ai_chats WHERE id = $1 RETURNING id";
+      const r = (await mine(pool, me, (q) => q.query(sql, [int(key)]))).rows[0];
+      if (!r) throw fail(404, "Этот чат удалён.");
+      return send(res, 200, r);
     }
     if (req.method === "GET" && kind === "state") return send(res, 200, await stateOf(me));
     if (req.method === "POST" && kind === "logout") {

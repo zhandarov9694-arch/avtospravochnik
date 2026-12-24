@@ -535,9 +535,8 @@ test("ИИ-помощник: только про авто, строки из б�
   r = (await ask(m1, "ступица 90 Нм?")).body;
   assert.equal(r.own, true); assert.equal(r.rows[0].value, "200–250 Н·м"); // чужое число помечено, рядом верное из базы
   reply = { auto: true, rows: [], answer: "Проверьте стойки стабилизатора." };
-  r = (await call(m1, "POST", "ask", { q: "а на холодную?", past: [{ q: "стучит спереди", text: "Проверьте опоры" }] })).body; // без машины
-  assert.equal(r.own, true); assert.match(r.text, /стабилизатора/); assert.match(asked[1].content, /стучит спереди[^]*Проверьте опоры[^]*а на холодную/);
-  assert.equal((await call(m1, "POST", "ask", { q: "x", past: [1, 2, 3, 4] })).status, 400);
+  r = (await ask(m1, "стучит", "")).body; // без машины
+  assert.equal(r.own, true); assert.match(r.text, /стабилизатора/);
   let last; for (let i = 0; i < 20; i++) last = await ask(m1, "ещё");
   assert.equal(last.status, 429);
 });
@@ -545,4 +544,37 @@ test("ИИ-помощник без ключа выключен, кабинет �
   await assert.rejects(require("./ask").cloudru([], ""), { status: 503 });
   const r = await call(null, "GET", "ask");
   assert.equal(r.status, 200); assert.equal(r.body.signed, false);
+});
+test("чаты с ИИ: сохраняются, модель видит прошлое этого чата, чужие не открыть даже руководителю", async () => {
+  const ask = (sid, d) => call(sid, "POST", "ask", d), say = (answer, auto = true) => { reply = { auto, rows: [], answer }; };
+  say("Проверьте опоры\0 \ud800"); // такое база в jsonb не примет, если не почистить
+  const a = (await ask(m1, { q: "стучит спереди" })).body;
+  assert.ok(a.chat);
+  say("", false); await ask(m1, { chat: a.chat, q: "сварить борщ" });
+  say("Тогда втулки"); await ask(m1, { chat: a.chat, q: "а на холодную?" });
+  assert.match(asked[1].content, /стучит спереди[^]*Проверьте опоры[^]*а на холодную/); assert.doesNotMatch(asked[1].content, /борщ/);
+  await ask(m1, { id: "chevrolet-cobalt", q: "другой чат" });
+  assert.doesNotMatch(asked[1].content, /стучит спереди/); // чаты не смешиваются
+  const all = (await call(m1, "GET", "ask/all")).body;
+  assert.deepEqual(all.map((c) => [c.title, c.car]), [["другой чат", "chevrolet-cobalt"], ["стучит спереди", ""]]);
+  assert.deepEqual((await call(m1, "GET", "ask/" + a.chat)).body.talk.map((m) => [m.q, !!m.off]), [["стучит спереди", false], ["сварить борщ", true], ["а на холодную?", false]]);
+  // чужое: руководитель того же сервиса, без входа, мусор в адресе
+  assert.deepEqual((await call(owner, "GET", "ask/all")).body, []);
+  assert.equal((await call(owner, "GET", "ask/" + a.chat)).status, 404);
+  assert.equal((await call(owner, "DELETE", "ask/" + a.chat)).status, 404);
+  assert.equal((await ask(owner, { chat: a.chat, q: "x" })).status, 404);
+  assert.equal((await call(null, "GET", "ask/all")).status, 401);
+  assert.equal((await call(m1, "GET", "ask/1%20or%201=1")).status, 400);
+  // ошибка модели чат не портит, удалённый чат не воскресает
+  reply = { auto: true, rows: [], answer: "" };
+  assert.equal((await ask(m1, { chat: a.chat, q: "сбой" })).status, 503);
+  assert.equal((await call(m1, "GET", "ask/" + a.chat)).body.talk.length, 3);
+  assert.equal((await call(m1, "DELETE", "ask/" + a.chat)).status, 200);
+  say("ответ"); assert.equal((await ask(m1, { chat: a.chat, q: "ещё" })).status, 404);
+  // администратор без сервиса тоже может, вместе с входом уходят и чаты
+  await setUser(pool, { login: "root", pass: PASS, role: "admin" });
+  assert.equal((await ask(await login("root"), { q: "масло" })).status, 200);
+  assert.equal((await call(owner, "DELETE", "master/m1?v=1")).status, 409); // у мастера есть наряды
+  await pool.query("DELETE FROM users WHERE login IN ('m1', 'root')");
+  assert.equal((await pool.query("SELECT 1 FROM ai_chats")).rowCount, 0);
 });
