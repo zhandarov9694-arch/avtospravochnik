@@ -242,6 +242,7 @@
     }
     if (parts[0] === "v" && parts[1]) { setNav("home"); renderVehicle(app, parts[1], parts[2] || "summary", parts[3]); }
     else if (parts[0] === "make" && parts[1] !== undefined) { setNav("home"); renderMake(app, parts[1]); }
+    else if (parts[0] === "ask") { setNav("ask"); renderAsk(app, parts[1]); }
     else if (parts[0] === "dtc") { setNav("dtc"); renderDtc(app, parts[1] || ""); }
     else if (parts[0] === "data") { setNav("data"); renderDataPage(app); }
     else { setNav("home"); document.body.classList.add("home"); renderHome(app); }
@@ -503,6 +504,7 @@
     var html = '<div class="crumbs"><a href="#/">Автомобили</a> › ' + mk + " › " + esc(v.model || "") + "</div>" +
       '<div class="vehicle-top"><div class="vehicle-head"><h1 style="flex:1 1 auto;min-width:0">' + esc(vehicleTitle(v)) + "</h1>" +
       '<div class="row"><button class="btn" data-fav="' + esc(v.id) + '" aria-pressed="' + isFav + '">' + (isFav ? "В избранном" : "В избранное") + "</button>" +
+      '<a class="btn ai-only" href="#/ask/' + encodeURIComponent(v.id) + '">Спросить ИИ</a>' +
       '<button class="btn" data-act="print">Печать</button>' +
       '<button class="btn edit-only" data-act="edit-vehicle">Данные авто</button></div>' +
       '<dl class="specs">' + specs + "</dl></div></div>";
@@ -928,6 +930,77 @@
     };
   }
 
+  /* ---------- ИИ-помощник: только на сервере с ключом (server/ask.js) ---------- */
+  var ai = { on: false, signed: false }, talks = {}, asking = false; // talks: машина → [{ q, text, rows, error }], живёт до обновления страницы
+  var ASK_EX = ["Сколько масла заливать и какого?", "Какой момент затяжки у колёсных болтов?", "Когда менять ремень или цепь ГРМ?", "Какие частые неисправности?"];
+  function askApi(body) {
+    return fetch("api/ask", body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) {
+      return r.json().then(function (d) { if (!r.ok) { if (r.status === 401) ai.signed = false; throw new Error(d.error); } return d; });
+    });
+  }
+  function checkAi() {
+    if (!/^http/.test(location.protocol) || /\.github\.io$/.test(location.hostname)) return; // сервера нет
+    askApi().then(function (d) {
+      ai = d; document.body.classList.toggle("has-ai", d.on);
+      if (/^#\/ask/.test(location.hash)) route();
+    }, function () {});
+  }
+  function answerHtml(m) {
+    if (m.error) return '<p class="ai-err" role="alert">' + esc(m.error) + "</p>";
+    if (!m.rows) return '<p class="ai-wait" role="status">Ищу в справочнике… Обычно это до 20 секунд, иногда дольше.</p>';
+    return "<p>" + esc(m.text || "Вот что есть в справочнике:") + "</p>" + (m.rows.length ? '<ul class="ai-rows">' + m.rows.map(function (r) {
+      return '<li><span class="ai-name">' + esc(r.name) + "</span>" + (r.value ? "<b>" + esc(r.value) + "</b>" : "") + (r.note ? '<span class="ai-note">' + esc(r.note) + "</span>" : "") +
+        '<a href="' + esc(r.href) + '">' + esc(r.kind) + "</a></li>";
+    }).join("") + '</ul><p class="hint">Перед работой сверьте с руководством. Создано ИИ с помощью Cloud.ru Evolution Foundation Models.</p>' : "");
+  }
+  function renderAsk(app, id) {
+    var v = id && findVehicle(id), head = '<div class="ai"><h1>ИИ-помощник</h1>';
+    if (!ai.on || !ai.signed) {
+      app.innerHTML = head + '<div class="card">' + (ai.on ? '<p>Помощник отвечает сотрудникам подключённых автосервисов.</p><a class="btn btn-primary" href="cabinet.html">Войти в кабинет</a>'
+        : "<p>Здесь помощник не подключён. Справочник работает как обычно.</p>") + "</div></div>";
+      return;
+    }
+    if (!v) {
+      app.innerHTML = head + '<p class="lead">Выберите машину: отвечаю по её данным из справочника.</p><div class="field"><label for="ai-car">Марка и модель</label>' +
+        '<input id="ai-car" type="search" autocomplete="off" placeholder="Например: кобальт"></div><div class="vehicle-grid ai-cars" id="ai-cars"></div></div>';
+      var inp = $("#ai-car"), cars = function () {
+        var q = norm(inp.value.trim()).split(/\s+/), found = inp.value.trim() ? visibleVehicles().filter(function (c) {
+          var hay = norm([c.make, c.model, c.years, c.engine, c.engineCode, ruAliases(c)].join(" "));
+          return q.every(function (w) { return hay.indexOf(w) >= 0; });
+        }).slice(0, 12) : recentIds().map(findVehicle).filter(Boolean).slice(0, 4);
+        $("#ai-cars").hidden = !found.length && !inp.value.trim();
+        $("#ai-cars").innerHTML = found.map(function (c) { return vehicleCardHtml(c, true).replace('href="#/v/', 'href="#/ask/'); }).join("") || '<p class="ai-none">Такой машины в справочнике нет.</p>';
+      };
+      inp.addEventListener("input", cars); cars(); inp.focus();
+      return;
+    }
+    var talk = talks[v.id] = talks[v.id] || [];
+    app.innerHTML = head + '<p class="lead">' + esc(vehicleTitle(v)) + '<span class="ai-sub">' + esc(vehicleSub(v)) + '</span><a href="#/ask">Другая машина</a> <a href="#/v/' + encodeURIComponent(v.id) + '">Карточка</a></p>' +
+      '<div class="ai-log" id="ai-log"></div><form class="ai-form" id="ai-form"><label for="ai-q">Вопрос по этой машине</label><div>' +
+      '<textarea id="ai-q" rows="2" maxlength="500" placeholder="Например: какой момент у болтов стойки?"></textarea><button class="btn btn-primary">Спросить</button></div>' +
+      '<p class="hint">Каждый вопрос отдельный, прошлые помощник не помнит. Вопрос уходит в Cloud.ru (Россия): не пишите имена, телефоны, госномера и VIN.</p></form></div>';
+    var box = $("#ai-q"), btn = $("#ai-form button");
+    function draw() {
+      if (!document.body.contains(box)) return; // ушли на другую страницу, ответ останется в talks
+      btn.disabled = asking;
+      $("#ai-log").innerHTML = talk.length ? talk.map(function (m) { return '<p class="ai-q">' + esc(m.q) + '</p><div class="ai-a">' + answerHtml(m) + "</div>"; }).join("")
+        : '<div class="ai-ex">' + ASK_EX.map(function (x) { return '<button type="button" class="btn">' + esc(x) + "</button>"; }).join("") + "</div>";
+      $all(".ai-ex button").forEach(function (b) { b.onclick = function () { ask(b.textContent); }; });
+      var last = $all(".ai-q").pop(); if (last) last.scrollIntoView({ block: "start" });
+    }
+    function ask(q) {
+      q = q.trim(); if (!q || asking) return;
+      var m = { q: q }; talk.push(m); asking = true; box.value = ""; draw();
+      askApi({ id: v.id, q: q }).then(function (d) { m.text = d.text; m.rows = d.rows; }, function (e) {
+        m.error = e instanceof TypeError || e instanceof SyntaxError ? "Нет связи с сервером. Вопрос остался в поле, отправьте ещё раз." : e.message;
+        if (!box.value) box.value = q;
+      }).then(function () { asking = false; if (document.body.contains(box)) draw(); else if (/^#\/ask\//.test(location.hash)) route(); });
+    }
+    $("#ai-form").onsubmit = function (e) { e.preventDefault(); ask(box.value); };
+    box.onkeydown = function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(box.value); } };
+    draw();
+  }
+
   /* ---------- Поиск ---------- */
   function searchAll(q) {
     q = norm(q.trim()); if (q.length < 2) return [];
@@ -1036,4 +1109,5 @@
   renderBanner();
   window.addEventListener("hashchange", route);
   route();
+  checkAi();
 })();

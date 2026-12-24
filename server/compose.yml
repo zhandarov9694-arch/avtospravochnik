@@ -12,7 +12,7 @@ services:
   app:
     build: { context: .., dockerfile: server/Dockerfile }
     restart: unless-stopped
-    environment: { DATABASE_URL: "postgres://sto:${DB_PASSWORD}@db/sto" }
+    environment: { DATABASE_URL: "postgres://sto:${DB_PASSWORD}@db/sto", CLOUDRU_API_KEY: "${CLOUDRU_API_KEY:-}" } # без ключа ИИ-помощник выключен
     volumes: ["photos:/photos"] # фото барахолки и чата
     read_only: true # взломанная программа не сможет подменить свой код; пишет она только в /photos
     cap_drop: [ALL]

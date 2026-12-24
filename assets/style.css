@@ -327,6 +327,32 @@ body.editing .edit-only.flex { display: flex; }
 .modal .actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 20px; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 60; background: var(--strong); color: var(--on-strong); padding: 12px 20px; border-radius: 12px; font-weight: 500; box-shadow: var(--shadow-lg); }
 
+/* ---------- ИИ-помощник ---------- */
+body:not(.has-ai) .ai-only { display: none; }
+.ai { max-width: 760px; }
+.ai .lead a { margin-right: 14px; }
+.ai-sub { display: block; font-size: .95rem; }
+.ai-cars { margin-top: 14px; }
+.ai-none { margin: 0; padding: 18px; color: var(--muted); }
+.ai-log { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 22px; }
+.ai-log p { margin: 0; }
+.ai-ex { display: flex; flex-wrap: wrap; gap: 8px; }
+.ai .ai-q { align-self: flex-end; max-width: 85%; padding: 12px 16px; border-radius: 16px 16px 4px 16px; background: var(--accent); color: var(--on-accent); overflow-wrap: anywhere; scroll-margin-top: 16px; }
+.ai-a { max-width: 100%; padding: 16px 20px; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; background: var(--card); overflow-wrap: anywhere; }
+.ai-wait { color: var(--muted); }
+.ai-err { color: var(--danger); }
+.ai-rows { list-style: none; margin: 14px 0 0; padding: 0; }
+.ai-rows li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--line); }
+.ai-rows b { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; color: var(--accent); }
+.ai-name { font-weight: 600; }
+.ai-note { color: var(--muted); font-size: .95rem; }
+.ai-rows a { justify-self: start; }
+.ai .ai-a .hint { margin-top: 6px; }
+.ai-form label { display: block; margin-bottom: 4px; color: var(--muted); font-weight: 500; }
+.ai-form div { display: flex; gap: 8px; align-items: flex-end; }
+.ai-form textarea { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); color: var(--ink); font: inherit; resize: vertical; }
+.ai-form button:disabled { opacity: .55; cursor: default; }
+
 /* ---------- Планшет и телефон: меню внизу ---------- */
 @media screen and (max-width: 900px) {
  .shell { display: flex; flex-direction: column; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
@@ -336,11 +362,12 @@ body.editing .edit-only.flex { display: flex; }
  .brand { padding: 0; min-height: 44px; }
  #edit-toggle { margin: 0 0 0 auto; padding: 6px 12px; }
  .topnav {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px;
   padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line);
  }
  .topnav a { justify-content: center; min-height: 52px; padding: 4px; text-align: center; font-size: .9rem; line-height: 1.15; }
  .topnav .side-t, .topnav .side-x { display: none; }
+ .has-ai .topnav .ai-only + a, #ai-link:not([hidden]) + a { display: none; } /* пять пунктов не помещаются: «Данные сайта» уступают место помощнику */
  .tabs { flex-direction: row; order: 5; flex: 1 0 100%; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
  .tabs:empty { display: none; }
  .tabs button { flex-shrink: 0; }

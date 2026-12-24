@@ -11,6 +11,7 @@ const { addShop, setUser } = require("./auth");
 
 const ADMIN = process.env.TEST_DATABASE_URL || "postgres://postgres@127.0.0.1:5439/postgres";
 const PASS = "test-password-1";
+let asked, reply; // подставная модель ИИ-помощника: что ей отправили и что она ответит
 let pool, low, server, base, ip = 0; // low — под ним работает сервер, pool — администратор базы
 
 async function call(sid, method, url, data) {
@@ -44,7 +45,7 @@ before(async () => {
   pool = new Pool({ connectionString: String(u) });
   await migrate(pool); await migrate(pool); // повторный запуск безопасен
   low = await appPool(pool, String(u));
-  server = createApp(low);
+  server = createApp(low, (m) => (asked = m, reply));
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
   base = "http://127.0.0.1:" + server.address().port;
 });
@@ -510,4 +511,31 @@ test("сервер работает с базой без прав админис
   assert.deepEqual(me, { u: "sto_app", rolsuper: false, rolcreaterole: false, rolcreatedb: false });
   for (const sql of ["COPY (SELECT 1) TO PROGRAM 'id'", "SELECT pg_read_file('/etc/passwd')", "DROP TABLE clients", "DELETE FROM audit", "UPDATE audit SET login = 'x'", "SELECT * FROM pg_authid", "SET ROLE postgres", "SELECT * FROM clients", "SELECT * FROM messages"])
     await assert.rejects(low.query(sql), { code: "42501" }, sql);
+});
+test("ИИ-помощник: значения только из базы, выдуманное скрыто, данные кабинета не уходят", async () => {
+  const ask = (sid, q, id = "chevrolet-cobalt") => call(sid, "POST", "ask", { id, q });
+  assert.equal((await ask(null, "масло")).status, 401);
+  assert.equal((await ask(m1, "масло", "нет-такой")).status, 404);
+  assert.equal((await ask(m1, " ")).status, 400);
+  reply = { rows: [], answer: "110 Н·м" };
+  let r = (await ask(m1, "ошибка р0300")).body;
+  assert.deepEqual(r.rows, []); assert.doesNotMatch(r.text, /110/); // нет строки — нет ответа
+  const text = asked[1].content;
+  for (const secret of ["Клиент <1>", "001AAA", "Мастер 1", "Абая"]) assert.ok(!text.includes(secret), secret);
+  assert.match(text, /Коды ошибок \| P0300/); // русская «р» в коде понятна
+  const n = +/^(\d+)\. Моменты затяжки \| Гайка передней ступицы \| 200–250/m.exec(text)[1];
+  reply = { rows: [n, n, 99999, "1"], answer: "Гайка ступицы — 200–250 Н·м [" + n + "]." };
+  r = (await ask(m1, "момент ступицы")).body;
+  assert.equal(r.text, "Гайка ступицы — 200–250 Н·м.");
+  assert.deepEqual(r.rows.map((x) => [x.name, x.value]), [["Гайка передней ступицы", "200–250 Н·м"]]);
+  reply = { rows: [n], answer: "Да, 90 Н·м" };
+  r = (await ask(m1, "ступица 90 Нм?")).body;
+  assert.equal(r.text, ""); assert.equal(r.rows.length, 1); // число из вопроса не подтверждаем
+  let last; for (let i = 0; i < 20; i++) last = await ask(m1, "ещё");
+  assert.equal(last.status, 429);
+});
+test("ИИ-помощник без ключа выключен, кабинет работает", async () => {
+  await assert.rejects(require("./ask").cloudru([], ""), { status: 503 });
+  const r = await call(null, "GET", "ask");
+  assert.equal(r.status, 200); assert.equal(r.body.signed, false);
 });

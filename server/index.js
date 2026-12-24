@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 const { Pool } = require("pg");
+const { createAsk, cloudru } = require("./ask");
 const { addShop, checkPassword, hashPassword, hashToken, newToken, setUser, tx } = require("./auth");
 
 const ROOT = process.env.SITE_ROOT || path.join(__dirname, "..");
@@ -302,7 +303,8 @@ function send(res, status, data, headers) {
 // Safari не сохраняет Secure-cookie на http://localhost, и вход там терялся; на любом другом адресе Secure остаётся
 const cookie = (req, token, age) => ({ "Set-Cookie": `sid=${token}; HttpOnly;${/^localhost(:\d+)?$/.test(req.headers.host || "") ? "" : " Secure;"} SameSite=Strict; Path=/; Max-Age=${age}` });
 
-function createApp(pool) {
+function createApp(pool, model = cloudru) { // model подменяют тесты
+  const ask = createAsk(path.join(ROOT, "data/data.js"), model);
   fs.mkdirSync(PHOTOS, { recursive: true });
   const tries = new Map(); // «ip:адрес», «login:логин» или «pass:вход» → { n, until }: неверные пароли за 15 минут
   const dummy = hashPassword("нет такого пользователя");
@@ -355,7 +357,13 @@ function createApp(pool) {
     if (req.method !== "GET" && !["same-origin", "none", undefined].includes(req.headers["sec-fetch-site"])) throw fail(403, "Запрос с другого сайта отклонён.");
     if (req.method === "POST" && kind === "login") return login(req, res);
     const me = await who(req);
+    if (kind === "ask" && req.method === "GET") return send(res, 200, { on: !!process.env.CLOUDRU_API_KEY, signed: !!me });
     if (!me) throw fail(401, "Нужно войти.");
+    if (kind === "ask" && req.method === "POST") { // без tenant(): модель отвечает до минуты, соединение с базой на это время не занимаем
+      const x = await body(req, 1e4), q = must(x.q, "вопрос");
+      attempt("ask:" + me.id, 20);
+      return send(res, 200, await ask(str(x.id), q));
+    }
     if (req.method === "GET" && kind === "state") return send(res, 200, await stateOf(me));
     if (req.method === "POST" && kind === "logout") {
       await pool.query("DELETE FROM sessions WHERE token_hash = $1", [hashToken(sidOf(req))]);

@@ -90,6 +90,7 @@
   function local() { db = load(); tab = wanted() || tab; render(); }
   function wanted() { return (location.hash.match(/^#(orders|clients|reports)$/) || [])[1]; } // ссылки из меню справочника
   function start() {
+    $("ai-link").hidden = false; // помощник работает только через сервер
     document.querySelector(".footer").textContent = "Кабинет · данные хранятся на сервере · вход: " + me.login;
     tab = wanted() || { owner: "home", master: "orders", viewer: "market", admin: "shops" }[me.role]; render();
   }
