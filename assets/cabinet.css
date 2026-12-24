@@ -100,6 +100,7 @@ body:has(.item[open]) { overflow: hidden; }
 .item .call a:hover { background: var(--accent-hover); }
 .item .write label { display: block; margin-bottom: 8px; color: var(--muted); font-size: .9rem; }
 .item .write textarea { display: block; width: 100%; margin-top: 4px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); color: var(--ink); font: inherit; font-size: 1rem; resize: vertical; }
+.item .write .row { display: flex; flex-wrap: wrap; gap: 8px; }
 .item .write p { margin: 8px 0 0; }
 .item .write p:empty { display: none; }
 .item .seller { padding: 12px 16px; border-radius: 14px; background: var(--subtle); }
@@ -160,12 +161,12 @@ body:has(.item[open]) { overflow: hidden; }
 #older { align-self: center; flex-shrink: 0; }
 #cerr { margin: 0; }
 #cf { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; padding-top: 8px; }
-#cshots { flex: 0 0 100%; min-width: 0; flex-wrap: nowrap; margin: 0; overflow-x: auto; }
-#cshots > div { position: relative; flex: none; }
-#cshots img { margin: 0; }
-#cshots button { position: absolute; top: 0; right: 0; width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 0 8px 0 14px; background: rgba(16, 23, 42, .75); color: #fff; }
-#cshots:empty { display: none; }
-#cadd { display: grid; place-items: center; width: 48px; min-height: 48px; padding: 0; }
+.strip { flex: 0 0 100%; min-width: 0; flex-wrap: nowrap; margin: 0; overflow-x: auto; }
+.strip > div { position: relative; flex: none; }
+.strip img { margin: 0; }
+.strip button.cab-btn.ghost { position: absolute; top: 0; right: 0; width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 0 8px 0 14px; background: rgba(16, 23, 42, .75); color: #fff; }
+.strip:empty { display: none; }
+.cam.cab-btn { display: grid; place-items: center; width: 48px; min-height: 48px; padding: 0; }
 .chat-pics { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 6px; }
 .chat-pics button { padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--subtle); cursor: pointer; }
 .chat-pics img { display: block; width: 150px; height: 112px; object-fit: cover; } /* размер задан заранее, чтобы лента не прыгала */

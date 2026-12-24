@@ -297,9 +297,8 @@
       msgs = []; more = false;
       if (!chatWith) { room.innerHTML = '<p class="chat-empty">' + (chatTab === "market" ? "Выберите чат о товаре" : "Выберите автосервис, чтобы написать ему") + "</p>"; return; }
       var to = chatWith, key = chatKey(to), d = drafts[key] = drafts[key] || { id: uid(), text: "" };
-      d.photos = d.photos || [];
       room.innerHTML = '<div class="chat-head"><button type="button" class="cab-btn ghost sm" id="back">← Все</button><img id="cphoto" alt="" hidden><div><h3 id="ctitle"></h3><p id="csub"></p></div></div><div class="chat-log" id="clog" role="log" aria-label="Переписка" tabindex="0"><p class="chat-empty">Загружаю…</p></div>' +
-        '<p id="cerr" class="debt" role="alert"></p><form id="cf"><div id="cshots" class="shots"></div><input id="cpics" type="file" accept="image/*" multiple hidden><button type="button" class="cab-btn ghost" id="cadd" aria-label="Добавить фото" title="Добавить фото"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button><textarea name="text" rows="1" maxlength="2000" placeholder="Сообщение" aria-label="Сообщение"></textarea><button class="cab-btn">Отправить</button></form>';
+        '<p id="cerr" class="debt" role="alert"></p><form id="cf">' + CAM + '<textarea name="text" rows="1" maxlength="2000" placeholder="Сообщение" aria-label="Сообщение"></textarea><button class="cab-btn">Отправить</button></form>';
       title();
       var area = $("cf").elements.text;
       area.value = d.text; fit();
@@ -307,25 +306,10 @@
       area.onkeydown = function (e) { // на телефоне Enter — новая строка
         if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !matchMedia("(pointer: coarse)").matches) { e.preventDefault(); $("cf").requestSubmit(); }
       };
-      var form = $("cf"), strip = $("cshots"), changed = function () { d.id = uid(); };
-      shotStrip(strip, d.photos, changed);
-      $("cadd").onclick = function () { $("cpics").click(); };
-      $("cpics").onchange = function (e) {
-        var mine = d;
-        lock(true, "Готовлю фото…");
-        addShots(e.target, mine.photos).then(function (bad) {
-          mine.id = uid();
-          if (!form.isConnected) { if (here(to)) open(); return; } // пока готовили, чат открыли заново
-          lock(false); shotStrip(strip, d.photos, changed); $("cerr").textContent = bad;
-          $("clog").scrollTop = $("clog").scrollHeight; // лента стала ниже
-        });
-      };
-      if (d.sending) lock(true);
-      function lock(on, text) { // во время отправки черновик не меняется: иначе правка пропала бы вместе с ним
-        form.classList.toggle("busy", on); area.readOnly = on;
-        form.querySelectorAll("button").forEach(function (b) { b.disabled = on; });
-        form.lastChild.textContent = on ? text || "Отправляю…" : "Отправить";
-      }
+      var form = $("cf");
+      function note(bad) { $("cerr").textContent = bad; $("clog").scrollTop = $("clog").scrollHeight; } // с миниатюрами лента ниже
+      wireShots(form, d, key, note);
+      draftDone = function (k, bad) { if (k === key && form.isConnected) { open(); if (bad) oops(to, bad); } };
       $("back").onclick = function () { chatWith = null; draw(); open(); };
       $("cf").onsubmit = function (e) {
         e.preventDefault();
@@ -333,14 +317,13 @@
         $("cerr").textContent = "";
         if (say(to, d, function (fresh) {
           drafts[key] = null;
-          if (!here(to)) return;
-          if (!form.isConnected) return open(); // из чата выходили и вернулись
-          lock(false); d = drafts[key] = { id: uid(), text: "", photos: [] }; area.value = ""; fit(); shotStrip(strip, d.photos, changed);
+          if (!form.isConnected) return draftDone(key);
+          d = drafts[key] = { id: uid(), text: "" }; area.value = ""; fit(); wireShots(form, d, key, note);
           merge(fresh, true); loadChats(got);
         }, function (text) {
-          if (here(to) && !form.isConnected) open(); else if (form.isConnected) lock(false);
-          oops(to, text);
-        })) lock(true);
+          if (!form.isConnected) return draftDone(key, text);
+          lockForm(form, false); oops(to, text);
+        })) lockForm(form, true);
       };
       function fit() { area.style.height = "auto"; area.style.height = Math.min(area.scrollHeight + 2, 160) + "px"; }
       if (!matchMedia("(pointer: coarse)").matches) area.focus();
@@ -422,6 +405,28 @@
       img.src = url;
     });
   }
+  var CAM = '<div class="shots strip"></div><input type="file" accept="image/*" multiple hidden><button type="button" class="cab-btn ghost cam" aria-label="Добавить фото" title="Добавить фото"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button>';
+  var draftDone = null; // (key, ошибка) → обновить открытую форму черновика, если отправляла его уже закрытая
+  function lockForm(form, on, text) { // во время отправки черновик не меняется: иначе правка пропала бы вместе с ним
+    form.classList.toggle("busy", on); form.querySelector("textarea").readOnly = on;
+    form.querySelectorAll("button").forEach(function (b) { b.disabled = on; });
+    form.querySelector("button:not([type])").textContent = on ? text || "Отправляю…" : "Отправить";
+  }
+  function wireShots(form, d, key, note) { // фото в черновике: и в чате, и в карточке товара
+    var strip = form.querySelector(".strip"), input = form.querySelector("[type=file]");
+    d.photos = d.photos || [];
+    shotStrip(strip, d.photos, function () { d.id = uid(); });
+    form.querySelector(".cam").onclick = function () { input.click(); };
+    input.onchange = function () {
+      d.busy = true; lockForm(form, true, "Готовлю фото…");
+      addShots(input, d.photos).then(function (bad) {
+        d.busy = false; d.id = uid();
+        if (!form.isConnected) { if (draftDone) draftDone(key, bad); return; } // пока готовили, форму открыли заново
+        lockForm(form, false); wireShots(form, d, key, note); note(bad);
+      });
+    };
+    lockForm(form, !!(d.sending || d.busy));
+  }
   function shotStrip(box, photos, changed) { // миниатюры до отправки, у каждой «убрать»
     box.innerHTML = photos.map(function (p, i) { return '<div><img src="' + photoSrc(p) + '" alt="Фото ' + (i + 1) + '"><button type="button" class="cab-btn ghost sm" data-i="' + i + '" aria-label="Убрать фото ' + (i + 1) + '">✕</button></div>'; }).join("");
     box.querySelectorAll("button").forEach(function (b) { b.onclick = function () { photos.splice(+b.dataset.i, 1); shotStrip(box, photos, changed); if (changed) changed(); }; });
@@ -489,7 +494,7 @@
         gallery(g.photos.map(photoSrc), g.title) +
         '<div class="about"><h2 id="item-title">' + esc(g.title) + '</h2><div class="price">' + cost(g) + "</div>" + (g.descr ? '<p class="descr">' + esc(g.descr) + "</p>" : "") +
         '<p class="call">' + tel(g.phone) + "</p>" +
-        (owner && !g.mine ? '<form class="write"><label>Сообщение продавцу<textarea rows="2" maxlength="2000"></textarea></label><button class="cab-btn">Отправить</button> <button type="button" class="cab-btn ghost" data-chat>Открыть чат</button><p role="status"></p></form>' : "") + seller(g) + "<p><small>Выставлен " + new Date(g.created).toLocaleDateString("ru-RU") + "</small></p>" +
+        (owner && !g.mine ? '<form class="write"><label>Сообщение продавцу<textarea rows="2" maxlength="2000"></textarea></label><div class="row">' + CAM + '<button class="cab-btn">Отправить</button><button type="button" class="cab-btn ghost" data-chat>Открыть чат</button></div><p role="status"></p></form>' : "") + seller(g) + "<p><small>Выставлен " + new Date(g.created).toLocaleDateString("ru-RU") + "</small></p>" +
         (edit ? '<button type="button" class="cab-btn ghost sm" data-edit>Изменить</button> ' : "") + (edit || me.role === "admin" ? '<button type="button" class="cab-btn ghost sm" data-rm>Снять с продажи</button>' : "") + "</div>";
       wireGallery(d, n);
       if (owner && !g.mine) writeForm(d, g);
@@ -509,10 +514,19 @@
       area.oninput = function () { if (area.value !== x.text) { x.text = area.value; x.id = uid(); } tell(""); };
       form.onsubmit = function (e) {
         e.preventDefault(); tell("");
-        say(to, x, function () {
-          x = drafts[key] = { id: uid(), text: "" }; area.value = ""; tell("Отправлено. Ответ придёт в «Сообщения», раздел «Барахолка».");
-        }, function (text) { tell(text, true); });
+        if (form.classList.contains("busy")) return;
+        if (say(to, x, function () {
+          x = drafts[key] = { id: uid(), text: "" };
+          if (!form.isConnected) return draftDone(key);
+          area.value = ""; wireShots(form, x, key, bad); tell("Отправлено. Ответ придёт в «Сообщения», раздел «Барахолка».");
+        }, function (text) {
+          if (!form.isConnected) return draftDone(key, text);
+          lockForm(form, false); tell(text, true);
+        })) lockForm(form, true);
       };
+      function bad(text) { tell(text, true); }
+      wireShots(form, x, key, bad);
+      draftDone = function (k, text) { if (k === key && form.isConnected) { writeForm(d, g); if (text) bad(text); } };
       form.querySelector("[data-chat]").onclick = function () { d.close(); tab = "chat"; chatTab = "market"; chatWith = to; render(); window.scrollTo(0, 0); };
     }
     function cost(g) { return g.price ? money(g.price) : "Договорная"; }
