@@ -6,6 +6,7 @@
   var STATUSES = ["Новый", "В работе", "Готов", "Выдан"];
   var db, me = null, users = [], shops = []; // me — кто вошёл; null — данные в этом браузере
   var tab = "home", openClient = null, editOrder = null, filt = { q: "", status: "", month: "", rmonth: "", log: null };
+  var chatWith = null, drafts = {}; // с кем открыт чат; недописанное: номер сервиса → { id, text }
   var app = document.getElementById("app"), busy = false;
 
   function load() {
@@ -151,6 +152,7 @@
     var tabs = [["home", "Обзор"], ["orders", "Заказ-наряды"], ["clients", "Клиенты"], ["masters", "Мастера"], ["expenses", "Расходы"], ["reports", "Отчёты"], ["data", "Данные"]];
     if (me) {
       tabs = { owner: tabs.concat([["log", "Журнал"]]), master: [tabs[1]], viewer: [], admin: [["shops", "Автосервисы"]] }[me.role];
+      if (me.role === "owner") tabs.splice(2, 0, ["chat", "Сообщения"]);
       if (me.market) tabs.splice(me.role === "owner" ? 2 : 1, 0, ["market", "Барахолка"]);
       if (!tabs.length) return viewerCard();
       if (!tabs.some(function (t) { return t[0] === tab; })) tab = tabs[0][0]; // вкладку могли закрыть, пока кабинет открыт
@@ -162,8 +164,9 @@
     cur.parentNode.scrollLeft = cur.offsetLeft - cur.parentNode.offsetLeft - 60;
     app.innerHTML = '<div id="view"></div>';
     if (me) $("out").onclick = logout;
-    $("cab-tabs").querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { if (busy) return; tab = b.dataset.tab; openClient = editOrder = filt.log = null; refresh(); }; });
-    ({ home: viewHome, orders: viewOrders, clients: viewClients, masters: viewMasters, expenses: viewExpenses, reports: viewReports, data: viewData, log: viewLog, market: viewMarket, shops: viewAdmin })[tab]();
+    $("cab-tabs").querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { if (busy) return; tab = b.dataset.tab; openClient = editOrder = filt.log = chatWith = null; refresh(); }; });
+    badge();
+    ({ home: viewHome, orders: viewOrders, clients: viewClients, masters: viewMasters, expenses: viewExpenses, reports: viewReports, data: viewData, log: viewLog, market: viewMarket, chat: viewChat, shops: viewAdmin })[tab]();
     labelCells();
   }
   function goOrder(id) { tab = "orders"; editOrder = id; render(); window.scrollTo(0, 0); }
@@ -200,6 +203,127 @@
     };
   }
 
+  /* ---------- Сообщения: чат между автосервисами, только на своём сервере ---------- */
+  function badge() { // непрочитанные видны с любой вкладки
+    var b = $("cab-tabs").querySelector("[data-tab=chat]");
+    if (b) b.innerHTML = "Сообщения" + (me.unread ? ' <span class="unread" aria-label="Непрочитанных: ' + me.unread + '">' + me.unread + "</span>" : "");
+  }
+  var tickNo = 0, chatTick = null; // chatTick — обновление открытой вкладки «Сообщения»
+  // shortcut: опрос раз в 5 с (переписка) и 20 с (счётчик); станет много сервисов — перейти на SSE
+  setInterval(function () {
+    if (!me || me.role !== "owner" || document.hidden || !$("cab-tabs").querySelector("[data-tab=chat]")) return;
+    if (tab === "chat" && chatTick) chatTick(tickNo % 4 === 0); else if (tickNo % 4 === 0) loadChats(function () {});
+    tickNo++;
+  }, 5000);
+  function loadChats(done, failed) {
+    api("GET", "chat").then(function (r) {
+      if (r.status !== 200) return failed && failed(r);
+      me.unread = sum(r.body, function (p) { return p.unread; });
+      badge(); done(r.body);
+    }, failed || function () {});
+  }
+  function shopName(p) { return p.name || "Автосервис № " + p.id; }
+  function viewChat() {
+    var list = null, msgs = [], more = false;
+    $("view").innerHTML = '<div class="cab-card chat"><div class="chat-list"><h2>Сообщения</h2><div class="cab-form"><label>Найти автосервис<input id="cq" type="search"></label></div><div id="chats">Загружаю…</div></div><div class="chat-room" id="room"></div></div>';
+    var view = $("view").firstChild, box = $("chats"), room = $("room");
+    $("cq").oninput = draw;
+    chatTick = function (all) { if (!view.isConnected) return; if (chatWith) pull(); if (all) loadChats(got); };
+    load(); open();
+    function load() { loadChats(got, function (r) {
+      if (!view.isConnected || list) return;
+      if (r.status === 401) return loginForm("Вход закончился. Войдите ещё раз.");
+      box.innerHTML = '<p>Список не загрузился.</p><button class="cab-btn ghost" id="again">Попробовать ещё раз</button>'; $("again").onclick = load;
+    }); }
+    function got(l) { if (!view.isConnected) return; var first = !list; list = l; draw(); if (first && chatWith) title(); }
+    function partner() { return (list || []).filter(function (p) { return p.id === chatWith; })[0]; }
+    function when(at) { var d = new Date(at), t = new Date(); return d.toDateString() === t.toDateString() ? d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" }); }
+    function draw() {
+      if (!list) return;
+      var q = $("cq").value.trim().toLowerCase(), l = list.filter(function (p) { return (shopName(p) + " " + p.city).toLowerCase().indexOf(q) >= 0; });
+      box.innerHTML = l.map(function (p) {
+        return '<button type="button" data-id="' + p.id + '"' + (p.id === chatWith ? ' class="on" aria-current="true"' : "") + "><b>" + esc(shopName(p)) + "</b>" + (p.at ? "<time>" + when(p.at) + "</time>" : "") +
+          "<span>" + esc(p.at ? (p.mine ? "Вы: " : "") + p.text : p.city || "Ещё не переписывались") + "</span>" + (p.unread ? '<i class="unread">' + p.unread + "</i>" : "") + "</button>";
+      }).join("") || "<p>" + (list.length ? "Ничего не найдено" : "Других автосервисов в системе пока нет") + "</p>";
+      box.querySelectorAll("[data-id]").forEach(function (b) { b.onclick = function () { chatWith = +b.dataset.id; draw(); open(); }; });
+    }
+    function open() {
+      view.classList.toggle("open", !!chatWith);
+      msgs = []; more = false;
+      if (!chatWith) { room.innerHTML = '<p class="chat-empty">Выберите автосервис, чтобы написать ему</p>'; return; }
+      var to = chatWith, d = drafts[to] = drafts[to] || { id: uid(), text: "" };
+      room.innerHTML = '<div class="chat-head"><button type="button" class="cab-btn ghost sm" id="back">← Все</button><h3 id="ctitle"></h3></div><div class="chat-log" id="clog" role="log" aria-label="Переписка" tabindex="0"><p class="chat-empty">Загружаю…</p></div>' +
+        '<p id="cerr" class="debt" role="alert"></p><form id="cf"><textarea name="text" rows="1" maxlength="2000" placeholder="Сообщение" aria-label="Сообщение"></textarea><button class="cab-btn">Отправить</button></form>';
+      title();
+      var area = $("cf").elements.text;
+      area.value = d.text; fit();
+      area.oninput = function () { if (area.value !== d.text) { d.text = area.value; d.id = uid(); } fit(); };
+      area.onkeydown = function (e) { // на телефоне Enter — новая строка
+        if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !matchMedia("(pointer: coarse)").matches) { e.preventDefault(); $("cf").requestSubmit(); }
+      };
+      $("back").onclick = function () { chatWith = null; draw(); open(); };
+      $("cf").onsubmit = function (e) {
+        e.preventDefault();
+        if (!d.text.trim() || d.sending) return;
+        d.sending = true; $("cerr").textContent = "";
+        api("POST", "chat/" + to, { id: d.id, text: d.text }).then(function (r) {
+          d.sending = false;
+          if (r.status !== 200) return oops(to, r.status === 401 ? "Вход закончился, сообщение не отправлено. Войдите в новой вкладке и отправьте ещё раз." : r.body.error || "Сервер не отвечает, сообщение не отправлено.");
+          drafts[to] = null;
+          if (!here(to)) return;
+          d = drafts[to] = { id: uid(), text: "" }; area.value = ""; fit();
+          merge(r.body, true); loadChats(got);
+        }, function () { d.sending = false; oops(to, "Нет связи, сообщение не отправлено. Попробуйте ещё раз."); });
+      };
+      function fit() { area.style.height = "auto"; area.style.height = Math.min(area.scrollHeight + 2, 160) + "px"; }
+      if (!matchMedia("(pointer: coarse)").matches) area.focus();
+      pull(true);
+    }
+    function here(to) { return view.isConnected && chatWith === to; }
+    function oops(to, text) { if (here(to)) $("cerr").textContent = text; }
+    function title() {
+      var p = partner();
+      $("ctitle").textContent = p ? shopName(p) + (p.city ? ", " + p.city : "") : "";
+      if (p && p.closed) { $("cf").hidden = true; $("cerr").textContent = "Этот автосервис сейчас отключён, написать ему нельзя."; }
+    }
+    function pull(first) {
+      var to = chatWith;
+      api("GET", "chat/" + to).then(function (r) {
+        if (!here(to)) return;
+        if (r.status !== 200) { if (first) $("clog").innerHTML = '<p class="chat-empty">' + esc(r.body.error || "Переписка не загрузилась.") + "</p>"; return; }
+        if (first) more = r.body.length === 50;
+        merge(r.body, first);
+        var p = partner(); if (p && p.unread) { me.unread = Math.max(0, me.unread - p.unread); p.unread = 0; badge(); draw(); }
+      }, function () { if (first && here(to)) $("clog").innerHTML = '<p class="chat-empty">Переписка не загрузилась. Повторяю…</p>'; });
+    }
+    function merge(fresh, down) { // дописываем только новое; вниз — если человек и так внизу или сам отправил
+      var last = msgs.length ? msgs[msgs.length - 1].pos : 0, add = fresh.filter(function (m) { return m.pos > last; });
+      if (msgs.length && !add.length) return;
+      msgs = msgs.concat(add);
+      var log = $("clog"), low = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+      paint(log); if (down || low) log.scrollTop = log.scrollHeight;
+    }
+    function paint(log) {
+      var day = "", top = log.scrollTop;
+      log.innerHTML = (more ? '<button type="button" class="cab-btn ghost sm" id="older">Показать раньше</button>' : "") + (msgs.map(function (m) {
+        var d = new Date(m.at), s = d.toLocaleDateString("ru-RU"), head = s === day ? "" : '<p class="chat-day">' + s + "</p>";
+        day = s;
+        return head + '<div class="chat-msg' + (m.mine ? " mine" : "") + '">' + esc(m.text) + "<time>" + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) + "</time></div>";
+      }).join("") || '<p class="chat-empty">Сообщений пока нет. Напишите первым.</p>');
+      log.scrollTop = top;
+      if (more) $("older").onclick = function () {
+        var to = chatWith; $("older").disabled = true;
+        api("GET", "chat/" + to + "?before=" + msgs[0].pos).then(function (r) {
+          if (!here(to)) return;
+          if (r.status !== 200) { $("older").disabled = false; return; }
+          var h = log.scrollHeight;
+          more = r.body.length === 50; msgs = r.body.concat(msgs);
+          paint(log); log.scrollTop += log.scrollHeight - h;
+        }, function () { if (here(to)) $("older").disabled = false; });
+      };
+    }
+  }
+
   /* ---------- Барахолка: общая для всех автосервисов, только на своём сервере ---------- */
   function shrink(file) { // уменьшаем до отправки; заодно из фото пропадают место съёмки и прочие метки
     return new Promise(function (ok, no) {
@@ -220,7 +344,7 @@
   function viewMarket() {
     var goods = [], owner = me.role === "owner";
     $("view").innerHTML = (owner ? '<div id="iform"><p><button class="cab-btn" id="newi">+ Выставить товар</button></p></div>' : "") +
-      '<div class="cab-card"><h2>Барахолка</h2><p>Товары всех автосервисов. О покупке договаривайтесь с продавцом по телефону.</p><div class="cab-form"><label>Поиск<input id="gq" type="search"></label></div><div id="goods">Загружаю…</div></div><dialog id="item" class="item" aria-labelledby="item-title"></dialog>';
+      '<div class="cab-card"><h2>Барахолка</h2><p>Товары всех автосервисов. О покупке договаривайтесь с продавцом по телефону.</p><div class="cab-form"><label>Поиск<input id="gq" type="search"></label></div><div id="goods">Загружаю…</div></div><dialog id="item" class="item" tabindex="-1" aria-labelledby="item-title"></dialog>';
     if (owner) $("newi").onclick = function () { itemForm(null); };
     $("gq").oninput = draw;
     var box = $("goods");
@@ -248,9 +372,9 @@
       var d = $("item"), n = g.photos.length, edit = g.mine && owner;
       d.innerHTML = '<button type="button" class="cab-btn ghost sm close" aria-label="Закрыть">✕</button>' +
         (n ? '<div class="photos"><div class="pics">' + g.photos.map(function (p, k) { return '<div><img class="fill" src="' + photoSrc(p) + '" alt=""><img src="' + photoSrc(p) + '" alt="' + esc(g.title) + ", фото " + (k + 1) + " из " + n + '"></div>'; }).join("") + "</div>" +
-          (n > 1 ? '<button type="button" class="prev" aria-label="Предыдущее фото">‹</button><button type="button" class="next" aria-label="Следующее фото">›</button><span class="count" aria-live="polite">1 из ' + n + "</span>" : "") + "</div>" : '<div class="photos"><div class="pics none">Без фото</div></div>') +
+          (n > 1 ? '<button type="button" class="prev" aria-label="Предыдущее фото">‹</button><button type="button" class="next" aria-label="Следующее фото">›</button><span class="count" aria-live="polite">1 из ' + n + "</span>" : "") + "</div>" : "") +
         '<div class="about"><h2 id="item-title">' + esc(g.title) + '</h2><div class="price">' + cost(g) + "</div>" + (g.descr ? '<p class="descr">' + esc(g.descr) + "</p>" : "") +
-        '<p class="call">' + tel(g.phone) + "</p>" + seller(g) + "<p><small>Выставлен " + new Date(g.created).toLocaleDateString("ru-RU") + "</small></p>" +
+        '<p class="call">' + tel(g.phone) + (owner && !g.mine ? '<button type="button" class="cab-btn ghost" data-write>Написать продавцу</button>' : "") + "</p>" + seller(g) + "<p><small>Выставлен " + new Date(g.created).toLocaleDateString("ru-RU") + "</small></p>" +
         (edit ? '<button type="button" class="cab-btn ghost sm" data-edit>Изменить</button> ' : "") + (edit || me.role === "admin" ? '<button type="button" class="cab-btn ghost sm" data-rm>Снять с продажи</button>' : "") + "</div>";
       d.querySelector(".close").onclick = function () { d.close(); };
       d.onclick = function (e) { if (e.target === d) d.close(); }; // щелчок мимо карточки
@@ -262,13 +386,18 @@
         pics.onscroll = function () { var t = at() + 1 + " из " + n, c = d.querySelector(".count"); if (c.textContent !== t) c.textContent = t; };
         d.onkeydown = function (e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(e.key === "ArrowLeft" ? -1 : 1); } };
       } else d.onkeydown = null;
+      if (owner && !g.mine) d.querySelector("[data-write]").onclick = function () {
+        var x = drafts[g.shop_id];
+        if (!x || !x.text) drafts[g.shop_id] = { id: uid(), text: "Здравствуйте! Пишу по товару «" + g.title + "»: " }; // недописанное не затираем
+        d.close(); tab = "chat"; chatWith = g.shop_id; render(); window.scrollTo(0, 0);
+      };
       if (edit) d.querySelector("[data-edit]").onclick = function () { d.close(); itemForm(g); };
       if (edit || me.role === "admin") d.querySelector("[data-rm]").onclick = function () {
         if (!confirm("Снять с продажи «" + g.title + "»? Товар и фото удалятся.")) return;
         d.close();
         if (me.role === "admin") send("POST", "unlist", { shopId: g.shop_id, id: g.id, version: g.version }, render); else drop("item", g, render);
       };
-      d.showModal();
+      d.showModal(); d.focus(); // иначе Safari сразу обводит крестик
     }
     function cost(g) { return g.price ? money(g.price) : "Договорная"; }
     function from(g) { return (g.shop || "Автосервис") + (g.info.city ? ", " + g.info.city : ""); }

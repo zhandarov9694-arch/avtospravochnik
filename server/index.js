@@ -43,6 +43,29 @@ const tenant = (pool, me, fn) => tx(pool, async (q) => {
   return fn(q);
 });
 
+/* ---------- Чат между сервисами: ведут руководители ---------- */
+const PER_MINUTE = 30; // сообщений от одного сервиса
+const PAIR = "((shop_id = $1 AND to_shop = $2) OR (shop_id = $2 AND to_shop = $1))";
+const CHATS = `SELECT p.*, l.text, l.at, l.mine, (SELECT count(*)::int FROM messages WHERE shop_id = p.id AND to_shop = $1 AND NOT read) AS unread
+  FROM partners p LEFT JOIN LATERAL (SELECT text, at, shop_id = $1 AS mine FROM messages WHERE ${PAIR.replaceAll("$2", "p.id")} ORDER BY pos DESC LIMIT 1) l ON true
+  WHERE p.id <> $1 AND (NOT p.closed OR l.at IS NOT NULL) ORDER BY l.at DESC NULLS LAST, p.name, p.id`;
+const THREAD = `SELECT pos, text, at, shop_id = $1 AS mine FROM messages WHERE ${PAIR} AND ($3::int IS NULL OR pos < $3) ORDER BY pos DESC LIMIT 50`;
+function int(v) { const n = +v; if (!Number.isInteger(n) || n < 1 || n >= 2 ** 31) throw fail(400, "Неверный номер записи."); return n; }
+async function chat(q, me, key, before, x) {
+  if (!key) return (await q.query(CHATS, [me.shop_id])).rows;
+  const to = int(key), p = (await q.query("SELECT closed FROM partners WHERE id = $1 AND id <> $2", [to, me.shop_id])).rows[0];
+  if (!p) throw fail(404, "Нет такого автосервиса.");
+  if (x) {
+    const text = str(x.text, 2000);
+    if (!text) throw fail(400, "Напишите сообщение.");
+    if (p.closed) throw fail(409, "Этот автосервис сейчас отключён, сообщение не отправлено.");
+    if ((await q.query("SELECT count(*)::int AS n FROM messages WHERE shop_id = $1 AND at > now() - interval '1 minute'", [me.shop_id])).rows[0].n >= PER_MINUTE) throw fail(429, "Слишком много сообщений. Подождите минуту.");
+    await q.query("INSERT INTO messages (id, to_shop, text) VALUES ($1, $2, $3) ON CONFLICT (shop_id, id) DO NOTHING", [id(x.id), to, text]);
+  }
+  await q.query("UPDATE messages SET read = true WHERE shop_id = $1 AND to_shop = $2 AND NOT read", [to, me.shop_id]); // переписку открыли
+  return (await q.query(THREAD, [me.shop_id, to, before == null ? null : int(before)])).rows.reverse();
+}
+
 /* ---------- Барахолка ---------- */
 const SEES = { none: [], owner: ["owner"], master: ["owner", "master"], all: ["owner", "master", "viewer"] };
 const seesMarket = (me) => me.role === "admin" || SEES[me.market].includes(me.role);
@@ -80,7 +103,8 @@ const STATE = `SELECT json_build_object(
 // shortcut: после каждой записи отдаём всё состояние; когда нарядов станет больше ~10 тысяч, отдавать по периодам
 async function state(q, me) {
   const r = (await q.query(STATE, [me.role === "owner", me.master_id])).rows[0];
-  return { me: { login: me.login, role: me.role, market: seesMarket(me) }, db: r.db, users: r.users };
+  const unread = me.role === "owner" ? (await q.query("SELECT count(*)::int AS n FROM messages WHERE to_shop = $1 AND NOT read", [me.shop_id])).rows[0].n : 0;
+  return { me: { login: me.login, role: me.role, market: seesMarket(me), unread }, db: r.db, users: r.users };
 }
 
 /* ---------- Администратор сервера: автосервисы и их руководители, но не данные клиентов ---------- */
@@ -332,6 +356,11 @@ function createApp(pool) {
         await record(q, me, "user", me.id, d, d);
         return state(q, me);
       }));
+    }
+    if (kind === "chat" && (req.method === "GET" || (req.method === "POST" && key))) {
+      if (me.role !== "owner") throw fail(403, "Недостаточно прав.");
+      const x = req.method === "POST" ? await body(req, 2e4) : null;
+      return send(res, 200, await tenant(pool, me, (q) => chat(q, me, key, url.searchParams.get("before"), x)));
     }
     const write = req.method === "POST" && Object.hasOwn(save, kind), del = req.method === "DELETE";
     const log = req.method === "GET" && kind === "log";

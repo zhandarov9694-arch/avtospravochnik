@@ -105,6 +105,21 @@ CREATE TABLE IF NOT EXISTS items (
   PRIMARY KEY (shop_id, id)
 );
 
+-- Чат между сервисами: shop_id — кто написал, to_shop — кому. Видят только эти двое (правила в конце файла)
+CREATE TABLE IF NOT EXISTS messages (
+  shop_id int NOT NULL DEFAULT current_setting('app.shop')::int REFERENCES shops,
+  id text NOT NULL,                     -- выдаёт браузер: повтор отправки после обрыва не даёт дубля
+  pos int GENERATED ALWAYS AS IDENTITY UNIQUE,
+  to_shop int NOT NULL REFERENCES shops,
+  text text NOT NULL CHECK (text <> ''),
+  at timestamptz NOT NULL DEFAULT now(),
+  read boolean NOT NULL DEFAULT false,
+  PRIMARY KEY (shop_id, id),
+  CHECK (shop_id <> to_shop)
+);
+CREATE INDEX IF NOT EXISTS messages_pair ON messages (shop_id, to_shop, pos);
+CREATE INDEX IF NOT EXISTS messages_unread ON messages (to_shop, shop_id) WHERE NOT read;
+
 CREATE TABLE IF NOT EXISTS users (
   id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   shop_id int REFERENCES shops,         -- NULL только у администратора сервера
@@ -145,6 +160,14 @@ DO $$ DECLARE t text; BEGIN
     EXECUTE format('CREATE POLICY shop ON %I USING (shop_id = current_setting(''app.shop'')::int)', t);
   END LOOP;
 END $$;
+-- переписку видят оба сервиса, писать можно только от себя, отмечать прочитанным — только присланное себе
+ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS see ON messages;
+CREATE POLICY see ON messages FOR SELECT USING (current_setting('app.shop')::int IN (shop_id, to_shop));
+DROP POLICY IF EXISTS write ON messages;
+CREATE POLICY write ON messages FOR INSERT WITH CHECK (shop_id = current_setting('app.shop')::int);
+DROP POLICY IF EXISTS mark ON messages;
+CREATE POLICY mark ON messages FOR UPDATE USING (to_shop = current_setting('app.shop')::int);
 ALTER TABLE shops ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS shop ON shops;
 CREATE POLICY shop ON shops USING (id = current_setting('app.shop')::int);
@@ -155,9 +178,13 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON clients, cars, masters, orders, order_li
 GRANT SELECT, UPDATE ON shops TO sto_cabinet;
 GRANT SELECT, DELETE ON sessions TO sto_cabinet;
 GRANT SELECT, INSERT ON audit TO sto_cabinet; -- журнал только дополняется
--- Единственное место, где сервис видит чужое: представление читает таблицы в обход правил выше, поэтому
+GRANT SELECT, INSERT, UPDATE (read) ON messages TO sto_cabinet; -- отправленное не переписать и не удалить
+-- Только здесь сервис видит чужое: представления читают таблицы в обход правил выше, поэтому
 -- сюда — только то, что продавец сам показывает другим. Кому из сотрудников его отдавать, решает index.js.
 CREATE OR REPLACE VIEW market AS
   SELECT i.shop_id, i.id, i.title, i.descr, i.price::float8 AS price, i.phone, i.photos, i.created, i.version, s.name AS shop, s.info
   FROM items i JOIN shops s ON s.id = i.shop_id WHERE NOT s.closed AND s.market <> 'none';
 GRANT SELECT ON market TO sto_cabinet;
+-- кому можно написать в чате: название и город
+CREATE OR REPLACE VIEW partners AS SELECT id, name, info->>'city' AS city, closed FROM shops;
+GRANT SELECT ON partners TO sto_cabinet;

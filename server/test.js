@@ -334,3 +334,50 @@ test("барахолка: чужие товары видны, но меняет 
   assert.deepEqual([log.login, log.kind, log.before.goods, log.after], ["root", "item", "Подъёмник", null]);
   assert.equal((await call(other, "DELETE", "item/i1?v=1")).status, 200);
 });
+test("чат: переписку видят только двое, чужое не подделать, непрочитанное считается", async () => {
+  await setUser(pool, { login: "root", pass: PASS, role: "admin" });
+  const two = await addShop(pool, "Второй", "owner2", PASS), three = await addShop(pool, "Третий", "owner3", PASS);
+  const root = await login("root"), b = await login("owner2"), c = await login("owner3");
+  const say = (sid, to, text, id = "x" + Math.random().toString(36).slice(2)) => call(sid, "POST", "chat/" + to, { id, text });
+  const unread = async (sid) => (await call(sid, "GET", "state")).body.me.unread;
+  assert.deepEqual((await call(owner, "GET", "chat")).body.map((p) => [p.name, p.unread, p.text]), [["Второй", 0, null], ["Третий", 0, null]]);
+  assert.equal((await say(owner, two, " Есть домкрат? <b> ", "k1")).status, 200);
+  assert.deepEqual((await say(owner, two, "Есть домкрат? <b>", "k1")).body.map((m) => [m.text, m.mine]), [["Есть домкрат? <b>", true]]); // повтор после обрыва — без дубля
+  await say(owner, two, "Второе");
+  assert.deepEqual([await unread(b), await unread(c), await unread(owner)], [2, 0, 0]);
+  const row = (await call(b, "GET", "chat")).body[0];
+  assert.deepEqual([row.id, row.name, row.city, row.text, row.mine, row.unread], [shop, "Тест", "Алматы", "Второе", false, 2]);
+  assert.deepEqual((await call(b, "GET", "chat/" + shop)).body.map((m) => m.mine), [false, false]);
+  assert.equal(await unread(b), 0);
+  assert.deepEqual((await say(b, shop, "Есть")).body.map((m) => m.text), ["Есть домкрат? <b>", "Второе", "Есть"]);
+  assert.equal(await unread(owner), 1);
+  // третий не видит ничего и не может писать от чужого имени
+  assert.deepEqual((await call(c, "GET", "chat/" + shop)).body, []);
+  assert.ok((await call(c, "GET", "chat")).body.every((p) => p.text === null));
+  const q = await pool.connect();
+  try {
+    const as = async (n) => { await q.query("ROLLBACK; BEGIN; SET LOCAL ROLE sto_cabinet"); await q.query("SELECT set_config('app.shop', $1, true)", [String(n)]); };
+    await as(three); assert.equal((await q.query("SELECT 1 FROM messages")).rowCount, 0);
+    await assert.rejects(q.query("INSERT INTO messages (shop_id, id, to_shop, text) VALUES ($1, 'z', $2, 'подделка')", [two, shop]), { code: "42501" });
+    await as(shop); assert.equal((await q.query("UPDATE messages SET read = false WHERE shop_id = $1", [shop])).rowCount, 0); // своё прочитанным отмечает только получатель
+    await as(shop); await assert.rejects(q.query("UPDATE messages SET text = 'другое'"), { code: "42501" });
+    await as(shop); await assert.rejects(q.query("DELETE FROM messages"), { code: "42501" });
+  } finally { await q.query("ROLLBACK"); q.release(); }
+  // кому нельзя и что нельзя
+  for (const s of [m1, root]) assert.ok([403, 404].includes((await call(s, "GET", "chat")).status));
+  assert.equal((await call(null, "GET", "chat")).status, 401);
+  for (const to of [shop, 999999]) assert.equal((await say(owner, to, "а")).status, 404);
+  for (const to of ["abc", "0", "99999999999"]) assert.equal((await say(owner, to, "а")).status, 400);
+  for (const t of ["", "  ", "я".repeat(2001), 5]) assert.equal((await say(owner, two, t)).status, 400);
+  // отключённому не написать, но переписка на месте
+  await call(root, "POST", "access", { id: two, closed: true });
+  assert.equal((await say(owner, two, "а")).status, 409);
+  assert.deepEqual((await call(owner, "GET", "chat")).body.map((p) => [p.name, p.closed]), [["Второй", true], ["Третий", false]]);
+  // длинная переписка листается назад, поток сообщений останавливается
+  await pool.query("INSERT INTO messages (shop_id, id, to_shop, text, at) SELECT $1, 'l' || n, $2, n::text, now() - interval '1 day' FROM generate_series(1, 60) n", [three, shop]);
+  const last = (await call(owner, "GET", "chat/" + three)).body;
+  assert.deepEqual([last.length, last[49].text], [50, "60"]);
+  assert.equal((await call(owner, "GET", "chat/" + three + "?before=" + last[0].pos)).body.length, 10);
+  const got = []; for (let i = 0; i < 31; i++) got.push((await say(c, shop, "спам")).status);
+  assert.deepEqual([got.filter((x) => x === 200).length, got[30]], [30, 429]);
+});

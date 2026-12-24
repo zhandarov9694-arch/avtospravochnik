@@ -81,7 +81,9 @@
 .pics.none { align-items: center; justify-content: center; color: var(--muted); }
 .pics span, .photos .count { position: absolute; right: 10px; bottom: 10px; padding: 2px 10px; border-radius: 99px; background: rgba(16, 23, 42, .75); color: #fff; font-size: .875rem; }
 .item { width: min(980px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 20px; border: 0; border-radius: var(--r); background: var(--card); color: var(--ink); box-shadow: var(--shadow-lg); overflow-wrap: anywhere; }
-.item[open] { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 24px; }
+.item[open] { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 24px; align-content: start; }
+.item:not(:has(.photos)) { width: min(480px, calc(100vw - 32px)); grid-template-columns: minmax(0, 1fr); }
+.item:focus { outline: 0; }
 .item::backdrop { background: var(--scrim); }
 body:has(.item[open]) { overflow: hidden; }
 .item .close { position: absolute; top: 12px; right: 12px; z-index: 1; min-width: 44px; min-height: 44px; background: var(--card); }
@@ -90,9 +92,10 @@ body:has(.item[open]) { overflow: hidden; }
 .item .about > p { margin: 12px 0; }
 .item .call a { display: block; padding: 12px; border-radius: var(--r-s); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 1.125rem; text-align: center; text-decoration: none; }
 .item .call a:hover { background: var(--accent-hover); }
+.item .call button { width: 100%; margin-top: 8px; }
 .item .seller { padding: 12px 16px; border-radius: 14px; background: var(--subtle); }
-.photos { position: relative; max-height: 620px; }
-.photos .pics { height: 100%; min-height: 400px; aspect-ratio: auto; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.photos { position: relative; min-height: 360px; max-height: 620px; }
+.photos .pics { position: absolute; inset: 0; aspect-ratio: auto; /* высоту задаёт текст рядом: с height: 100% Safari растягивал окно на весь экран */ overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
 .photos .pics::-webkit-scrollbar { display: none; }
 .photos .pics > div { position: relative; flex: 0 0 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
 .photos .pics img { position: absolute; inset: 0; object-fit: contain; }
@@ -102,11 +105,43 @@ body:has(.item[open]) { overflow: hidden; }
 .photos .next { right: 10px; }
 @media (prefers-reduced-motion: reduce) { .photos .pics { scroll-behavior: auto; } }
 @media (max-width: 760px) {
-  .item { width: 100vw; max-width: none; max-height: 100dvh; margin: auto 0 0; padding: 16px; border-radius: var(--r) var(--r) 0 0; }
+  .item, .item:not(:has(.photos)) { width: 100vw; max-width: none; max-height: 100dvh; margin: auto 0 0; padding: 16px; border-radius: var(--r) var(--r) 0 0; }
   .item[open] { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; }
-  .photos .pics { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+  .photos { min-height: 0; height: calc((100vw - 32px) * .75); }
   .item .about h2 { margin-right: 0; }
 }
 .shots { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
 .shots img { display: block; width: 110px; height: 84px; object-fit: cover; border-radius: 8px; margin-bottom: 4px; }
 .shots button { width: 100%; }
+
+/* Сообщения */
+.unread { display: inline-block; margin-left: 6px; min-width: 22px; padding: 1px 6px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-size: .8125rem; font-style: normal; font-weight: 700; line-height: 20px; text-align: center; }
+.chat { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 2fr); grid-template-rows: minmax(0, 1fr); gap: 24px; height: max(460px, calc(100dvh - 130px)); }
+.chat-list, .chat-room { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+#chats { flex: 1; overflow-y: auto; }
+#chats [data-id] { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; width: 100%; min-height: 60px; padding: 10px 12px; border: 0; border-radius: var(--r-s); background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+#chats [data-id]:hover { background: var(--subtle); }
+#chats .on { background: var(--accent-soft); }
+#chats b, #chats span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#chats span { grid-column: 1; }
+#chats time, #chats span { color: var(--muted); font-size: .9rem; }
+.chat-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.chat-head h3 { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+#back { display: none; }
+.chat-log { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 4px; }
+.chat-msg { max-width: 80%; padding: 8px 12px; border-radius: 14px; background: var(--subtle); white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-msg.mine { align-self: flex-end; background: var(--accent); color: var(--on-accent); }
+.chat-msg time { float: right; margin: 6px 0 0 12px; color: var(--muted); font-size: .75rem; }
+.chat-msg.mine time { color: inherit; }
+.chat-day { align-self: center; margin: 8px 0; color: var(--muted); font-size: .875rem; }
+.chat-empty { margin: auto; color: var(--muted); text-align: center; }
+#older { align-self: center; flex-shrink: 0; }
+#cerr { margin: 0; }
+#cf { display: flex; align-items: flex-end; gap: 8px; padding-top: 8px; }
+#cf textarea { flex: 1; min-width: 0; min-height: 48px; padding: 11px 14px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); color: var(--ink); font: inherit; resize: none; }
+@media (max-width: 760px) {
+  .chat { grid-template-columns: minmax(0, 1fr); height: calc(100dvh - 220px); min-height: 380px; }
+  .chat-room, .chat.open .chat-list { display: none; }
+  .chat.open .chat-room { display: flex; }
+  #back { display: block; flex-shrink: 0; }
+}
