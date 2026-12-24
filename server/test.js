@@ -386,21 +386,26 @@ test("чат: переписку видят только двое, чужое н
 test("чат о товаре отдельно от обычной переписки, начинает его только покупатель", async () => {
   const two = await addShop(pool, "Второй", "owner2", PASS), three = await addShop(pool, "Третий", "owner3", PASS);
   const b = await login("owner2"), c = await login("owner3");
-  const item = (sid, id, title) => call(sid, "POST", "item", { id, title, descr: "", price: 1, phone: "1", photos: [] });
+  const item = (sid, id, title, photos = []) => call(sid, "POST", "item", { id, title, descr: "", price: 1, phone: "1", photos });
+  const photos = async (sid) => (await call(sid, "GET", "chat")).body.chats.map((x) => x.photo);
   const say = (sid, to, text, item) => call(sid, "POST", "chat/" + to, { id: "x" + Math.random().toString(36).slice(2), text, item });
   const chats = async (sid) => (await call(sid, "GET", "chat")).body.chats.map((x) => [x.id, x.item, x.title, x.text, x.unread]);
-  assert.equal((await item(b, "i1", "Пресс")).status, 200);
+  assert.equal((await item(b, "i1", "Пресс", [Buffer.from([255, 216, 255, 1]).toString("base64")])).status, 200);
   assert.equal((await item(owner, "i1", "Домкрат")).status, 200); // тот же номер у другого сервиса
   const press = two + "-i1", jack = shop + "-i1";
   await say(owner, two, "Привет");
   assert.deepEqual((await say(owner, two, "Продаёте?", press)).body.map((m) => m.text), ["Продаёте?"]);
   assert.equal((await say(b, shop, "Беру", jack)).status, 200);
   assert.deepEqual(await chats(b), [[shop, jack, "Домкрат", "Беру", 0], [shop, press, "Пресс", "Продаёте?", 1], [shop, "", "", "Привет", 1]]);
+  const [jackPhoto, pressPhoto, plain] = await photos(owner).then((l) => [l[0], l[1], l[2]]);
+  assert.deepEqual([jackPhoto, plain], [null, null]);
+  assert.equal(pressPhoto, (await call(owner, "GET", "market")).body.find((g) => g.title === "Пресс").photos[0]); // первое фото объявления
   await call(b, "GET", "chat/" + shop + "?item=" + press); // прочитан только открытый чат
   assert.deepEqual((await chats(b)).map((x) => x[4]), [0, 0, 1]);
   // сняли с продажи: начатый чат живёт, новый не начать
   assert.equal((await call(b, "DELETE", "item/i1?v=1")).status, 200);
   assert.equal((await say(b, shop, "Продан", press)).status, 200);
+  assert.deepEqual(await photos(owner), [null, null, null]); // файл удалён вместе с товаром
   assert.deepEqual((await chats(owner)).find((x) => x[1] === press), [two, press, "Пресс", "Продан", 1]);
   assert.equal((await say(c, two, "Ещё есть?", press)).status, 404);
   // о чужом для собеседника товаре и о своём первым не написать

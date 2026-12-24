@@ -280,7 +280,7 @@
       msgs = []; more = false;
       if (!chatWith) { room.innerHTML = '<p class="chat-empty">' + (chatTab === "market" ? "Выберите чат о товаре" : "Выберите автосервис, чтобы написать ему") + "</p>"; return; }
       var to = chatWith, key = chatKey(to), d = drafts[key] = drafts[key] || { id: uid(), text: "" };
-      room.innerHTML = '<div class="chat-head"><button type="button" class="cab-btn ghost sm" id="back">← Все</button><div><h3 id="ctitle"></h3><p id="csub"></p></div></div><div class="chat-log" id="clog" role="log" aria-label="Переписка" tabindex="0"><p class="chat-empty">Загружаю…</p></div>' +
+      room.innerHTML = '<div class="chat-head"><button type="button" class="cab-btn ghost sm" id="back">← Все</button><img id="cphoto" alt="" hidden><div><h3 id="ctitle"></h3><p id="csub"></p></div></div><div class="chat-log" id="clog" role="log" aria-label="Переписка" tabindex="0"><p class="chat-empty">Загружаю…</p></div>' +
         '<p id="cerr" class="debt" role="alert"></p><form id="cf"><textarea name="text" rows="1" maxlength="2000" placeholder="Сообщение" aria-label="Сообщение"></textarea><button class="cab-btn">Отправить</button></form>';
       title();
       var area = $("cf").elements.text;
@@ -310,6 +310,10 @@
       var p = partner(chatWith.id);
       $("ctitle").textContent = chatWith.item ? chatWith.title : list ? place(p) : "";
       $("csub").textContent = chatWith.item && list ? role(chatWith) + place(p) : "";
+      if (chatWith.photo) { // нет, если товар без фото или уже снят
+        $("cphoto").onload = function () { this.hidden = false; };
+        $("cphoto").src = photoSrc(chatWith.photo);
+      }
       if (p.closed) { $("cf").hidden = true; $("cerr").textContent = "Этот автосервис сейчас отключён, написать ему нельзя."; }
     }
     function pull(first) {
@@ -369,8 +373,8 @@
   function photoSrc(p) { return p.length === 36 ? "api/photo/" + p : "data:image/jpeg;base64," + p; }
   function viewMarket() {
     var goods = [], owner = me.role === "owner";
-    $("view").innerHTML = (owner ? '<div id="iform"><p><button class="cab-btn" id="newi">+ Выставить товар</button></p></div>' : "") +
-      '<div class="cab-card"><h2>Барахолка</h2><p>Товары всех автосервисов. О покупке договаривайтесь с продавцом' + (me.role === "owner" ? ": позвоните или напишите из карточки товара" : " по телефону") + '.</p><div class="cab-form"><label>Поиск<input id="gq" type="search"></label></div><div id="goods">Загружаю…</div></div><dialog id="item" class="item" tabindex="-1" aria-labelledby="item-title"></dialog>';
+    $("view").innerHTML = (owner ? '<div id="iform"><p><button class="cab-btn" id="newi">+ Выставить товар</button></p></div><div class="cab-card"><h2>Мои товары</h2><div id="mine">Загружаю…</div></div>' : "") +
+      '<div class="cab-card"><h2>' + (owner ? "Товары других автосервисов" : "Барахолка") + '</h2><p>О покупке договаривайтесь с продавцом' + (me.role === "owner" ? ": позвоните или напишите из карточки товара" : " по телефону") + '.</p><div class="cab-form"><label>Поиск<input id="gq" type="search"></label></div><div id="goods">Загружаю…</div></div><dialog id="item" class="item" tabindex="-1" aria-labelledby="item-title"></dialog>';
     if (owner) $("newi").onclick = function () { itemForm(null); };
     $("gq").oninput = draw;
     var box = $("goods");
@@ -382,17 +386,22 @@
     }, function () { fail(); });
     function fail(text) {
       if (!box.isConnected) return;
+      if (owner) $("mine").textContent = "";
       box.innerHTML = "<p>" + esc(text || "Товары не загрузились.") + '</p><button class="cab-btn ghost" id="again">Попробовать ещё раз</button>'; $("again").onclick = viewMarket;
     }
     function draw() {
       var q = $("gq").value.toLowerCase();
-      var list = goods.filter(function (g) { return (g.title + " " + g.descr + " " + g.shop + " " + g.info.city).toLowerCase().indexOf(q) >= 0; });
-      box.innerHTML = list.length ? '<div class="goods">' + list.map(function (g) {
+      var others = goods.filter(function (g) { return !owner || !g.mine; }), list = others.filter(function (g) { return (g.title + " " + g.descr + " " + g.shop + " " + g.info.city).toLowerCase().indexOf(q) >= 0; });
+      if (owner) tiles($("mine"), goods.filter(function (g) { return g.mine; }), "Вы пока ничего не выставили");
+      tiles(box, list, others.length ? "Ничего не найдено" : owner ? "Другие автосервисы пока ничего не продают" : "Пока никто ничего не продаёт");
+    }
+    function tiles(el, list, empty) {
+      el.innerHTML = list.length ? '<div class="goods">' + list.map(function (g) {
         var i = goods.indexOf(g);
         return '<article class="good">' + (g.photos.length ? '<div class="pics"><img loading="lazy" src="' + photoSrc(g.photos[0]) + '" alt="">' + (g.photos.length > 1 ? "<span>" + g.photos.length + " фото</span>" : "") + "</div>" : '<div class="pics none">Без фото</div>') +
           '<h3><button type="button" data-open="' + i + '">' + esc(g.title) + '</button></h3><div class="price">' + cost(g) + "</div><small>" + esc(from(g)) + "</small></article>";
-      }).join("") + "</div>" : "<p>" + (goods.length ? "Ничего не найдено" : "Пока никто ничего не продаёт") + "</p>";
-      box.querySelectorAll("[data-open]").forEach(function (b) { b.onclick = function () { itemCard(goods[b.dataset.open]); }; });
+      }).join("") + "</div>" : "<p>" + empty + "</p>";
+      el.querySelectorAll("[data-open]").forEach(function (b) { b.onclick = function () { itemCard(goods[b.dataset.open]); }; });
     }
     function itemCard(g) {
       var d = $("item"), n = g.photos.length, edit = g.mine && owner;
@@ -423,7 +432,7 @@
       d.showModal(); d.focus(); // иначе Safari сразу обводит крестик
     }
     function writeForm(d, g) {
-      var to = { id: g.shop_id, item: g.shop_id + "-" + g.id, title: g.title }, key = chatKey(to), x = drafts[key] = drafts[key] || { id: uid(), text: "Здравствуйте! Ещё продаёте «" + g.title + "»?" };
+      var to = { id: g.shop_id, item: g.shop_id + "-" + g.id, title: g.title, photo: g.photos[0] }, key = chatKey(to), x = drafts[key] = drafts[key] || { id: uid(), text: "Здравствуйте! Ещё продаёте «" + g.title + "»?" };
       var form = d.querySelector(".write"), area = form.querySelector("textarea"), note = form.querySelector("[role=status]");
       function tell(text, bad) { if (form.isConnected) { note.textContent = text; note.className = bad ? "debt" : ""; } }
       area.value = x.text;

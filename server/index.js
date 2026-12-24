@@ -48,11 +48,12 @@ const PER_MINUTE = 30; // сообщений от одного сервиса
 const PAIR = "((shop_id = $1 AND to_shop = $2) OR (shop_id = $2 AND to_shop = $1))";
 const PARTNERS = `SELECT * FROM partners p WHERE id <> $1 AND (NOT closed OR EXISTS (SELECT 1 FROM messages WHERE p.id IN (shop_id, to_shop))) ORDER BY name, id`;
 // shortcut: читает все сообщения сервиса; станут десятки тысяч — завести таблицу чатов
-const CHATS = `SELECT * FROM (
+const CHATS = `SELECT c.*, g.photos[1] AS photo FROM (
     SELECT DISTINCT ON (other, item) other AS id, item, title, text, at, pos, shop_id = $1 AS mine,
       (count(*) FILTER (WHERE to_shop = $1 AND NOT read) OVER (PARTITION BY other, item))::int AS unread
     FROM (SELECT *, CASE WHEN shop_id = $1 THEN to_shop ELSE shop_id END AS other FROM messages WHERE $1 IN (shop_id, to_shop)) m
-    ORDER BY other, item, pos DESC) c ORDER BY pos DESC`;
+    ORDER BY other, item, pos DESC) c
+  LEFT JOIN market g ON g.shop_id = NULLIF(split_part(c.item, '-', 1), '')::int AND g.id = substr(c.item, strpos(c.item, '-') + 1) ORDER BY c.pos DESC`;
 const THREAD = `SELECT pos, text, at, shop_id = $1 AS mine FROM messages WHERE ${PAIR} AND item = $3 AND ($4::int IS NULL OR pos < $4) ORDER BY pos DESC LIMIT 50`;
 function int(v) { const n = +v; if (!Number.isInteger(n) || n < 1 || n >= 2 ** 31) throw fail(400, "Неверный номер записи."); return n; }
 async function chat(q, me, key, item, before, x) {

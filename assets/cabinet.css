@@ -135,6 +135,8 @@ body:has(.item[open]) { overflow: hidden; }
 #chats span { grid-column: 1; }
 #chats time, #chats span { color: var(--muted); font-size: .9rem; }
 .chat-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+#cphoto { flex-shrink: 0; width: 72px; height: 56px; border-radius: var(--r-s); object-fit: cover; }
+#cphoto[hidden] { display: none; }
 #csub { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
 #csub:empty { display: none; }
 .chat-head h3 { min-width: 0; margin: 0; overflow-wrap: anywhere; }
