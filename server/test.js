@@ -6,12 +6,12 @@ const fs = require("node:fs");
 const http = require("node:http");
 const { Pool } = require("pg");
 process.env.PHOTOS = fs.mkdtempSync(require("node:path").join(require("node:os").tmpdir(), "sto-photos-"));
-const { createApp, migrate } = require("./index");
+const { createApp, migrate, appPool } = require("./index");
 const { addShop, setUser } = require("./auth");
 
 const ADMIN = process.env.TEST_DATABASE_URL || "postgres://postgres@127.0.0.1:5439/postgres";
 const PASS = "test-password-1";
-let pool, server, base, ip = 0;
+let pool, low, server, base, ip = 0; // low — под ним работает сервер, pool — администратор базы
 
 async function call(sid, method, url, data) {
   const r = await fetch(base + "/api/" + url, { method, headers: { ...(sid && { Cookie: "sid=" + sid }), ...(data && { "Content-Type": "application/json" }) }, body: data && JSON.stringify(data) });
@@ -43,11 +43,12 @@ before(async () => {
   const u = new URL(ADMIN); u.pathname = "/sto_test";
   pool = new Pool({ connectionString: String(u) });
   await migrate(pool); await migrate(pool); // повторный запуск безопасен
-  server = createApp(pool);
+  low = await appPool(pool, String(u));
+  server = createApp(low);
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
   base = "http://127.0.0.1:" + server.address().port;
 });
-after(async () => { server.closeAllConnections(); server.close(); await pool.end(); fs.rmSync(process.env.PHOTOS, { recursive: true }); });
+after(async () => { server.closeAllConnections(); server.close(); await low.end(); await pool.end(); fs.rmSync(process.env.PHOTOS, { recursive: true }); });
 
 let shop, owner, m1;
 beforeEach(async () => {
@@ -448,4 +449,65 @@ test("фото в чате: видят только двое, повтор и о
   await pool.query("INSERT INTO messages (shop_id, id, to_shop, text, photos) SELECT $1, 'd', $2, '', array_agg('chat-' || n) FROM generate_series(1, 97) n", [shop, two]);
   assert.equal((await say(owner, two, { photos: [jpg(1), jpg(2)] })).status, 429);
   assert.equal((await say(owner, two, { photos: [jpg(1)] })).status, 200);
+});
+
+/* ---------- Защита: каждая проверка — попытка взлома ---------- */
+const tryLogin = (login, pass, addr) => fetch(base + "/api/login", { method: "POST", headers: { "Content-Type": "application/json", "X-Forwarded-For": addr }, body: JSON.stringify({ login, pass }) }).then((r) => r.status);
+
+test("подбор пароля: свой удачный вход не обнуляет счётчик, смена адресов не спасает", async () => {
+  await addShop(pool, "Чужой", "thief", PASS);
+  let wrong = 0;
+  for (let i = 0; i < 30; i++) { // девять попыток на чужой вход, потом свой вход, и снова
+    if (i % 10 === 9) await tryLogin("thief", PASS, "10.9.0.1");
+    else if (await tryLogin("owner", "wrong-password", "10.9.0.1") === 403) wrong++;
+  }
+  assert.ok(wrong <= 10, "прошло попыток: " + wrong);
+  const codes = [];
+  for (let n = 0; n < 130; n += 26) codes.push(...await Promise.all(Array.from({ length: 26 }, (x, i) => tryLogin("nobody", "wrong-password", "10.8.0." + (n + i)))));
+  assert.ok(codes.filter((c) => c === 403).length <= 100, "со многих адресов прошло: " + codes.filter((c) => c === 403).length);
+  assert.equal(await tryLogin("thief", PASS, "10.7.0.1"), 200); // остальным вход открыт
+});
+test("инъекции: код в любом поле остаётся текстом, в адресе — отказ", async () => {
+  const evil = "'); DROP TABLE clients; -- \"<img src=x onerror=alert(1)>${7*7}\\";
+  assert.equal((await call(owner, "POST", "client", { id: "z1", name: evil, phone: evil, note: evil, cars: [{ id: "k", plate: evil, model: evil, vin: evil }] })).status, 200);
+  const r = await call(owner, "POST", "shop", { shop: evil, info: { city: evil, about: evil } });
+  const c = r.body.db.clients.find((x) => x.id === "z1");
+  assert.deepEqual([c.name, c.note, c.cars[0].vin, r.body.db.shop, r.body.db.info.city, r.body.db.clients.length], [evil, evil, evil, evil, evil, 3]);
+  const q = encodeURIComponent("1' OR '1'='1"), json = { "$ne": 1 };
+  for (const [m, u, d] of [["GET", "log?order=" + q], ["GET", "log?before=" + q], ["GET", "chat/" + q], ["GET", "chat/1?item=" + q], ["DELETE", "client/" + q + "?v=1"], ["DELETE", "client/c1?v=" + q], ["DELETE", "user/" + q],
+    ["POST", "client", { id: evil, name: "x", cars: [] }], ["POST", "client", { id: "q", name: json, cars: [] }], ["POST", "client", { id: json, name: "x", cars: [] }], ["POST", "login", { login: json, pass: json }], ["GET", "photo/..%2F..%2Fetc%2Fpasswd"], ["GET", "shot/..%2F1"]]) {
+    const s = (await call(owner, m, u, d)).status;
+    assert.ok(s >= 400 && s < 500, m + " " + u + " → " + s);
+  }
+  // имена встроенных свойств JavaScript вместо раздела
+  for (const k of ["constructor", "__proto__", "toString", "hasOwnProperty"]) for (const m of ["GET", "POST", "DELETE"]) assert.equal((await call(owner, m, k + "/x?v=1", m === "POST" ? {} : undefined)).status, 404, m + " " + k);
+  assert.equal((await call(owner, "POST", "client", JSON.parse('{"id":"p1","name":"x","cars":[],"__proto__":{"role":"admin"}}'))).status, 200);
+  for (const p of ["/server/.env", "/.git/config", "/assets/..%2fserver/.env", "/%2e%2e/etc/passwd", "/assets/../server/index.js", "/server/demo-login.txt"]) assert.equal((await fetch(base + p)).status, 404, p);
+});
+test("запрос с чужого сайта не проходит, заголовки защиты на месте", async () => {
+  for (const [m, u] of [["POST", "logout"], ["DELETE", "expense/e1?v=1"]]) for (const site of ["cross-site", "same-site"])
+    assert.equal((await fetch(base + "/api/" + u, { method: m, headers: { Cookie: "sid=" + owner, "Sec-Fetch-Site": site } })).status, 403, m + " " + site);
+  const own = await fetch(base + "/api/state", { headers: { Cookie: "sid=" + owner, "Sec-Fetch-Site": "same-origin" } });
+  assert.match(own.headers.get("content-security-policy") || "", /default-src 'none'/);
+  const page = await fetch(base + "/cabinet.html", { headers: { "X-Forwarded-Proto": "https" } });
+  assert.match(page.headers.get("content-security-policy") || "", /frame-ancestors 'none'/);
+  assert.match(page.headers.get("strict-transport-security") || "", /max-age=\d{7,}/);
+  for (const f of ["index", "catalog", "cabinet"]) { // политика в самой странице действует и на GitHub Pages
+    const html = await (await fetch(base + "/" + f + ".html")).text();
+    assert.match(html, /http-equiv="Content-Security-Policy" content="[^"]*script-src 'self';/, f);
+    assert.doesNotMatch(html, /<script(?![^>]*\ssrc=)|\son\w+=|javascript:/i, f + ": код внутри страницы");
+  }
+  assert.doesNotMatch(await (await fetch(base + "/assets/cabinet.js")).text(), /javascript:/);
+});
+test("пределы держатся и при одновременных запросах", async () => {
+  const two = await addShop(pool, "Второй", "owner2", PASS);
+  const r = await Promise.all(Array.from({ length: 45 }, (x, i) => call(owner, "POST", "chat/" + two, { id: "r" + i, text: "спам" })));
+  assert.equal(r.filter((x) => x.status === 200).length, 30);
+  assert.equal((await call(owner, "POST", "client", { id: "big", name: "x", cars: Array.from({ length: 1001 }, (x, i) => ({ id: "a" + i })) })).status, 400);
+});
+test("сервер работает с базой без прав администратора", async () => {
+  const me = (await low.query("SELECT current_user AS u, rolsuper, rolcreaterole, rolcreatedb FROM pg_roles WHERE rolname = current_user")).rows[0];
+  assert.deepEqual(me, { u: "sto_app", rolsuper: false, rolcreaterole: false, rolcreatedb: false });
+  for (const sql of ["COPY (SELECT 1) TO PROGRAM 'id'", "SELECT pg_read_file('/etc/passwd')", "DROP TABLE clients", "DELETE FROM audit", "UPDATE audit SET login = 'x'", "SELECT * FROM pg_authid", "SET ROLE postgres", "SELECT * FROM clients", "SELECT * FROM messages"])
+    await assert.rejects(low.query(sql), { code: "42501" }, sql);
 });

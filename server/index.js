@@ -1,6 +1,6 @@
 // Сервер кабинета: API к Postgres и файлы сайта с одного адреса (поэтому cookie, без CORS).
 "use strict";
-const { randomUUID } = require("node:crypto");
+const { createHmac, randomUUID } = require("node:crypto");
 const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
@@ -31,7 +31,7 @@ function date(v) {
 }
 const INFO = { city: 100, address: 300, phone: 60, hours: 200, about: 2000 }; // об автосервисе: поле → длина
 const info = (x) => Object.fromEntries(Object.entries(INFO).map(([k, max]) => [k, str((x || {})[k], max)]));
-function list(v) { if (!Array.isArray(v) || v.length > 100000) throw fail(400, "Неверный список."); return v; }
+function list(v, max = 1000) { if (!Array.isArray(v) || v.length > max) throw fail(400, "Неверный список."); return v; }
 function version(v) { if (!Number.isInteger(v) || v < 1) throw fail(400, "Неверная версия записи."); return v; }
 
 /* ---------- Граница между автосервисами ---------- */
@@ -42,6 +42,9 @@ const tenant = (pool, me, fn) => tx(pool, async (q) => {
   await q.query("SELECT set_config('app.shop', $1, true)", [String(me.shop_id)]);
   return fn(q);
 });
+
+// Пока один запрос сервиса считает предел и пишет, второй ждёт: иначе пачка одновременных запросов прошла бы мимо предела.
+const inTurn = (q, me) => q.query("SELECT pg_advisory_xact_lock($1)", [me.shop_id]);
 
 /* ---------- Чат между сервисами: ведут руководители ---------- */
 const PER_MINUTE = 30, PER_DAY = 100; // сообщений в минуту и фото в сутки от одного сервиса
@@ -67,6 +70,7 @@ async function chat(q, me, key, item, before, x, files) {
     if (!Array.isArray(shots) || shots.length > PER_ITEM || shots.some((p) => typeof p !== "string")) throw fail(400, "В одном сообщении может быть до 8 фото.");
     if (!text && !shots.length) throw fail(400, "Напишите сообщение или добавьте фото.");
     if (p.closed) throw fail(409, "Этот автосервис сейчас отключён, сообщение не отправлено.");
+    await inTurn(q, me);
     if ((await q.query("SELECT count(*)::int AS n FROM messages WHERE shop_id = $1 AND at > now() - interval '1 minute'", [me.shop_id])).rows[0].n >= PER_MINUTE) throw fail(429, "Слишком много сообщений. Подождите минуту.");
     if (shots.length && (await q.query("SELECT coalesce(sum(cardinality(photos)), 0)::int AS n FROM messages WHERE shop_id = $1 AND at > now() - interval '1 day'", [me.shop_id])).rows[0].n + shots.length > PER_DAY) throw fail(429, `За сутки можно отправить до ${PER_DAY} фото.`);
     const values = [id(x.id), to, text, item, item && await about(q, me, to, item)], names = [];
@@ -208,6 +212,7 @@ const save = {
   },
   async item(q, x, me, files) {
     if (me.market === "none") throw fail(403, "Барахолка вашему автосервису закрыта.");
+    await inTurn(q, me);
     const old = (await q.query("SELECT photos FROM items WHERE id = $1 FOR UPDATE", [id(x.id)])).rows[0];
     if (x.version == null && (await q.query("SELECT count(*)::int AS n FROM items")).rows[0].n >= PER_SHOP) throw fail(409, "Можно выставить не больше " + PER_SHOP + " товаров.");
     if (list(x.photos).length > PER_ITEM) throw fail(400, "Не больше " + PER_ITEM + " фото.");
@@ -231,11 +236,11 @@ const save = {
     await q.query("SELECT 1 FROM shops FOR UPDATE");
     const busy = await q.query("SELECT 1 WHERE EXISTS (SELECT 1 FROM clients) OR EXISTS (SELECT 1 FROM orders) OR EXISTS (SELECT 1 FROM masters) OR EXISTS (SELECT 1 FROM expenses)");
     if (busy.rowCount) throw fail(409, "В базе уже есть данные. Загрузить копию можно только в пустую базу.");
-    for (const c of list(d.clients)) await save.client(q, { ...c, version: null });
-    for (const m of list(d.masters)) await save.master(q, { ...m, version: null });
+    for (const c of list(d.clients, 1e5)) await save.client(q, { ...c, version: null });
+    for (const m of list(d.masters, 1e5)) await save.master(q, { ...m, version: null });
     const known = new Set(d.masters.map((m) => m.id)), clients = new Set(d.clients.map((c) => c.id));
     let seq = Number.isInteger(d.seq) && d.seq > 0 ? d.seq : 0;
-    for (const o of list(d.orders)) {
+    for (const o of list(d.orders, 1e5)) {
       if (!Number.isInteger(o.num) || o.num < 1) throw fail(400, "В копии есть наряд без номера.");
       if (!clients.has(o.clientId)) throw fail(400, "Наряд №" + o.num + ": в копии нет его клиента.");
       seq = Math.max(seq, o.num);
@@ -243,17 +248,16 @@ const save = {
       await writeLines(q, o.id, o.lines);
       await writePays(q, o.id, o.payments);
     }
-    for (const x of list(d.expenses)) await save.expense(q, { ...x, version: null });
+    for (const x of list(d.expenses, 1e5)) await save.expense(q, { ...x, version: null });
     await q.query("UPDATE shops SET seq = $1, name = $2, info = $3", [seq, str(d.shop), info(d.info)]);
   },
 };
 const TABLES = { client: "clients", master: "masters", expense: "expenses", order: "orders", item: "items" };
 async function remove(q, kind, key, ver, files) {
   if (kind === "user") { // себя не удалить, иначе можно остаться без руководителя
-    if (!(await q.query("DELETE FROM users WHERE id = $1 AND role <> 'owner'", [+key])).rowCount) throw fail(409, "Этот вход удалить нельзя.");
+    if (!(await q.query("DELETE FROM users WHERE id = $1 AND role <> 'owner'", [int(key)])).rowCount) throw fail(409, "Этот вход удалить нельзя.");
     return;
   }
-  if (!TABLES[kind]) throw fail(404, "Нет такого адреса.");
   if (kind === "item") files.drop.push(...((await q.query("SELECT photos FROM items WHERE id = $1", [id(key)])).rows[0] || { photos: [] }).photos);
   if (!(await q.query(`DELETE FROM ${TABLES[kind]} WHERE id = $1 AND version = $2`, [id(key), version(+ver)])).rowCount) throw fail(409, STALE);
 }
@@ -292,7 +296,7 @@ async function body(req, max) {
   return d;
 }
 function send(res, status, data, headers) {
-  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers });
+  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'", ...headers });
   res.end(JSON.stringify(data));
 }
 // Safari не сохраняет Secure-cookie на http://localhost, и вход там терялся; на любом другом адресе Secure остаётся
@@ -300,16 +304,17 @@ const cookie = (req, token, age) => ({ "Set-Cookie": `sid=${token}; HttpOnly;${/
 
 function createApp(pool) {
   fs.mkdirSync(PHOTOS, { recursive: true });
-  const tries = new Map(); // адрес или вход → { n, until }: 10 неверных паролей за 15 минут
+  const tries = new Map(); // «ip:адрес», «login:логин» или «pass:вход» → { n, until }: неверные пароли за 15 минут
   const dummy = hashPassword("нет такого пользователя");
 
-  function attempt(key) {
+  function attempt(key, max = 10) { // считаем до проверки пароля, верный возвращаем через forgive()
     const now = Date.now();
     for (const [k, t] of tries) if (t.until < now) tries.delete(k);
     const t = tries.get(key) || { n: 0, until: now + 15 * 60e3 };
-    if (t.n >= 10) throw fail(429, "Слишком много попыток. Подождите 15 минут.");
+    if (t.n >= max) throw fail(429, "Слишком много попыток. Подождите 15 минут.");
     t.n++; tries.set(key, t);
   }
+  function forgive(key) { const t = tries.get(key); if (t) t.n--; } // не обнуляем: иначе между попытками хватало бы входить под своим логином
   const stateOf = async (me) => me.role === "admin"
     ? { me: { login: me.login, role: me.role, market: true }, shops: (await pool.query(SHOPS)).rows }
     : tenant(pool, me, (q) => state(q, me));
@@ -317,12 +322,13 @@ function createApp(pool) {
   async function login(req, res) {
     // за Caddy настоящий адрес — последний в X-Forwarded-For
     const ip = (req.headers["x-forwarded-for"] || req.socket.remoteAddress).split(",").pop().trim();
-    attempt(ip);
-    const x = await body(req, 1e4);
-    const u = (await pool.query("SELECT u.*, h.closed, h.market FROM users u LEFT JOIN shops h ON h.id = u.shop_id WHERE u.login = $1", [str(x.login).toLowerCase()])).rows[0];
+    attempt("ip:" + ip);
+    const x = await body(req, 1e4), name = str(x.login).toLowerCase();
+    attempt("login:" + name, 100); // подбор одного логина со многих адресов; открытые входы продолжают работать
+    const u = (await pool.query("SELECT u.*, h.closed, h.market FROM users u LEFT JOIN shops h ON h.id = u.shop_id WHERE u.login = $1", [name])).rows[0];
     const ok = await checkPassword(str(x.pass) && x.pass, u ? u.pass : await dummy);
     if (!u || !ok) throw fail(403, "Неверный логин или пароль.");
-    tries.delete(ip);
+    forgive("ip:" + ip); forgive("login:" + name);
     if (u.closed) throw fail(403, "Доступ вашего автосервиса закрыт. Обратитесь к администратору.");
     const token = newToken();
     await pool.query("DELETE FROM sessions WHERE expires < now()");
@@ -345,6 +351,8 @@ function createApp(pool) {
 
   async function api(req, res, url) {
     const [, , kind, key] = url.pathname.split("/").map(decodeURIComponent);
+    // второй замок после SameSite-cookie: браузер сам говорит, что запрос пришёл с другого сайта
+    if (req.method !== "GET" && !["same-origin", "none", undefined].includes(req.headers["sec-fetch-site"])) throw fail(403, "Запрос с другого сайта отклонён.");
     if (req.method === "POST" && kind === "login") return login(req, res);
     const me = await who(req);
     if (!me) throw fail(401, "Нужно войти.");
@@ -369,9 +377,9 @@ function createApp(pool) {
     }
     if (req.method === "POST" && kind === "password" && me.role === "owner") {
       const x = await body(req, 1e4);
-      attempt("user" + me.id);
+      attempt("pass:" + me.id);
       if (!(await checkPassword(str(x.old) && x.old, me.pass))) throw fail(403, "Старый пароль неверный.");
-      tries.delete("user" + me.id);
+      tries.delete("pass:" + me.id);
       return send(res, 200, await tenant(pool, me, async (q) => { // setUser закрывает все входы, этот тоже
         await setUser(q, { login: me.login, pass: x.pass, role: "owner", shopId: me.shop_id });
         const d = await snap(q, "user", me.id);
@@ -394,7 +402,7 @@ function createApp(pool) {
       if (!m || !m.name) throw fail(404, "Нет такого фото.");
       return photo(res, m.name);
     }
-    const write = req.method === "POST" && Object.hasOwn(save, kind), del = req.method === "DELETE";
+    const write = req.method === "POST" && Object.hasOwn(save, kind), del = req.method === "DELETE" && (kind === "user" || Object.hasOwn(TABLES, kind));
     const log = req.method === "GET" && kind === "log";
     if (!write && !del && !log) throw fail(404, "Нет такого адреса.");
     // руководителю можно всё, мастеру — свои наряды, наблюдателю — только справочник
@@ -448,6 +456,8 @@ function createApp(pool) {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("X-Frame-Options", "DENY");
     res.setHeader("Referrer-Policy", "same-origin");
+    res.setHeader("Content-Security-Policy", "frame-ancestors 'none'"); // остальная политика — в <meta> страниц: она действует и на GitHub Pages
+    if (req.headers["x-forwarded-proto"] === "https") res.setHeader("Strict-Transport-Security", "max-age=31536000");
     try {
       const url = new URL(req.url, "http://x");
       if (url.pathname.startsWith("/api/")) await api(req, res, url); else file(req, res, url);
@@ -460,13 +470,23 @@ function createApp(pool) {
   });
 }
 const migrate = (pool) => pool.query(fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8"));
-module.exports = { createApp, migrate };
+// Таблицы создаёт администратор базы, а запросы идут от sto_app: даже удачная инъекция не прочтёт файлы сервера и не удалит таблицы.
+// Пароль выводим из пароля администратора базы, чтобы не заводить второй секрет.
+async function appPool(admin, url) {
+  const u = new URL(url), pass = createHmac("sha256", decodeURIComponent(u.password)).update("sto_app").digest("hex");
+  await admin.query(`ALTER ROLE sto_app PASSWORD '${pass}'`); // только hex, параметры ALTER ROLE не принимает
+  u.username = "sto_app"; u.password = pass;
+  const pool = new Pool({ connectionString: String(u) });
+  pool.on("error", (e) => console.error("Postgres:", e.message)); // обрыв простаивающего соединения не должен ронять сервер
+  return pool;
+}
+module.exports = { createApp, migrate, appPool };
 
 if (require.main === module) {
   if (!process.env.DATABASE_URL) { console.error("Не задан DATABASE_URL"); process.exit(1); }
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-  pool.on("error", (e) => console.error("Postgres:", e.message)); // обрыв простаивающего соединения не должен ронять сервер
-  migrate(pool).then(() => {
+  const admin = new Pool({ connectionString: process.env.DATABASE_URL });
+  migrate(admin).then(() => appPool(admin, process.env.DATABASE_URL)).then(async (pool) => {
+    await admin.end();
     const port = +process.env.PORT || 8790;
     createApp(pool).listen(port, process.env.HOST || "127.0.0.1", () => console.log("Кабинет: http://localhost:" + port + "/cabinet.html"));
   }).catch((e) => { console.error("База недоступна:", e.message); process.exit(1); });

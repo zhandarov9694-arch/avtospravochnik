@@ -194,3 +194,13 @@ GRANT SELECT ON market TO sto_cabinet;
 -- кому можно написать в чате: название и город
 CREATE OR REPLACE VIEW partners AS SELECT id, name, info->>'city' AS city, closed FROM shops;
 GRANT SELECT ON partners TO sto_cabinet;
+
+-- Под этой ролью программа подключается к базе (appPool() в index.js). Прав администратора нет; данные кабинета
+-- открываются только через SET ROLE sto_cabinet. Прямо — лишь то, что нужно входу, сессиям и администратору сервисов.
+DO $$ BEGIN CREATE ROLE sto_app; EXCEPTION WHEN duplicate_object OR unique_violation THEN NULL; END $$;
+ALTER ROLE sto_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE BYPASSRLS;
+GRANT sto_cabinet TO sto_app WITH INHERIT FALSE, SET TRUE;
+GRANT SELECT, INSERT, UPDATE ON users, shops TO sto_app;
+GRANT SELECT, INSERT, DELETE ON sessions TO sto_app;
+GRANT INSERT ON audit TO sto_app;
+GRANT SELECT ON market TO sto_app;

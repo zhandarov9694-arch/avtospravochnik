@@ -13,7 +13,10 @@ services:
     build: { context: .., dockerfile: server/Dockerfile }
     restart: unless-stopped
     environment: { DATABASE_URL: "postgres://sto:${DB_PASSWORD}@db/sto" }
-    volumes: ["photos:/photos"] # фото барахолки
+    volumes: ["photos:/photos"] # фото барахолки и чата
+    read_only: true # взломанная программа не сможет подменить свой код; пишет она только в /photos
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     depends_on: { db: { condition: service_healthy } }
   web:
     image: caddy:2-alpine

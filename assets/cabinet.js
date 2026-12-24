@@ -29,6 +29,19 @@
     });
     return d;
   }
+  function sound(d) { // файл копии мог собрать кто угодно, а номера, даты и числа попадают в страницу без esc()
+    function id(x) { if (!/^[\w-]{1,40}$/.test(x.id)) throw 0; }
+    function num(v) { if (typeof v !== "number" || !isFinite(v)) throw 0; }
+    function day(v) { if (!/^\d{4}-\d\d-\d\d$/.test(v)) throw 0; }
+    d.clients.forEach(function (c) { id(c); c.cars.forEach(id); });
+    d.masters.forEach(function (m) { id(m); num(m.percent); });
+    d.orders.forEach(function (o) {
+      id(o); num(o.num); day(o.date);
+      o.lines.forEach(function (l) { num(l.qty); num(l.price); if (l.type !== "Работа" && l.type !== "Запчасть") throw 0; });
+      o.payments.forEach(function (p) { day(p.date); num(p.amount); });
+    });
+    d.expenses.forEach(function (x) { id(x); day(x.date); num(x.amount); });
+  }
   function save() { localStorage.setItem(KEY, JSON.stringify(db)); }
 
   /* ---------- Запись: в базу или в браузер. done — только после успеха, при ошибке форма остаётся как была ---------- */
@@ -131,7 +144,7 @@
     return car ? car.plate + (car.model ? " " + car.model : "") : o.car || "";
   }
   function $(id) { return document.getElementById(id); }
-  function on(sel, fn) { $("view").querySelectorAll(sel).forEach(function (b) { b.onclick = function () { fn(b.dataset.id, b); }; }); }
+  function on(sel, fn) { $("view").querySelectorAll(sel).forEach(function (b) { b.onclick = function () { fn(b.dataset.id, b); return false; }; }); } // false: ссылка «#» не меняет адрес
   function table(head, rows, empty) {
     return '<table class="cab-table"><tr>' + head.map(function (h) { return "<th" + (h[0] === ">" ? ' class="n">' + h.slice(1) : ">" + h) + "</th>"; }).join("") + "</tr>" +
       (rows || '<tr><td colspan="' + head.length + '">' + empty + "</td></tr>") + "</table>";
@@ -579,7 +592,6 @@
       '<div class="cab-card"><h2>Сейчас в работе</h2>' + table(head, rows(active), "Нет активных заказов") + "</div>" +
       '<div class="cab-card"><h2>Должники</h2>' + table(head, rows(debtors), "Долгов нет") + "</div>";
     on("a[data-id]", function (id) { goOrder(id); });
-    $("view").querySelectorAll("a[data-id]").forEach(function (a) { a.href = "javascript:void 0"; });
   }
 
   /* ---------- Клиенты и авто ---------- */
@@ -588,7 +600,7 @@
     var newId = uid();
     var rows = db.clients.map(function (c) {
       var os = db.orders.filter(function (o) { return o.clientId === c.id; });
-      return "<tr><td><a href='javascript:void 0' data-id='" + c.id + "'>" + esc(c.name) + "</a></td><td>" + esc(c.phone) + "</td><td class='n'>" + c.cars.length + "</td><td class='n'>" + os.length +
+      return "<tr><td><a href='#' data-id='" + c.id + "'>" + esc(c.name) + "</a></td><td>" + esc(c.phone) + "</td><td class='n'>" + c.cars.length + "</td><td class='n'>" + os.length +
         "</td><td class='n'>" + money(sum(os, total)) + "</td>" + debtCell(sum(os, function (o) { return total(o) - paid(o); })) + "</tr>";
     }).join("");
     $("view").innerHTML = '<div class="cab-card"><h2>Новый клиент</h2><form id="f" class="cab-form"><label>Имя<input name="name" required></label><label>Телефон<input name="phone"></label>' +
@@ -608,7 +620,7 @@
       return "<tr><td>" + esc(x.plate) + "</td><td>" + esc(x.model) + "</td><td>" + esc(x.vin) + "</td><td><button class='cab-btn ghost sm' data-id='" + x.id + "'>✕</button></td></tr>";
     }).join("");
     var rows = os.map(function (o) {
-      return "<tr><td><a href='javascript:void 0' data-oid='" + o.id + "'>№" + o.num + "</a></td><td>" + esc(o.date) + "</td><td>" + esc(carOf(o)) + "</td><td>" + esc(o.status) +
+      return "<tr><td><a href='#' data-oid='" + o.id + "'>№" + o.num + "</a></td><td>" + esc(o.date) + "</td><td>" + esc(carOf(o)) + "</td><td>" + esc(o.status) +
         "</td><td class='n'>" + money(total(o)) + "</td>" + debtCell(total(o) - paid(o)) + "</tr>";
     }).join("");
     $("view").innerHTML = '<p><button class="cab-btn ghost" id="back">← Все клиенты</button></p><div class="cab-card"><h2>' + esc(c.name) + '</h2><form id="f" class="cab-form">' +
@@ -630,7 +642,7 @@
       if (os.some(function (o) { return o.carId === id; })) return alert("Нельзя удалить: авто указано в заказ-нарядах.");
       if (confirm("Удалить авто?")) edit({ cars: c.cars.filter(function (x) { return x.id !== id; }) });
     });
-    $("view").querySelectorAll("[data-oid]").forEach(function (a) { a.onclick = function () { goOrder(a.dataset.oid); }; });
+    $("view").querySelectorAll("[data-oid]").forEach(function (a) { a.onclick = function () { goOrder(a.dataset.oid); return false; }; });
   }
 
   /* ---------- Заказ-наряды ---------- */
@@ -883,6 +895,7 @@
           var d = JSON.parse(r.result);
           if (!d.orders || !d.clients || !d.expenses) throw 0;
           if (me) return send("POST", "import", normalize(d), function () { render(); alert("Перенесено. Клиентов: " + db.clients.length + ", заказ-нарядов: " + db.orders.length + ". Копия в старом браузере осталась на месте."); });
+          sound(normalize(d));
           if (!confirm("Заменить текущие данные данными из файла?")) return;
           localStorage.setItem(KEY, JSON.stringify(d)); db = load(); render();
         } catch (x) { alert("Файл не похож на копию кабинета."); }

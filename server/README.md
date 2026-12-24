@@ -66,7 +66,7 @@ git pull && docker compose up -d --build
 
 В одной копии данные **всех** автосервисов: вернуть к ней один сервис отдельно нельзя. Лежат в `server/backups`, создаются при запуске и раз в сутки. Фото барахолки копируются в `server/backups/photos` (только новые). Старые копии не удаляются: следите за местом. Копия на том же сервере не спасёт от его потери, поэтому регулярно забирайте файлы на другой носитель **в Казахстане**: внутри данные клиентов.
 
-На новом сервере сначала запустите `docker compose up -d`: программа создаст роль базы `sto_cabinet`, без неё копия не восстановится.
+На новом сервере сначала запустите `docker compose up -d`: программа создаст роли базы `sto_cabinet` и `sto_app`, без них копия не восстановится.
 
 Проверить копию, не трогая рабочую базу:
 
@@ -81,9 +81,8 @@ docker compose exec db psql -U sto -d sto_restore -c "select count(*) from order
 ```bash
 docker compose stop app
 docker compose exec backup pg_restore -h db -U sto -d sto --clean --if-exists --single-transaction /backups/<файл>.dump
+docker run --rm -v sto-cabinet_photos:/photos -v "$PWD/backups/photos:/from:ro" postgres:17-alpine sh -c 'cp -R /from/. /photos && chown -R 1000:1000 /photos'    # фото
 docker compose start app
-docker compose cp backups/photos/. app:/photos    # фото
-docker compose exec -u root app chown -R node /photos
 ```
 
 ## Разработка
