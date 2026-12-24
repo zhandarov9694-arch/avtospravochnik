@@ -88,25 +88,30 @@
     }, offline);
   }
   function local() { db = load(); tab = wanted() || tab; render(); }
-  function wanted() { return (location.hash.match(/^#(orders|clients|reports)$/) || [])[1]; } // ссылки из меню справочника
+  function wanted() { return (location.hash.match(/^#([a-z]+)$/) || [])[1]; } // ссылки из меню справочника; чужую вкладку поправит render()
   function start() {
-    $("ai-link").hidden = false; // помощник работает только через сервер
+    document.body.classList.add("has-ai"); // помощник работает только через сервер
     document.querySelector(".footer").textContent = "Кабинет · данные хранятся на сервере · вход: " + me.login;
     tab = wanted() || { owner: "home", master: "orders", viewer: "market", admin: "shops" }[me.role]; render();
   }
+  function menu(tabs) {
+    sideMenu(tabs, tab);
+    $("who").innerHTML = me && tabs.length ? "<span>" + esc(me.login) + '</span><button id="exit" class="cab-btn ghost sm">Выйти</button>' : "";
+    if ($("exit")) $("exit").onclick = logout;
+  }
   function logout() { api("POST", "logout", {}).then(boot, function () { alert("Нет связи с сервером, вы ещё не вышли."); }); }
   function viewerCard() { // наблюдателю кабинет закрыт, доступен только справочник
-    $("cab-tabs").innerHTML = "";
+    menu([]);
     app.innerHTML = '<div class="cab-card"><h2>Вам открыт автосправочник</h2><p>Заказ-наряды и клиентов видят руководитель и мастера.</p><a class="cab-btn" href="catalog.html">Открыть автосправочник</a> <button class="cab-btn ghost" id="out">Выйти</button></div>';
     $("out").onclick = logout;
   }
   function offline() { // в браузер не переключаемся: иначе часть нарядов останется мимо базы
-    $("cab-tabs").innerHTML = "";
+    menu([]);
     app.innerHTML = '<div class="cab-card"><h2>Нет связи с сервером</h2><p>Кабинет откроется, когда связь появится.</p><button class="cab-btn" id="again">Попробовать ещё раз</button></div>';
     $("again").onclick = boot;
   }
   function loginForm(why) {
-    $("cab-tabs").innerHTML = ""; badge();
+    menu([]); badge();
     document.querySelector(".footer").textContent = "Кабинет · вход для сотрудников";
     app.innerHTML = '<div class="cab-card cab-login"><h2>Вход в кабинет</h2><form id="f"><div class="cab-form"><label>Логин<input name="login" autocomplete="username" autocapitalize="none" required></label>' +
       '<label>Пароль<input name="pass" type="password" autocomplete="current-password" required></label></div><p id="err" class="debt" role="alert">' + esc(why) + '</p><button class="cab-btn">Войти</button></form></div>';
@@ -163,22 +168,23 @@
   }
 
   function render() {
-    var tabs = [["home", "Обзор"], ["orders", "Заказ-наряды"], ["clients", "Клиенты"], ["masters", "Мастера"], ["expenses", "Расходы"], ["reports", "Отчёты"], ["data", "Данные"]];
+    var tabs = ["home", "orders", "clients", "masters", "expenses", "reports", "data"]; // подписи и группы — в menu.js
     if (me) {
-      tabs = { owner: tabs.concat([["log", "Журнал"]]), master: [tabs[1]], viewer: [], admin: [["shops", "Автосервисы"]] }[me.role];
-      if (me.role === "owner") tabs.splice(2, 0, ["chat", "Сообщения"]);
-      if (me.market) tabs.splice(me.role === "owner" ? 2 : 1, 0, ["market", "Барахолка"]);
+      tabs = { owner: tabs.concat("chat", "log"), master: ["orders"], viewer: [], admin: ["shops"] }[me.role];
+      if (me.market) tabs = tabs.concat("market");
       if (!tabs.length) return viewerCard();
-      if (!tabs.some(function (t) { return t[0] === tab; })) tab = tabs[0][0]; // вкладку могли закрыть, пока кабинет открыт
     }
-    $("cab-tabs").innerHTML = tabs.map(function (t) {
-      return '<button data-tab="' + t[0] + '"' + (t[0] === tab ? ' class="on"' : "") + ">" + t[1] + "</button>";
-    }).join("") + (me ? '<button id="out">Выйти</button>' : "");
-    var cur = $("cab-tabs").querySelector(".on"); // на телефоне вкладки в одну строку: открытая не должна уезжать за край
+    if (tabs.indexOf(tab) < 0) tab = tabs[0]; // вкладку могли закрыть, пока кабинет открыт
+    menu(tabs);
+    history.replaceState(null, "", "#" + tab); // обновление страницы оставит на той же вкладке
+    var cur = $("cab-tabs").querySelector(".active"); // на телефоне вкладки в одну строку: открытая не должна уезжать за край
     cur.parentNode.scrollLeft = cur.offsetLeft - cur.parentNode.offsetLeft - 60;
     app.innerHTML = '<div id="view"></div>';
-    if (me) $("out").onclick = logout;
-    $("cab-tabs").querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { if (busy) return; tab = b.dataset.tab; openClient = editOrder = filt.log = chatWith = null; refresh(); }; });
+    $("cab-tabs").querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; // открыть в новой вкладке браузера
+      e.preventDefault(); if (busy) return;
+      tab = b.dataset.tab; openClient = editOrder = filt.log = chatWith = null; refresh();
+    }; });
     badge();
     ({ home: viewHome, orders: viewOrders, clients: viewClients, masters: viewMasters, expenses: viewExpenses, reports: viewReports, data: viewData, log: viewLog, market: viewMarket, chat: viewChat, shops: viewAdmin })[tab]();
     labelCells();
@@ -221,9 +227,11 @@
   var TITLE = document.title;
   function badge() { // непрочитанные видны с любой вкладки кабинета, в заголовке вкладки браузера и на телефоне в нижнем меню
     var b = $("cab-tabs").querySelector("[data-tab=chat]"), n = b && me && me.unread || 0;
-    var mark = n ? ' <span class="unread" aria-label="Непрочитанных: ' + n + '">' + n + "</span>" : "";
-    if (b) b.innerHTML = "Сообщения" + mark;
-    document.querySelector(".topnav a.active").innerHTML = "Кабинет" + mark;
+    [b, document.querySelector(".side-cab")].forEach(function (a) {
+      if (!a) return;
+      var old = a.querySelector(".unread"); if (old) old.remove();
+      if (n) a.insertAdjacentHTML("beforeend", '<span class="unread" aria-label="Непрочитанных: ' + n + '">' + n + "</span>");
+    });
     document.title = (n ? "(" + n + ") " : "") + TITLE;
   }
   function ticks(m) {
@@ -555,7 +563,7 @@
       var newId = uid(), photos = g ? g.photos.slice() : [], last = goods.filter(function (x) { return x.mine; })[0];
       $("iform").innerHTML = '<div class="cab-card"><h2>' + (g ? "Изменить товар" : "Новый товар") + '</h2><form id="f"><div class="cab-form"><label>Название<input name="title" maxlength="200" required value="' + esc(g ? g.title : "") + '"></label>' +
         '<label>Цена, ₸ (0 — договорная)<input name="price" type="number" min="0" step="any" required value="' + (g ? g.price : "") + '"></label><label>Телефон для связи<input name="phone" type="tel" maxlength="60" required value="' + esc(g ? g.phone : last ? last.phone : db.info.phone) + '"></label></div>' +
-        '<div class="cab-form"><label>Описание<textarea name="descr" rows="4" maxlength="3000">' + esc(g ? g.descr : "") + '</textarea></label></div><p>Название, город, адрес и часы работы подставятся сами с вкладки «Данные».</p><div id="shots" class="shots"></div><p id="perr" class="debt" role="alert"></p>' +
+        '<div class="cab-form"><label>Описание<textarea name="descr" rows="4" maxlength="3000">' + esc(g ? g.descr : "") + '</textarea></label></div><p>Название, город, адрес и часы работы подставятся сами с вкладки «Настройки».</p><div id="shots" class="shots"></div><p id="perr" class="debt" role="alert"></p>' +
         '<label class="cab-btn ghost">+ Фото<input id="pick" type="file" accept="image/*" multiple hidden></label> <button class="cab-btn">' + (g ? "Сохранить" : "Выставить") + '</button> <button type="button" class="cab-btn ghost" id="cancel">Отмена</button></form></div>';
       window.scrollTo(0, 0);
       shotStrip($("shots"), photos);

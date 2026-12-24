@@ -12,17 +12,14 @@
 <body class="shell">
   <header class="side">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">АвтоСправочник</span></a>
-    <nav class="topnav" aria-label="Главное меню">
-      <a href="#/" data-nav="home">Автомобили</a>
-      <a href="#/dtc" data-nav="dtc">Коды ошибок</a>
-      <a href="#/ask" data-nav="ask" class="ai-only">ИИ-помощник</a>
-      <a href="#/data" data-nav="data">Данные сайта</a>
-      <p class="side-t">Мой автосервис</p>
-      <a href="cabinet.html">Кабинет</a>
-      <a class="side-x" href="cabinet.html#orders">Заказ-наряды</a>
-      <a class="side-x" href="cabinet.html#clients">Клиенты</a>
-      <a class="side-x" href="cabinet.html#reports">Отчёты</a>
+    <nav class="topnav" aria-label="Справочник">
+      <p class="side-t">Справочник</p>
+      <a href="#/" data-nav="home" data-ic="car">Автомобили</a>
+      <a href="#/dtc" data-nav="dtc" data-ic="dtc">Коды ошибок</a>
+      <a href="#/ask" data-nav="ask" data-ic="ai" class="ai-only">ИИ-помощник</a>
+      <a href="cabinet.html" data-ic="cab" class="side-cab">Кабинет</a>
     </nav>
+    <nav class="tabs" id="cab-tabs" aria-label="Мой автосервис"></nav>
     <button id="edit-toggle" class="btn" type="button" title="Включить редактирование"><span class="lbl">Редактировать</span></button>
   </header>
   <div class="topbar">
@@ -40,9 +37,10 @@
   <main id="app" class="app"><div class="card empty">Загружаю базу автомобилей…</div></main>
 
   <footer class="footer">
-    АвтоСправочник · личная база данных по ремонту · данные хранятся в <code>data/data.js</code>
+    АвтоСправочник · личная база данных по ремонту · данные хранятся в <code>data/data.js</code> · <a href="#/data">Данные</a>
   </footer>
 
+  <script src="assets/menu.js"></script>
   <script src="data/data.js"></script>
   <script src="assets/schemes.js"></script>
   <script src="assets/app.js"></script>

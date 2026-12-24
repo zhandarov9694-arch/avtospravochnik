@@ -38,19 +38,22 @@ h3 { font-size: 1.12rem; margin: 26px 0 10px; }
 .shell > .topbar { grid-row: 1; } .shell > .banner { grid-row: 2; } .shell > .app { grid-row: 3; } .shell > .footer { grid-row: 4; }
 .side {
  grid-column: 1; grid-row: 1 / -1; position: sticky; top: 0; height: 100vh; overflow-y: auto;
- display: flex; flex-direction: column; gap: 18px; padding: 24px 14px; background: var(--card); border-right: 1px solid var(--line);
+ display: flex; flex-direction: column; gap: 16px; padding: 18px 14px; background: var(--card); border-right: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 1.15rem; font-weight: 700; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
 .brand-mark { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent); }
 .brand-mark::before { content: ""; width: 16px; height: 14px; background: var(--on-accent); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
 .topnav, .tabs { display: flex; flex-direction: column; gap: 2px; }
-.topnav a, .tabs button {
- display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 0; border-radius: var(--r-s); background: none;
+.topnav a, .tabs a {
+ display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 6px 12px; border: 0; border-radius: var(--r-s); background: none;
  color: var(--muted); font: inherit; font-weight: 500; text-align: left; text-decoration: none; cursor: pointer;
 }
-.topnav a:hover, .tabs button:hover { background: var(--subtle); color: var(--ink); }
-.topnav a.active, .tabs button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.side-t { margin: 14px 0 2px; padding: 0 12px; font-size: .9rem; color: var(--empty); }
+.topnav a:hover, .tabs a:hover { background: var(--subtle); color: var(--ink); }
+.topnav a.active, .tabs a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.side-t { margin: 0 0 4px; padding: 0 12px; font-size: .9rem; color: var(--empty); }
+.tabs .side-t:not(:first-child) { margin-top: 14px; }
+.ic { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tabs:empty { display: none; }
 #edit-toggle { margin-top: auto; }
 
 .topbar { padding-top: 28px; }
@@ -367,6 +370,7 @@ body:not(.has-ai) .ai-only { display: none; }
 .ai-form textarea { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); color: var(--ink); font: inherit; resize: vertical; }
 .ai-form button:disabled { opacity: .55; cursor: default; }
 
+@media screen and (min-width: 901px) { .has-menu .side-cab { display: none; } }
 /* ---------- Планшет и телефон: меню внизу ---------- */
 @media screen and (max-width: 900px) {
  .shell { display: flex; flex-direction: column; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
@@ -379,15 +383,13 @@ body:not(.has-ai) .ai-only { display: none; }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px;
   padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line);
  }
- .topnav a { justify-content: center; min-height: 52px; padding: 4px; text-align: center; font-size: .9rem; line-height: 1.15; }
- .topnav .side-t, .topnav .side-x { display: none; }
+ .topnav a { flex-direction: column; justify-content: center; gap: 3px; min-height: 52px; padding: 4px 0; text-align: center; font-size: .8rem; line-height: 1.15; }
+ .side .side-t, .shell:not(.cab) .tabs { display: none; }
  .ai-wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
  .ai-side { position: static; max-height: 50vh; padding: 8px; }
  .ai-side summary { padding: 8px; }
- .has-ai .topnav .ai-only + a, #ai-link:not([hidden]) + a { display: none; } /* пять пунктов не помещаются: «Данные сайта» уступают место помощнику */
  .tabs { flex-direction: row; order: 5; flex: 1 0 100%; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
- .tabs:empty { display: none; }
- .tabs button { flex-shrink: 0; }
+ .tabs a { flex-shrink: 0; gap: 8px; min-height: 44px; }
  .toast { bottom: calc(80px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 32px); }
  .topbar { padding-top: 16px; }
  body.home .ask { font-size: 2.1rem; margin: 10px 0 14px; }

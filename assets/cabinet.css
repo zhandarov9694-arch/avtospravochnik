@@ -147,6 +147,16 @@ body:has(.item[open]) { overflow: hidden; }
 .chat-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 #cphoto { flex-shrink: 0; width: 72px; height: 56px; border-radius: var(--r-s); object-fit: cover; }
 #cphoto[hidden] { display: none; }
+.side .unread { margin-left: auto; }
+.who { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding: 14px 4px 0 12px; border-top: 1px solid var(--line); }
+.who:empty { display: none; }
+.who span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+@media (max-width: 900px) {
+ .who { margin: 0 0 0 auto; padding: 0; border: 0; }
+ .who span { max-width: 30vw; }
+ .side-cab { position: relative; }
+ .side-cab .unread { position: absolute; top: 2px; left: calc(50% + 6px); margin: 0; }
+}
 #csub { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
 #csub:empty { display: none; }
 .chat-head h3 { min-width: 0; margin: 0; overflow-wrap: anywhere; }
@@ -157,8 +167,6 @@ body:has(.item[open]) { overflow: hidden; }
 .chat-msg time { float: right; margin: 6px 0 0 12px; color: var(--muted); font-size: .75rem; }
 .chat-msg.mine time { color: inherit; }
 .ticks { margin: 0 4px; letter-spacing: -.3em; padding-right: .3em; }
-.topnav a .unread { display: none; }
-@media (max-width: 900px) { .topnav a .unread { display: inline-block; } }
 .chat-day { align-self: center; margin: 8px 0; color: var(--muted); font-size: .875rem; }
 .chat-empty { margin: auto; color: var(--muted); text-align: center; }
 #older { align-self: center; flex-shrink: 0; }
