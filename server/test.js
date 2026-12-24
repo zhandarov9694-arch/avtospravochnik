@@ -421,3 +421,31 @@ test("чат о товаре отдельно от обычной перепис
   for (const x of ["i1", "1-", "1-<b>", 5, "9999999999-i1"]) assert.equal((await say(owner, two, "а", x)).status, 400);
   assert.deepEqual(await chats(c), []);
 });
+test("фото в чате: видят только двое, повтор и отказ не оставляют лишних файлов", async () => {
+  const two = await addShop(pool, "Второй", "owner2", PASS); await addShop(pool, "Третий", "owner3", PASS);
+  const b = await login("owner2"), c = await login("owner3");
+  const jpg = (n) => Buffer.from([0xff, 0xd8, 0xff, n]).toString("base64"), files = () => fs.readdirSync(process.env.PHOTOS);
+  const say = (sid, to, x) => call(sid, "POST", "chat/" + to, { id: "x" + Math.random().toString(36).slice(2), text: "", ...x });
+  const shot = async (sid, key) => { const r = await fetch(base + "/api/shot/" + key, { headers: sid ? { Cookie: "sid=" + sid } : {} }); return [r.status, [...new Uint8Array(await r.arrayBuffer())]]; };
+  const start = files().length;
+  const sent = await say(owner, two, { id: "k1", photos: [jpg(1), jpg(2)] }); // можно без текста
+  assert.equal(sent.status, 200);
+  const [{ pos, photos, text }] = sent.body;
+  assert.deepEqual([photos, text, files().length - start], [2, "", 2]);
+  assert.equal((await say(owner, two, { id: "k1", photos: [jpg(1), jpg(2)] })).body.length, 1); // повтор после обрыва
+  assert.equal(files().length - start, 2);
+  assert.deepEqual((await call(b, "GET", "chat")).body.chats.map((x) => [x.photos, x.unread]), [[2, 1]]);
+  for (const s of [owner, b]) assert.deepEqual(await shot(s, pos + "-2"), [200, [0xff, 0xd8, 0xff, 2]]);
+  // посторонним, без входа, мастеру и по адресу фото барахолки — нет
+  for (const [s, code] of [[c, 404], [null, 401], [m1, 403]]) assert.equal((await shot(s, pos + "-1"))[0], code);
+  const name = files().find((f) => f.startsWith("chat-")).replace(".jpg", "");
+  assert.equal((await call(c, "GET", "photo/" + name)).status, 404);
+  for (const k of [pos + "-3", pos + "-9", "x-1", "9999999999-1", "..%2F1-1"]) assert.ok([400, 404].includes((await shot(owner, k))[0]), k);
+  // отказы: ничего не остаётся ни в базе, ни в папке
+  for (const bad of [{}, { photos: [] }, { photos: "нет" }, { photos: [5] }, { photos: [jpg(1), Buffer.from("<svg>").toString("base64")] }, { photos: Array(9).fill(jpg(1)) }, { photos: [name] }]) assert.equal((await say(owner, two, bad)).status, 400);
+  assert.equal(files().length - start, 2);
+  // суточный предел
+  await pool.query("INSERT INTO messages (shop_id, id, to_shop, text, photos) SELECT $1, 'd', $2, '', array_agg('chat-' || n) FROM generate_series(1, 97) n", [shop, two]);
+  assert.equal((await say(owner, two, { photos: [jpg(1), jpg(2)] })).status, 429);
+  assert.equal((await say(owner, two, { photos: [jpg(1)] })).status, 200);
+});

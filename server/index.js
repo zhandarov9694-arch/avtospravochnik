@@ -44,30 +44,35 @@ const tenant = (pool, me, fn) => tx(pool, async (q) => {
 });
 
 /* ---------- Чат между сервисами: ведут руководители ---------- */
-const PER_MINUTE = 30; // сообщений от одного сервиса
+const PER_MINUTE = 30, PER_DAY = 100; // сообщений в минуту и фото в сутки от одного сервиса
 const PAIR = "((shop_id = $1 AND to_shop = $2) OR (shop_id = $2 AND to_shop = $1))";
 const PARTNERS = `SELECT * FROM partners p WHERE id <> $1 AND (NOT closed OR EXISTS (SELECT 1 FROM messages WHERE p.id IN (shop_id, to_shop))) ORDER BY name, id`;
 // shortcut: читает все сообщения сервиса; станут десятки тысяч — завести таблицу чатов
 const CHATS = `SELECT c.*, g.photos[1] AS photo FROM (
-    SELECT DISTINCT ON (other, item) other AS id, item, title, text, at, pos, read, shop_id = $1 AS mine,
+    SELECT DISTINCT ON (other, item) other AS id, item, title, text, cardinality(photos) AS photos, at, pos, read, shop_id = $1 AS mine,
       (count(*) FILTER (WHERE to_shop = $1 AND NOT read) OVER (PARTITION BY other, item))::int AS unread
     FROM (SELECT *, CASE WHEN shop_id = $1 THEN to_shop ELSE shop_id END AS other FROM messages WHERE $1 IN (shop_id, to_shop)) m
     ORDER BY other, item, pos DESC) c
   LEFT JOIN market g ON g.shop_id = NULLIF(split_part(c.item, '-', 1), '')::int AND g.id = substr(c.item, strpos(c.item, '-') + 1) ORDER BY c.pos DESC`;
-const THREAD = `SELECT pos, text, at, read, shop_id = $1 AS mine FROM messages WHERE ${PAIR} AND item = $3 AND ($4::int IS NULL OR pos < $4) ORDER BY pos DESC LIMIT 50`;
+const THREAD = `SELECT pos, text, cardinality(photos) AS photos, at, read, shop_id = $1 AS mine FROM messages WHERE ${PAIR} AND item = $3 AND ($4::int IS NULL OR pos < $4) ORDER BY pos DESC LIMIT 50`;
 function int(v) { const n = +v; if (!Number.isInteger(n) || n < 1 || n >= 2 ** 31) throw fail(400, "Неверный номер записи."); return n; }
-async function chat(q, me, key, item, before, x) {
+async function chat(q, me, key, item, before, x, files) {
   if (!key) return { partners: (await q.query(PARTNERS, [me.shop_id])).rows, chats: (await q.query(CHATS, [me.shop_id])).rows };
   if (item && (typeof item !== "string" || !/^\d{1,9}-[\w-]{1,40}$/.test(item))) throw fail(400, "Неверный номер товара.");
   item = item || "";
   const to = int(key), p = (await q.query("SELECT closed FROM partners WHERE id = $1 AND id <> $2", [to, me.shop_id])).rows[0];
   if (!p) throw fail(404, "Нет такого автосервиса.");
   if (x) {
-    const text = str(x.text, 2000);
-    if (!text) throw fail(400, "Напишите сообщение.");
+    const text = str(x.text, 2000), shots = x.photos === undefined ? [] : x.photos;
+    if (!Array.isArray(shots) || shots.length > PER_ITEM || shots.some((p) => typeof p !== "string")) throw fail(400, "В одном сообщении может быть до 8 фото.");
+    if (!text && !shots.length) throw fail(400, "Напишите сообщение или добавьте фото.");
     if (p.closed) throw fail(409, "Этот автосервис сейчас отключён, сообщение не отправлено.");
     if ((await q.query("SELECT count(*)::int AS n FROM messages WHERE shop_id = $1 AND at > now() - interval '1 minute'", [me.shop_id])).rows[0].n >= PER_MINUTE) throw fail(429, "Слишком много сообщений. Подождите минуту.");
-    await q.query("INSERT INTO messages (id, to_shop, text, item, title) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (shop_id, id) DO NOTHING", [id(x.id), to, text, item, item && await about(q, me, to, item)]);
+    if (shots.length && (await q.query("SELECT coalesce(sum(cardinality(photos)), 0)::int AS n FROM messages WHERE shop_id = $1 AND at > now() - interval '1 day'", [me.shop_id])).rows[0].n + shots.length > PER_DAY) throw fail(429, `За сутки можно отправить до ${PER_DAY} фото.`);
+    const values = [id(x.id), to, text, item, item && await about(q, me, to, item)], names = [];
+    for (const p of shots) names.push(await savePhoto(p, files, "chat-"));
+    const r = await q.query("INSERT INTO messages (id, to_shop, text, item, title, photos) VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT (shop_id, id) DO NOTHING", [...values, names]);
+    if (!r.rowCount) files.drop.push(...names); // повтор: эти фото уже сохранены в первый раз
   }
   else await q.query("UPDATE messages SET read = true WHERE shop_id = $1 AND to_shop = $2 AND item = $3 AND NOT read", [to, me.shop_id, item]); // переписку открыли; отправка из карточки товара чужие ответы не показывает, поэтому не отмечает
   return (await q.query(THREAD, [me.shop_id, to, item, before == null ? null : int(before)])).rows.reverse();
@@ -91,10 +96,10 @@ async function dropPhotos(names) {
   for (const n of names) await fs.promises.unlink(photoPath(n)).catch((e) => { if (e.code !== "ENOENT") console.error("Фото не удалено:", n, e.code); });
 }
 // files: новые файлы удаляем, если запись не прошла, старые — только когда прошла
-async function savePhoto(p, files) {
+async function savePhoto(p, files, prefix = "") {
   const b = Buffer.from(p, "base64");
   if (b.length > PHOTO_MAX || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff) throw fail(400, "Фото не подходит: нужен JPEG до 1,5 МБ.");
-  const name = randomUUID();
+  const name = prefix + randomUUID();
   files.add.push(name);
   await fs.promises.writeFile(photoPath(name), b, { flag: "wx" });
   return name;
@@ -332,7 +337,6 @@ function createApp(pool) {
   }
 
   function photo(res, name) {
-    if (!PHOTO.test(name)) throw fail(404, "Нет такого фото.");
     const f = fs.createReadStream(photoPath(name));
     f.on("open", () => { res.writeHead(200, { "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=604800, immutable" }); f.pipe(res); });
     f.on("error", () => { if (res.headersSent) res.destroy(); else send(res, 404, { error: "Нет такого фото." }); });
@@ -351,7 +355,10 @@ function createApp(pool) {
     }
     if (req.method === "GET" && (kind === "market" || kind === "photo")) {
       if (!seesMarket(me)) throw fail(403, "Барахолка вам не открыта.");
-      if (kind === "photo") return photo(res, key);
+      if (kind === "photo") {
+        if (!PHOTO.test(key)) throw fail(404, "Нет такого фото.");
+        return photo(res, key);
+      }
       const get = (q) => q.query(MARKET, [me.shop_id]);
       return send(res, 200, (await (me.role === "admin" ? get(pool) : tenant(pool, me, get))).rows);
     }
@@ -374,8 +381,18 @@ function createApp(pool) {
     }
     if (kind === "chat" && (req.method === "GET" || (req.method === "POST" && key))) {
       if (me.role !== "owner") throw fail(403, "Недостаточно прав.");
-      const x = req.method === "POST" ? await body(req, 2e4) : null;
-      return send(res, 200, await tenant(pool, me, (q) => chat(q, me, key, x ? x.item : url.searchParams.get("item"), url.searchParams.get("before"), x)));
+      const x = req.method === "POST" ? await body(req, 17e6) : null, files = { add: [], drop: [] };
+      const r = await tenant(pool, me, (q) => chat(q, me, key, x ? x.item : url.searchParams.get("item"), url.searchParams.get("before"), x, files))
+        .catch(async (e) => { await dropPhotos(files.add); throw e; });
+      await dropPhotos(files.drop);
+      return send(res, 200, r);
+    }
+    if (kind === "shot" && req.method === "GET") { // фото из переписки: «номер сообщения-номер фото», чужие сообщения база не отдаёт
+      if (me.role !== "owner") throw fail(403, "Недостаточно прав.");
+      const [, pos, n] = /^(\d{1,10})-([1-8])$/.exec(key) || [];
+      const m = pos && (await tenant(pool, me, (q) => q.query("SELECT photos[$2::int] AS name FROM messages WHERE pos = $1", [int(pos), +n]))).rows[0];
+      if (!m || !m.name) throw fail(404, "Нет такого фото.");
+      return photo(res, m.name);
     }
     const write = req.method === "POST" && Object.hasOwn(save, kind), del = req.method === "DELETE";
     const log = req.method === "GET" && kind === "log";

@@ -111,7 +111,7 @@ CREATE TABLE IF NOT EXISTS messages (
   id text NOT NULL,                     -- выдаёт браузер: повтор отправки после обрыва не даёт дубля
   pos int GENERATED ALWAYS AS IDENTITY UNIQUE,
   to_shop int NOT NULL REFERENCES shops,
-  text text NOT NULL CHECK (text <> ''),
+  text text NOT NULL,
   at timestamptz NOT NULL DEFAULT now(),
   read boolean NOT NULL DEFAULT false,
   PRIMARY KEY (shop_id, id),
@@ -120,6 +120,9 @@ CREATE TABLE IF NOT EXISTS messages (
 -- пусто — обычная переписка сервисов; «<номер продавца>-<номер товара>» — отдельный чат о товаре. Название храним: товар могут снять
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS item text NOT NULL DEFAULT '';
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS title text NOT NULL DEFAULT '';
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS photos text[] NOT NULL DEFAULT '{}'; -- имена файлов, начинаются с «chat-»: как фото барахолки их не открыть
+ALTER TABLE messages DROP CONSTRAINT IF EXISTS messages_text_check, DROP CONSTRAINT IF EXISTS messages_body,
+  ADD CONSTRAINT messages_body CHECK (text <> '' OR photos <> '{}');
 CREATE INDEX IF NOT EXISTS messages_pair ON messages (shop_id, to_shop, pos);
 CREATE INDEX IF NOT EXISTS messages_unread ON messages (to_shop, shop_id) WHERE NOT read;
 

@@ -6,7 +6,7 @@
   var STATUSES = ["Новый", "В работе", "Готов", "Выдан"];
   var db, me = null, users = [], shops = []; // me — кто вошёл; null — данные в этом браузере
   var tab = "home", openClient = null, editOrder = null, filt = { q: "", status: "", month: "", rmonth: "", log: null };
-  var chatTab = "shops", chatWith = null, drafts = {}; // открытый чат { id, item, title } (item пуст — обычная переписка); недописанное: chatKey → { id, text }
+  var chatTab = "shops", chatWith = null, drafts = {}; // открытый чат { id, item, title } (item пуст — обычная переписка); недописанное: chatKey → { id, text, photos }
   var app = document.getElementById("app"), busy = false;
 
   function load() {
@@ -234,19 +234,20 @@
   }
   function chatKey(c) { return c.id + "/" + c.item; }
   function chatUrl(c, before) { return "chat/" + c.id + "?item=" + encodeURIComponent(c.item) + (before ? "&before=" + before : ""); }
-  function say(to, d, done, failed) { // d — черновик { id, text }: id прежний, пока не дошло, поэтому повтор не даёт дубля
-    if (!d.text.trim() || d.sending) return;
+  function say(to, d, done, failed) { // d — черновик { id, text, photos }: id прежний, пока не дошло, поэтому повтор не даёт дубля
+    if (!(d.text.trim() || (d.photos || []).length) || d.sending) return false;
     d.sending = true;
-    api("POST", "chat/" + to.id, { id: d.id, text: d.text, item: to.item }).then(function (r) {
+    api("POST", "chat/" + to.id, { id: d.id, text: d.text, item: to.item, photos: d.photos || [] }).then(function (r) {
       d.sending = false;
       if (r.status === 200) done(r.body);
       else failed(r.status === 401 ? "Вход закончился, сообщение не отправлено. Войдите в новой вкладке и отправьте ещё раз." : r.body.error || "Сервер не отвечает, сообщение не отправлено.");
     }, function () { d.sending = false; failed("Нет связи, сообщение не отправлено. Попробуйте ещё раз."); });
+    return true;
   }
   function shopName(p) { return p.name || "Автосервис № " + p.id; }
   function viewChat() {
     var list = null, msgs = [], more = false;
-    $("view").innerHTML = '<div class="cab-card chat"><div class="chat-list"><h2>Сообщения</h2><div class="chat-tabs"><button type="button" data-kind="shops"></button><button type="button" data-kind="market"></button></div><div class="cab-form" id="cpick"><label>Написать автосервису<select id="cto" disabled><option>Загружаю…</option></select></label></div><div id="chats">Загружаю…</div></div><div class="chat-room" id="room"></div></div>';
+    $("view").innerHTML = '<div class="cab-card chat"><div class="chat-list"><h2>Сообщения</h2><div class="chat-tabs"><button type="button" data-kind="shops"></button><button type="button" data-kind="market"></button></div><div class="cab-form" id="cpick"><label>Написать автосервису<select id="cto" disabled><option>Загружаю…</option></select></label></div><div id="chats">Загружаю…</div></div><div class="chat-room" id="room"></div></div><dialog id="shot" class="item shot" tabindex="-1" aria-label="Фото"></dialog>';
     var view = $("view").firstChild, box = $("chats"), room = $("room");
     var pick = $("cto"), options = "", shown = "";
     pick.onchange = function () { chatWith = pick.value ? { id: +pick.value, item: "", title: "" } : null; draw(); open(); };
@@ -284,7 +285,7 @@
       html = chats.filter(function (c) { return !c.item !== market; }).map(function (c) {
         var p = partner(c.id), on = chatWith && chatKey(c) === chatKey(chatWith);
         return '<button type="button" data-key="' + esc(chatKey(c)) + '"' + (on ? ' class="on" aria-current="true"' : "") + "><b>" + esc(market ? c.title : shopName(p)) + "</b><time>" + ticks(c) + when(c.at) + "</time>" +
-          (market ? "<span>" + esc(role(c) + shopName(p)) + "</span>" : "") + "<span>" + esc((c.mine ? "Вы: " : "") + c.text) + "</span>" + (c.unread ? '<i class="unread">' + c.unread + "</i>" : "") + "</button>";
+          (market ? "<span>" + esc(role(c) + shopName(p)) + "</span>" : "") + "<span>" + esc((c.mine ? "Вы: " : "") + (c.photos ? "Фото" + (c.text ? ". " : "") : "") + c.text) + "</span>" + (c.unread ? '<i class="unread">' + c.unread + "</i>" : "") + "</button>";
       }).join("") || "<p>" + (market ? "Переписки о товарах пока нет. Напишите продавцу из карточки товара в барахолке." : "Переписки пока нет. Выберите автосервис выше.") + "</p>";
       if (html === shown) return; // иначе каждые 5 с терялся бы фокус
       box.innerHTML = shown = html;
@@ -296,8 +297,9 @@
       msgs = []; more = false;
       if (!chatWith) { room.innerHTML = '<p class="chat-empty">' + (chatTab === "market" ? "Выберите чат о товаре" : "Выберите автосервис, чтобы написать ему") + "</p>"; return; }
       var to = chatWith, key = chatKey(to), d = drafts[key] = drafts[key] || { id: uid(), text: "" };
+      d.photos = d.photos || [];
       room.innerHTML = '<div class="chat-head"><button type="button" class="cab-btn ghost sm" id="back">← Все</button><img id="cphoto" alt="" hidden><div><h3 id="ctitle"></h3><p id="csub"></p></div></div><div class="chat-log" id="clog" role="log" aria-label="Переписка" tabindex="0"><p class="chat-empty">Загружаю…</p></div>' +
-        '<p id="cerr" class="debt" role="alert"></p><form id="cf"><textarea name="text" rows="1" maxlength="2000" placeholder="Сообщение" aria-label="Сообщение"></textarea><button class="cab-btn">Отправить</button></form>';
+        '<p id="cerr" class="debt" role="alert"></p><form id="cf"><div id="cshots" class="shots"></div><input id="cpics" type="file" accept="image/*" multiple hidden><button type="button" class="cab-btn ghost" id="cadd" aria-label="Добавить фото" title="Добавить фото"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button><textarea name="text" rows="1" maxlength="2000" placeholder="Сообщение" aria-label="Сообщение"></textarea><button class="cab-btn">Отправить</button></form>';
       title();
       var area = $("cf").elements.text;
       area.value = d.text; fit();
@@ -305,16 +307,40 @@
       area.onkeydown = function (e) { // на телефоне Enter — новая строка
         if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !matchMedia("(pointer: coarse)").matches) { e.preventDefault(); $("cf").requestSubmit(); }
       };
+      var form = $("cf"), strip = $("cshots"), changed = function () { d.id = uid(); };
+      shotStrip(strip, d.photos, changed);
+      $("cadd").onclick = function () { $("cpics").click(); };
+      $("cpics").onchange = function (e) {
+        var mine = d;
+        lock(true, "Готовлю фото…");
+        addShots(e.target, mine.photos).then(function (bad) {
+          mine.id = uid();
+          if (!form.isConnected) { if (here(to)) open(); return; } // пока готовили, чат открыли заново
+          lock(false); shotStrip(strip, d.photos, changed); $("cerr").textContent = bad;
+          $("clog").scrollTop = $("clog").scrollHeight; // лента стала ниже
+        });
+      };
+      if (d.sending) lock(true);
+      function lock(on, text) { // во время отправки черновик не меняется: иначе правка пропала бы вместе с ним
+        form.classList.toggle("busy", on); area.readOnly = on;
+        form.querySelectorAll("button").forEach(function (b) { b.disabled = on; });
+        form.lastChild.textContent = on ? text || "Отправляю…" : "Отправить";
+      }
       $("back").onclick = function () { chatWith = null; draw(); open(); };
       $("cf").onsubmit = function (e) {
         e.preventDefault();
+        if (form.classList.contains("busy")) return;
         $("cerr").textContent = "";
-        say(to, d, function (fresh) {
+        if (say(to, d, function (fresh) {
           drafts[key] = null;
           if (!here(to)) return;
-          d = drafts[key] = { id: uid(), text: "" }; area.value = ""; fit();
+          if (!form.isConnected) return open(); // из чата выходили и вернулись
+          lock(false); d = drafts[key] = { id: uid(), text: "", photos: [] }; area.value = ""; fit(); shotStrip(strip, d.photos, changed);
           merge(fresh, true); loadChats(got);
-        }, function (text) { oops(to, text); });
+        }, function (text) {
+          if (here(to) && !form.isConnected) open(); else if (form.isConnected) lock(false);
+          oops(to, text);
+        })) lock(true);
       };
       function fit() { area.style.height = "auto"; area.style.height = Math.min(area.scrollHeight + 2, 160) + "px"; }
       if (!matchMedia("(pointer: coarse)").matches) area.focus();
@@ -352,14 +378,21 @@
       var log = $("clog"), low = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
       paint(log); if (down || low) log.scrollTop = log.scrollHeight;
     }
+    function shotUrls(m) { var u = []; for (var k = 1; k <= m.photos; k++) u.push("api/shot/" + m.pos + "-" + k); return u; }
     function paint(log) {
       var day = "", top = log.scrollTop;
       log.innerHTML = (more ? '<button type="button" class="cab-btn ghost sm" id="older">Показать раньше</button>' : "") + (msgs.map(function (m) {
         var d = new Date(m.at), s = d.toLocaleDateString("ru-RU"), head = s === day ? "" : '<p class="chat-day">' + s + "</p>";
         day = s;
-        return head + '<div class="chat-msg' + (m.mine ? " mine" : "") + '">' + esc(m.text) + "<time>" + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) + ticks(m) + "</time></div>";
+        return head + '<div class="chat-msg' + (m.mine ? " mine" : "") + '">' + (m.photos ? '<div class="chat-pics">' + shotUrls(m).map(function (u, k) { return '<button type="button" data-shot="' + m.pos + "-" + k + '" aria-label="Открыть фото ' + (k + 1) + " из " + m.photos + '"><img src="' + u + '" alt=""></button>'; }).join("") + "</div>" : "") + esc(m.text) + "<time>" + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) + ticks(m) + "</time></div>";
       }).join("") || '<p class="chat-empty">Сообщений пока нет. Напишите первым.</p>');
       log.scrollTop = top;
+      log.querySelectorAll("[data-shot]").forEach(function (b) { b.onclick = function () {
+        var k = b.dataset.shot.split("-"), m = msgs.filter(function (x) { return x.pos === +k[0]; })[0], box = $("shot");
+        box.innerHTML = '<button type="button" class="cab-btn ghost sm close" aria-label="Закрыть">✕</button>' + gallery(shotUrls(m), "Сообщение");
+        wireGallery(box, m.photos); box.showModal(); box.focus();
+        var pics = box.querySelector(".pics"); pics.style.scrollBehavior = "auto"; pics.scrollLeft = k[1] * pics.clientWidth; pics.style.scrollBehavior = "";
+      }; });
       if (more) $("older").onclick = function () {
         var to = chatWith; $("older").disabled = true;
         api("GET", chatUrl(to, msgs[0].pos)).then(function (r) {
@@ -388,6 +421,34 @@
       img.onerror = function () { URL.revokeObjectURL(url); no(); };
       img.src = url;
     });
+  }
+  function shotStrip(box, photos, changed) { // миниатюры до отправки, у каждой «убрать»
+    box.innerHTML = photos.map(function (p, i) { return '<div><img src="' + photoSrc(p) + '" alt="Фото ' + (i + 1) + '"><button type="button" class="cab-btn ghost sm" data-i="' + i + '" aria-label="Убрать фото ' + (i + 1) + '">✕</button></div>'; }).join("");
+    box.querySelectorAll("button").forEach(function (b) { b.onclick = function () { photos.splice(+b.dataset.i, 1); shotStrip(box, photos, changed); if (changed) changed(); }; });
+  }
+  function addShots(input, photos) { // → текст замечания, пусто — всё добавлено
+    var files = Array.prototype.slice.call(input.files), room = 8 - photos.length, bad = files.length > room ? "Можно не больше 8 фото, лишние не добавлены." : "";
+    input.value = "";
+    return files.slice(0, Math.max(0, room)).reduce(function (p, file) {
+      return p.then(function () { return shrink(file); }).then(function (b) { photos.push(b); }, function () { bad = "Файл «" + file.name + "» не открылся. Подойдёт JPEG или PNG."; });
+    }, Promise.resolve()).then(function () { return bad; });
+  }
+  function gallery(srcs, title) {
+    var n = srcs.length;
+    return n ? '<div class="photos"><div class="pics">' + srcs.map(function (p, k) { return '<div><img class="fill" src="' + p + '" alt=""><img src="' + p + '" alt="' + esc(title) + ", фото " + (k + 1) + " из " + n + '"></div>'; }).join("") + "</div>" +
+      (n > 1 ? '<button type="button" class="prev" aria-label="Предыдущее фото">‹</button><button type="button" class="next" aria-label="Следующее фото">›</button><span class="count" aria-live="polite">1 из ' + n + "</span>" : "") + "</div>" : "";
+  }
+  function wireGallery(d, n) { // закрытие окна и листание
+    d.querySelector(".close").onclick = function () { d.close(); };
+    d.onclick = function (e) { if (e.target === d) d.close(); }; // щелчок мимо карточки
+    d.onkeydown = null;
+    if (n < 2) return;
+    var pics = d.querySelector(".pics"), at = function () { return Math.round(pics.scrollLeft / pics.clientWidth); };
+    var go = function (step) { pics.scrollLeft = (at() + step + n) % n * pics.clientWidth; };
+    d.querySelector(".prev").onclick = function () { go(-1); };
+    d.querySelector(".next").onclick = function () { go(1); };
+    pics.onscroll = function () { var t = at() + 1 + " из " + n, c = d.querySelector(".count"); if (c.textContent !== t) c.textContent = t; };
+    d.onkeydown = function (e) { if (e.target.tagName !== "TEXTAREA" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); go(e.key === "ArrowLeft" ? -1 : 1); } };
   }
   function photoSrc(p) { return p.length === 36 ? "api/photo/" + p : "data:image/jpeg;base64," + p; }
   function viewMarket() {
@@ -425,22 +486,12 @@
     function itemCard(g) {
       var d = $("item"), n = g.photos.length, edit = g.mine && owner;
       d.innerHTML = '<button type="button" class="cab-btn ghost sm close" aria-label="Закрыть">✕</button>' +
-        (n ? '<div class="photos"><div class="pics">' + g.photos.map(function (p, k) { return '<div><img class="fill" src="' + photoSrc(p) + '" alt=""><img src="' + photoSrc(p) + '" alt="' + esc(g.title) + ", фото " + (k + 1) + " из " + n + '"></div>'; }).join("") + "</div>" +
-          (n > 1 ? '<button type="button" class="prev" aria-label="Предыдущее фото">‹</button><button type="button" class="next" aria-label="Следующее фото">›</button><span class="count" aria-live="polite">1 из ' + n + "</span>" : "") + "</div>" : "") +
+        gallery(g.photos.map(photoSrc), g.title) +
         '<div class="about"><h2 id="item-title">' + esc(g.title) + '</h2><div class="price">' + cost(g) + "</div>" + (g.descr ? '<p class="descr">' + esc(g.descr) + "</p>" : "") +
         '<p class="call">' + tel(g.phone) + "</p>" +
         (owner && !g.mine ? '<form class="write"><label>Сообщение продавцу<textarea rows="2" maxlength="2000"></textarea></label><button class="cab-btn">Отправить</button> <button type="button" class="cab-btn ghost" data-chat>Открыть чат</button><p role="status"></p></form>' : "") + seller(g) + "<p><small>Выставлен " + new Date(g.created).toLocaleDateString("ru-RU") + "</small></p>" +
         (edit ? '<button type="button" class="cab-btn ghost sm" data-edit>Изменить</button> ' : "") + (edit || me.role === "admin" ? '<button type="button" class="cab-btn ghost sm" data-rm>Снять с продажи</button>' : "") + "</div>";
-      d.querySelector(".close").onclick = function () { d.close(); };
-      d.onclick = function (e) { if (e.target === d) d.close(); }; // щелчок мимо карточки
-      if (n > 1) {
-        var pics = d.querySelector(".pics"), at = function () { return Math.round(pics.scrollLeft / pics.clientWidth); };
-        var go = function (step) { pics.scrollLeft = (at() + step + n) % n * pics.clientWidth; };
-        d.querySelector(".prev").onclick = function () { go(-1); };
-        d.querySelector(".next").onclick = function () { go(1); };
-        pics.onscroll = function () { var t = at() + 1 + " из " + n, c = d.querySelector(".count"); if (c.textContent !== t) c.textContent = t; };
-        d.onkeydown = function (e) { if (e.target.tagName !== "TEXTAREA" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); go(e.key === "ArrowLeft" ? -1 : 1); } };
-      } else d.onkeydown = null;
+      wireGallery(d, n);
       if (owner && !g.mine) writeForm(d, g);
       if (edit) d.querySelector("[data-edit]").onclick = function () { d.close(); itemForm(g); };
       if (edit || me.role === "admin") d.querySelector("[data-rm]").onclick = function () {
@@ -479,18 +530,11 @@
         '<div class="cab-form"><label>Описание<textarea name="descr" rows="4" maxlength="3000">' + esc(g ? g.descr : "") + '</textarea></label></div><p>Название, город, адрес и часы работы подставятся сами с вкладки «Данные».</p><div id="shots" class="shots"></div><p id="perr" class="debt" role="alert"></p>' +
         '<label class="cab-btn ghost">+ Фото<input id="pick" type="file" accept="image/*" multiple hidden></label> <button class="cab-btn">' + (g ? "Сохранить" : "Выставить") + '</button> <button type="button" class="cab-btn ghost" id="cancel">Отмена</button></form></div>';
       window.scrollTo(0, 0);
-      function shots() {
-        $("shots").innerHTML = photos.map(function (p, i) { return '<div><img src="' + photoSrc(p) + '" alt="Фото ' + (i + 1) + '"><button type="button" class="cab-btn ghost sm" data-i="' + i + '" aria-label="Убрать фото ' + (i + 1) + '">✕</button></div>'; }).join("");
-        $("shots").querySelectorAll("button").forEach(function (b) { b.onclick = function () { photos.splice(+b.dataset.i, 1); shots(); }; });
-      }
-      shots();
+      shotStrip($("shots"), photos);
       $("pick").onchange = function (e) {
-        var form = $("f"), files = Array.prototype.slice.call(e.target.files), room = 8 - photos.length, bad = files.length > room ? "Можно не больше 8 фото, лишние не добавлены." : "";
-        e.target.value = "";
+        var form = $("f");
         form.classList.add("busy"); // пока фото готовятся, форму не отправить без них
-        files.slice(0, Math.max(0, room)).reduce(function (p, file) {
-          return p.then(function () { return shrink(file); }).then(function (b) { photos.push(b); }, function () { bad = "Файл «" + file.name + "» не открылся. Подойдёт JPEG или PNG."; });
-        }, Promise.resolve()).then(function () { form.classList.remove("busy"); if (form.isConnected) { $("perr").textContent = bad; shots(); } });
+        addShots(e.target, photos).then(function (bad) { form.classList.remove("busy"); if (form.isConnected) { $("perr").textContent = bad; shotStrip($("shots"), photos); } });
       };
       $("cancel").onclick = viewMarket;
       $("f").onsubmit = function (e) {
