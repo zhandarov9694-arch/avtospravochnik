@@ -229,7 +229,7 @@
   }
   function route() {
     var h = location.hash.replace(/^#\/?/, "");
-    var parts = h.split("/").map(decodeURIComponent);
+    var parts = h.split("/").map(function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } }); // испорченная ссылка не должна ронять страницу
     var app = $("#app");
     // data.js не догрузился (обрыв связи): не показываем пустую базу и не даём сохранить её поверх настоящей
     var noData = !window.AUTO_DATA && !hasLocal;
@@ -333,7 +333,7 @@
   var STALE_RE = /сверить|форум|drive2|шаблонн/i;
   var CHIP_STALE = '<span class="chip-warn">сверить</span>';
   var FAV_KEY = "avtospravochnik-favorites";
-  var MAKE_RU = { kia: "Киа", hyundai: "Хендай Хундай Хёндай", mitsubishi: "Мицубиси Митсубиси", toyota: "Тойота", subaru: "Субару",
+  var MAKE_RU = { kia: "Киа", hyundai: "Хендай Хэндай Хундай Хёндай Хендэ Хёндэ", mitsubishi: "Мицубиси Митсубиси", toyota: "Тойота", subaru: "Субару",
     nissan: "Ниссан", renault: "Рено", chevrolet: "Шевроле", chery: "Чери", geely: "Джили", haval: "Хавал Хавейл", changan: "Чанган",
     omoda: "Омода", jac: "Джак", livan: "Ливан", lada: "Лада ВАЗ", "уаз": "UAZ", jetour: "Джетур", gwm: "ГВМ Грейт Волл Great Wall" };
   // Карточки сводки: path — где лежат строки; ok/also/no — условия по имени строки

@@ -131,6 +131,14 @@ test("подбор пароля останавливается, cookie закр�
   for (let i = 0; i < 10; i++) assert.equal((await go("wrong")).status, 403);
   assert.equal((await go(PASS)).status, 429);
 });
+test("cookie без Secure только на localhost: иначе Safari теряет вход", async () => {
+  const at = (host) => new Promise((ok, no) => { // fetch не даёт менять Host
+    const r = http.request(base + "/api/login", { method: "POST", headers: { Host: host, "Content-Type": "application/json", "X-Forwarded-For": "10.0.1.1" } }, (x) => { x.resume(); ok([].concat(x.headers["set-cookie"]).join()); });
+    r.on("error", no); r.end(JSON.stringify({ login: "owner", pass: PASS }));
+  });
+  for (const h of ["localhost", "localhost:8790"]) assert.match(await at(h), /HttpOnly; SameSite=Strict/);
+  for (const h of ["sto.example.kz", "localhost.evil.kz", "evil.kz:8790"]) assert.match(await at(h), /HttpOnly; Secure; SameSite=Strict/);
+});
 test("неверные данные отклоняются", async () => {
   const o = fixture().orders[0];
   for (const bad of [{ id: "x' onclick='" }, { date: "2026-02-30" }, { status: "Взломан" }, { lines: [{ type: "<b>", name: "x", qty: 1, price: 1 }] }, { payments: [{ date: "2026-01-01", amount: -5 }] }, { lines: [{ type: "Работа", name: "x", qty: "1", price: 1 }] }])

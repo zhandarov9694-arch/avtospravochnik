@@ -251,7 +251,8 @@ function send(res, status, data, headers) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers });
   res.end(JSON.stringify(data));
 }
-const cookie = (token, age) => ({ "Set-Cookie": `sid=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${age}` });
+// Safari не сохраняет Secure-cookie на http://localhost, и вход там терялся; на любом другом адресе Secure остаётся
+const cookie = (req, token, age) => ({ "Set-Cookie": `sid=${token}; HttpOnly;${/^localhost(:\d+)?$/.test(req.headers.host || "") ? "" : " Secure;"} SameSite=Strict; Path=/; Max-Age=${age}` });
 
 function createApp(pool) {
   fs.mkdirSync(PHOTOS, { recursive: true });
@@ -282,7 +283,7 @@ function createApp(pool) {
     const token = newToken();
     await pool.query("DELETE FROM sessions WHERE expires < now()");
     await pool.query("INSERT INTO sessions VALUES ($1, $2, now() + $3 * interval '1 day')", [hashToken(token), u.id, DAYS]);
-    send(res, 200, await stateOf(u), cookie(token, DAYS * 86400));
+    send(res, 200, await stateOf(u), cookie(req, token, DAYS * 86400));
   }
 
   const sidOf = (req) => (/(?:^|;\s*)sid=([\w-]+)/.exec(req.headers.cookie || "") || [])[1];
@@ -307,7 +308,7 @@ function createApp(pool) {
     if (req.method === "GET" && kind === "state") return send(res, 200, await stateOf(me));
     if (req.method === "POST" && kind === "logout") {
       await pool.query("DELETE FROM sessions WHERE token_hash = $1", [hashToken(sidOf(req))]);
-      return send(res, 200, {}, cookie("", 0));
+      return send(res, 200, {}, cookie(req, "", 0));
     }
     if (req.method === "GET" && (kind === "market" || kind === "photo")) {
       if (!seesMarket(me)) throw fail(403, "Барахолка вам не открыта.");
