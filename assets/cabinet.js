@@ -220,7 +220,7 @@
   function viewMarket() {
     var goods = [], owner = me.role === "owner";
     $("view").innerHTML = (owner ? '<div id="iform"><p><button class="cab-btn" id="newi">+ Выставить товар</button></p></div>' : "") +
-      '<div class="cab-card"><h2>Барахолка</h2><p>Товары всех автосервисов. О покупке договаривайтесь с продавцом по телефону.</p><div class="cab-form"><label>Поиск<input id="gq" type="search"></label></div><div id="goods">Загружаю…</div></div>';
+      '<div class="cab-card"><h2>Барахолка</h2><p>Товары всех автосервисов. О покупке договаривайтесь с продавцом по телефону.</p><div class="cab-form"><label>Поиск<input id="gq" type="search"></label></div><div id="goods">Загружаю…</div></div><dialog id="item" class="item" aria-labelledby="item-title"></dialog>';
     if (owner) $("newi").onclick = function () { itemForm(null); };
     $("gq").oninput = draw;
     var box = $("goods");
@@ -239,27 +239,44 @@
       var list = goods.filter(function (g) { return (g.title + " " + g.descr + " " + g.shop + " " + g.info.city).toLowerCase().indexOf(q) >= 0; });
       box.innerHTML = list.length ? '<div class="goods">' + list.map(function (g) {
         var i = goods.indexOf(g);
-        return '<article class="good">' + (g.photos.length ? '<div class="pics">' + g.photos.map(function (p, n) {
-          return '<a href="' + photoSrc(p) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + photoSrc(p) + '" alt="' + esc(g.title) + ", фото " + (n + 1) + " из " + g.photos.length + '"></a>';
-        }).join("") + "</div>" : '<div class="pics none">Без фото</div>') +
-          "<h3>" + esc(g.title) + '</h3><div class="price">' + (g.price ? money(g.price) : "Договорная") + "</div>" + (g.descr ? '<p class="descr">' + esc(g.descr) + "</p>" : "") +
-          seller(g) + "<p>" + tel(g.phone) + "<br><small>" + new Date(g.created).toLocaleDateString("ru-RU") + "</small></p>" +
-          (g.mine && owner ? '<button class="cab-btn ghost sm" data-edit="' + i + '">Изменить</button> ' : "") + (g.mine && owner || me.role === "admin" ? '<button class="cab-btn ghost sm" data-rm="' + i + '">Снять с продажи</button>' : "") + "</article>";
+        return '<article class="good">' + (g.photos.length ? '<div class="pics"><img loading="lazy" src="' + photoSrc(g.photos[0]) + '" alt="">' + (g.photos.length > 1 ? "<span>" + g.photos.length + " фото</span>" : "") + "</div>" : '<div class="pics none">Без фото</div>') +
+          '<h3><button type="button" data-open="' + i + '">' + esc(g.title) + '</button></h3><div class="price">' + cost(g) + "</div><small>" + esc(from(g)) + "</small></article>";
       }).join("") + "</div>" : "<p>" + (goods.length ? "Ничего не найдено" : "Пока никто ничего не продаёт") + "</p>";
-      box.querySelectorAll("[data-edit]").forEach(function (b) { b.onclick = function () { itemForm(goods[b.dataset.edit]); }; });
-      box.querySelectorAll("[data-rm]").forEach(function (b) {
-        b.onclick = function () {
-          var g = goods[b.dataset.rm];
-          if (!confirm("Снять с продажи «" + g.title + "»? Товар и фото удалятся.")) return;
-          if (me.role === "admin") send("POST", "unlist", { shopId: g.shop_id, id: g.id, version: g.version }, render); else drop("item", g, render);
-        };
-      });
+      box.querySelectorAll("[data-open]").forEach(function (b) { b.onclick = function () { itemCard(goods[b.dataset.open]); }; });
     }
+    function itemCard(g) {
+      var d = $("item"), n = g.photos.length, edit = g.mine && owner;
+      d.innerHTML = '<button type="button" class="cab-btn ghost sm close" aria-label="Закрыть">✕</button>' +
+        (n ? '<div class="photos"><div class="pics">' + g.photos.map(function (p, k) { return '<img src="' + photoSrc(p) + '" alt="' + esc(g.title) + ", фото " + (k + 1) + " из " + n + '">'; }).join("") + "</div>" +
+          (n > 1 ? '<button type="button" class="prev" aria-label="Предыдущее фото">‹</button><button type="button" class="next" aria-label="Следующее фото">›</button><span class="count" aria-live="polite">1 из ' + n + "</span>" : "") + "</div>" : '<div class="photos"><div class="pics none">Без фото</div></div>') +
+        '<div class="about"><h2 id="item-title">' + esc(g.title) + '</h2><div class="price">' + cost(g) + "</div>" + (g.descr ? '<p class="descr">' + esc(g.descr) + "</p>" : "") +
+        "<p>" + tel(g.phone) + "<br><small>Выставлен " + new Date(g.created).toLocaleDateString("ru-RU") + "</small></p>" + seller(g) +
+        (edit ? '<button type="button" class="cab-btn ghost sm" data-edit>Изменить</button> ' : "") + (edit || me.role === "admin" ? '<button type="button" class="cab-btn ghost sm" data-rm>Снять с продажи</button>' : "") + "</div>";
+      d.querySelector(".close").onclick = function () { d.close(); };
+      d.onclick = function (e) { if (e.target === d) d.close(); }; // щелчок мимо карточки
+      if (n > 1) {
+        var pics = d.querySelector(".pics"), at = function () { return Math.round(pics.scrollLeft / pics.clientWidth); };
+        var go = function (step) { pics.scrollLeft = (at() + step + n) % n * pics.clientWidth; };
+        d.querySelector(".prev").onclick = function () { go(-1); };
+        d.querySelector(".next").onclick = function () { go(1); };
+        pics.onscroll = function () { var t = at() + 1 + " из " + n, c = d.querySelector(".count"); if (c.textContent !== t) c.textContent = t; };
+        d.onkeydown = function (e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(e.key === "ArrowLeft" ? -1 : 1); } };
+      } else d.onkeydown = null;
+      if (edit) d.querySelector("[data-edit]").onclick = function () { d.close(); itemForm(g); };
+      if (edit || me.role === "admin") d.querySelector("[data-rm]").onclick = function () {
+        if (!confirm("Снять с продажи «" + g.title + "»? Товар и фото удалятся.")) return;
+        d.close();
+        if (me.role === "admin") send("POST", "unlist", { shopId: g.shop_id, id: g.id, version: g.version }, render); else drop("item", g, render);
+      };
+      d.showModal();
+    }
+    function cost(g) { return g.price ? money(g.price) : "Договорная"; }
+    function from(g) { return (g.shop || "Автосервис") + (g.info.city ? ", " + g.info.city : ""); }
     function tel(p) { return '<a href="tel:' + p.replace(/[^\d+]/g, "") + '">' + esc(p) + "</a>"; }
-    function seller(g) { // название и город видны сразу, остальное раскрывается
-      var i = g.info, head = esc((g.shop || "Автосервис") + (i.city ? ", " + i.city : ""));
+    function seller(g) {
+      var i = g.info;
       var more = [i.address && "Адрес: " + esc(i.address), i.hours && "Часы работы: " + esc(i.hours), i.phone && i.phone !== g.phone && "Телефон сервиса: " + tel(i.phone), i.about && esc(i.about)].filter(Boolean);
-      return more.length ? '<details class="seller"><summary>' + head + '</summary><p class="descr">' + more.join("\n") + "</p></details>" : "<p>" + head + "</p>";
+      return '<p class="descr"><b>' + esc(from(g)) + "</b>" + more.map(function (x) { return "\n" + x; }).join("") + "</p>";
     }
     function itemForm(g) {
       var newId = uid(), photos = g ? g.photos.slice() : [], last = goods.filter(function (x) { return x.mine; })[0];
