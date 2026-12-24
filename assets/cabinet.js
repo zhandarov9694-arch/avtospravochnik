@@ -222,6 +222,15 @@
       badge(); done(r.body);
     }, failed || function () {});
   }
+  function say(to, d, done, failed) { // d — черновик { id, text }: id прежний, пока не дошло, поэтому повтор не даёт дубля
+    if (!d.text.trim() || d.sending) return;
+    d.sending = true;
+    api("POST", "chat/" + to, { id: d.id, text: d.text }).then(function (r) {
+      d.sending = false;
+      if (r.status === 200) done(r.body);
+      else failed(r.status === 401 ? "Вход закончился, сообщение не отправлено. Войдите в новой вкладке и отправьте ещё раз." : r.body.error || "Сервер не отвечает, сообщение не отправлено.");
+    }, function () { d.sending = false; failed("Нет связи, сообщение не отправлено. Попробуйте ещё раз."); });
+  }
   function shopName(p) { return p.name || "Автосервис № " + p.id; }
   function viewChat() {
     var list = null, msgs = [], more = false;
@@ -264,16 +273,13 @@
       $("back").onclick = function () { chatWith = null; draw(); open(); };
       $("cf").onsubmit = function (e) {
         e.preventDefault();
-        if (!d.text.trim() || d.sending) return;
-        d.sending = true; $("cerr").textContent = "";
-        api("POST", "chat/" + to, { id: d.id, text: d.text }).then(function (r) {
-          d.sending = false;
-          if (r.status !== 200) return oops(to, r.status === 401 ? "Вход закончился, сообщение не отправлено. Войдите в новой вкладке и отправьте ещё раз." : r.body.error || "Сервер не отвечает, сообщение не отправлено.");
+        $("cerr").textContent = "";
+        say(to, d, function (fresh) {
           drafts[to] = null;
           if (!here(to)) return;
           d = drafts[to] = { id: uid(), text: "" }; area.value = ""; fit();
-          merge(r.body, true); loadChats(got);
-        }, function () { d.sending = false; oops(to, "Нет связи, сообщение не отправлено. Попробуйте ещё раз."); });
+          merge(fresh, true); loadChats(got);
+        }, function (text) { oops(to, text); });
       };
       function fit() { area.style.height = "auto"; area.style.height = Math.min(area.scrollHeight + 2, 160) + "px"; }
       if (!matchMedia("(pointer: coarse)").matches) area.focus();
@@ -344,7 +350,7 @@
   function viewMarket() {
     var goods = [], owner = me.role === "owner";
     $("view").innerHTML = (owner ? '<div id="iform"><p><button class="cab-btn" id="newi">+ Выставить товар</button></p></div>' : "") +
-      '<div class="cab-card"><h2>Барахолка</h2><p>Товары всех автосервисов. О покупке договаривайтесь с продавцом по телефону.</p><div class="cab-form"><label>Поиск<input id="gq" type="search"></label></div><div id="goods">Загружаю…</div></div><dialog id="item" class="item" tabindex="-1" aria-labelledby="item-title"></dialog>';
+      '<div class="cab-card"><h2>Барахолка</h2><p>Товары всех автосервисов. О покупке договаривайтесь с продавцом: позвоните или напишите из карточки товара.</p><div class="cab-form"><label>Поиск<input id="gq" type="search"></label></div><div id="goods">Загружаю…</div></div><dialog id="item" class="item" tabindex="-1" aria-labelledby="item-title"></dialog>';
     if (owner) $("newi").onclick = function () { itemForm(null); };
     $("gq").oninput = draw;
     var box = $("goods");
@@ -374,7 +380,8 @@
         (n ? '<div class="photos"><div class="pics">' + g.photos.map(function (p, k) { return '<div><img class="fill" src="' + photoSrc(p) + '" alt=""><img src="' + photoSrc(p) + '" alt="' + esc(g.title) + ", фото " + (k + 1) + " из " + n + '"></div>'; }).join("") + "</div>" +
           (n > 1 ? '<button type="button" class="prev" aria-label="Предыдущее фото">‹</button><button type="button" class="next" aria-label="Следующее фото">›</button><span class="count" aria-live="polite">1 из ' + n + "</span>" : "") + "</div>" : "") +
         '<div class="about"><h2 id="item-title">' + esc(g.title) + '</h2><div class="price">' + cost(g) + "</div>" + (g.descr ? '<p class="descr">' + esc(g.descr) + "</p>" : "") +
-        '<p class="call">' + tel(g.phone) + (owner && !g.mine ? '<button type="button" class="cab-btn ghost" data-write>Написать продавцу</button>' : "") + "</p>" + seller(g) + "<p><small>Выставлен " + new Date(g.created).toLocaleDateString("ru-RU") + "</small></p>" +
+        '<p class="call">' + tel(g.phone) + "</p>" +
+        (owner && !g.mine ? '<form class="write"><label>Сообщение продавцу<textarea rows="2" maxlength="2000"></textarea></label><button class="cab-btn">Отправить</button> <button type="button" class="cab-btn ghost" data-chat>Открыть чат</button><p role="status"></p></form>' : "") + seller(g) + "<p><small>Выставлен " + new Date(g.created).toLocaleDateString("ru-RU") + "</small></p>" +
         (edit ? '<button type="button" class="cab-btn ghost sm" data-edit>Изменить</button> ' : "") + (edit || me.role === "admin" ? '<button type="button" class="cab-btn ghost sm" data-rm>Снять с продажи</button>' : "") + "</div>";
       d.querySelector(".close").onclick = function () { d.close(); };
       d.onclick = function (e) { if (e.target === d) d.close(); }; // щелчок мимо карточки
@@ -384,13 +391,9 @@
         d.querySelector(".prev").onclick = function () { go(-1); };
         d.querySelector(".next").onclick = function () { go(1); };
         pics.onscroll = function () { var t = at() + 1 + " из " + n, c = d.querySelector(".count"); if (c.textContent !== t) c.textContent = t; };
-        d.onkeydown = function (e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(e.key === "ArrowLeft" ? -1 : 1); } };
+        d.onkeydown = function (e) { if (e.target.tagName !== "TEXTAREA" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); go(e.key === "ArrowLeft" ? -1 : 1); } };
       } else d.onkeydown = null;
-      if (owner && !g.mine) d.querySelector("[data-write]").onclick = function () {
-        var x = drafts[g.shop_id];
-        if (!x || !x.text) drafts[g.shop_id] = { id: uid(), text: "Здравствуйте! Пишу по товару «" + g.title + "»: " }; // недописанное не затираем
-        d.close(); tab = "chat"; chatWith = g.shop_id; render(); window.scrollTo(0, 0);
-      };
+      if (owner && !g.mine) writeForm(d, g);
       if (edit) d.querySelector("[data-edit]").onclick = function () { d.close(); itemForm(g); };
       if (edit || me.role === "admin") d.querySelector("[data-rm]").onclick = function () {
         if (!confirm("Снять с продажи «" + g.title + "»? Товар и фото удалятся.")) return;
@@ -398,6 +401,20 @@
         if (me.role === "admin") send("POST", "unlist", { shopId: g.shop_id, id: g.id, version: g.version }, render); else drop("item", g, render);
       };
       d.showModal(); d.focus(); // иначе Safari сразу обводит крестик
+    }
+    function writeForm(d, g) {
+      var key = g.shop_id + "/" + g.id, x = drafts[key] = drafts[key] || { id: uid(), text: "Здравствуйте! Ещё продаёте «" + g.title + "»?" };
+      var form = d.querySelector(".write"), area = form.querySelector("textarea"), note = form.querySelector("[role=status]");
+      function tell(text, bad) { if (form.isConnected) { note.textContent = text; note.className = bad ? "debt" : ""; } }
+      area.value = x.text;
+      area.oninput = function () { if (area.value !== x.text) { x.text = area.value; x.id = uid(); } tell(""); };
+      form.onsubmit = function (e) {
+        e.preventDefault(); tell("");
+        say(g.shop_id, x, function () {
+          x = drafts[key] = { id: uid(), text: "" }; area.value = ""; tell("Отправлено. Ответ придёт в «Сообщения».");
+        }, function (text) { tell(text, true); });
+      };
+      form.querySelector("[data-chat]").onclick = function () { d.close(); tab = "chat"; chatWith = g.shop_id; render(); window.scrollTo(0, 0); };
     }
     function cost(g) { return g.price ? money(g.price) : "Договорная"; }
     function from(g) { return (g.shop || "Автосервис") + (g.info.city ? ", " + g.info.city : ""); }
