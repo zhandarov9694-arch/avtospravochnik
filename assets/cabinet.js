@@ -350,7 +350,7 @@
   function viewMarket() {
     var goods = [], owner = me.role === "owner";
     $("view").innerHTML = (owner ? '<div id="iform"><p><button class="cab-btn" id="newi">+ Выставить товар</button></p></div>' : "") +
-      '<div class="cab-card"><h2>Барахолка</h2><p>Товары всех автосервисов. О покупке договаривайтесь с продавцом: позвоните или напишите из карточки товара.</p><div class="cab-form"><label>Поиск<input id="gq" type="search"></label></div><div id="goods">Загружаю…</div></div><dialog id="item" class="item" tabindex="-1" aria-labelledby="item-title"></dialog>';
+      '<div class="cab-card"><h2>Барахолка</h2><p>Товары всех автосервисов. О покупке договаривайтесь с продавцом' + (me.role === "owner" ? ": позвоните или напишите из карточки товара" : " по телефону") + '.</p><div class="cab-form"><label>Поиск<input id="gq" type="search"></label></div><div id="goods">Загружаю…</div></div><dialog id="item" class="item" tabindex="-1" aria-labelledby="item-title"></dialog>';
     if (owner) $("newi").onclick = function () { itemForm(null); };
     $("gq").oninput = draw;
     var box = $("goods");
