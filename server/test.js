@@ -512,25 +512,32 @@ test("сервер работает с базой без прав админис
   for (const sql of ["COPY (SELECT 1) TO PROGRAM 'id'", "SELECT pg_read_file('/etc/passwd')", "DROP TABLE clients", "DELETE FROM audit", "UPDATE audit SET login = 'x'", "SELECT * FROM pg_authid", "SET ROLE postgres", "SELECT * FROM clients", "SELECT * FROM messages"])
     await assert.rejects(low.query(sql), { code: "42501" }, sql);
 });
-test("ИИ-помощник: значения только из базы, выдуманное скрыто, данные кабинета не уходят", async () => {
+test("ИИ-помощник: только про авто, строки из базы, свои числа помечены, данные кабинета не уходят", async () => {
   const ask = (sid, q, id = "chevrolet-cobalt") => call(sid, "POST", "ask", { id, q });
   assert.equal((await ask(null, "масло")).status, 401);
   assert.equal((await ask(m1, "масло", "нет-такой")).status, 404);
   assert.equal((await ask(m1, " ")).status, 400);
-  reply = { rows: [], answer: "110 Н·м" };
-  let r = (await ask(m1, "ошибка р0300")).body;
-  assert.deepEqual(r.rows, []); assert.doesNotMatch(r.text, /110/); // нет строки — нет ответа
+  for (const x of [{ auto: false, rows: [1], answer: "Стих про весну" }, { rows: [1], answer: "Стих про весну" }]) { // не про авто или неясно — отказ без текста модели
+    reply = x;
+    const no = (await ask(m1, "ошибка р0300")).body;
+    assert.equal(no.off, true); assert.deepEqual(no.rows, []); assert.doesNotMatch(no.text, /весну/);
+  }
+  let r;
   const text = asked[1].content;
   for (const secret of ["Клиент <1>", "001AAA", "Мастер 1", "Абая"]) assert.ok(!text.includes(secret), secret);
   assert.match(text, /Коды ошибок \| P0300/); // русская «р» в коде понятна
   const n = +/^(\d+)\. Моменты затяжки \| Гайка передней ступицы \| 200–250/m.exec(text)[1];
-  reply = { rows: [n, n, 99999, "1"], answer: "Гайка ступицы — 200–250 Н·м [" + n + "]." };
+  reply = { auto: true, rows: [n, n, 99999, "1"], answer: "Гайка ступицы — 200–250 Н·м [" + n + "] (строки 3, 5–7)." };
   r = (await ask(m1, "момент ступицы")).body;
-  assert.equal(r.text, "Гайка ступицы — 200–250 Н·м.");
+  assert.equal(r.text, "Гайка ступицы — 200–250 Н·м."); assert.equal(r.own, false);
   assert.deepEqual(r.rows.map((x) => [x.name, x.value]), [["Гайка передней ступицы", "200–250 Н·м"]]);
-  reply = { rows: [n], answer: "Да, 90 Н·м" };
+  reply = { auto: true, rows: [n], answer: "Да, 90 Н·м" };
   r = (await ask(m1, "ступица 90 Нм?")).body;
-  assert.equal(r.text, ""); assert.equal(r.rows.length, 1); // число из вопроса не подтверждаем
+  assert.equal(r.own, true); assert.equal(r.rows[0].value, "200–250 Н·м"); // чужое число помечено, рядом верное из базы
+  reply = { auto: true, rows: [], answer: "Проверьте стойки стабилизатора." };
+  r = (await call(m1, "POST", "ask", { q: "а на холодную?", past: [{ q: "стучит спереди", text: "Проверьте опоры" }] })).body; // без машины
+  assert.equal(r.own, true); assert.match(r.text, /стабилизатора/); assert.match(asked[1].content, /стучит спереди[^]*Проверьте опоры[^]*а на холодную/);
+  assert.equal((await call(m1, "POST", "ask", { q: "x", past: [1, 2, 3, 4] })).status, 400);
   let last; for (let i = 0; i < 20; i++) last = await ask(m1, "ещё");
   assert.equal(last.status, 429);
 });

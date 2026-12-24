@@ -360,9 +360,10 @@ function createApp(pool, model = cloudru) { // model подменяют тест
     if (kind === "ask" && req.method === "GET") return send(res, 200, { on: !!process.env.CLOUDRU_API_KEY, signed: !!me });
     if (!me) throw fail(401, "Нужно войти.");
     if (kind === "ask" && req.method === "POST") { // без tenant(): модель отвечает до минуты, соединение с базой на это время не занимаем
-      const x = await body(req, 1e4), q = must(x.q, "вопрос");
+      const x = await body(req, 5e4), q = must(x.q, "вопрос");
       attempt("ask:" + me.id, 20);
-      return send(res, 200, await ask(str(x.id), q));
+      const past = list(x.past || [], 3).map((p) => ({ q: str(p && p.q), text: str(p && p.text, 4000) }));
+      return send(res, 200, await ask(str(x.id), q, past));
     }
     if (req.method === "GET" && kind === "state") return send(res, 200, await stateOf(me));
     if (req.method === "POST" && kind === "logout") {

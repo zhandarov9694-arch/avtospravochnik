@@ -933,6 +933,7 @@
   /* ---------- ИИ-помощник: только на сервере с ключом (server/ask.js) ---------- */
   var ai = { on: false, signed: false }, talks = {}, asking = false; // talks: машина → [{ q, text, rows, error }], живёт до обновления страницы
   var ASK_EX = ["Сколько масла заливать и какого?", "Какой момент затяжки у колёсных болтов?", "Когда менять ремень или цепь ГРМ?", "Какие частые неисправности?"];
+  var ASK_ANY = ["Стучит спереди на мелких кочках, что проверить?", "Чем отличаются масла 5W-30 и 5W-40?", "Не заводится на холодную, с чего начать?", "Как прокачать тормоза?"];
   function askApi(body) {
     return fetch("api/ask", body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) {
       return r.json().then(function (d) { if (!r.ok) { if (r.status === 401) ai.signed = false; throw new Error(d.error); } return d; });
@@ -946,22 +947,22 @@
     }, function () {});
   }
   function answerHtml(m) {
-    if (m.error) return '<p class="ai-err" role="alert">' + esc(m.error) + "</p>";
-    if (!m.rows) return '<p class="ai-wait" role="status">Ищу в справочнике… Обычно это до 20 секунд, иногда дольше.</p>';
-    return "<p>" + esc(m.text || "Вот что есть в справочнике:") + "</p>" + (m.rows.length ? '<ul class="ai-rows">' + m.rows.map(function (r) {
+    if (m.error || m.off) return '<p class="ai-err" role="alert">' + esc(m.error || m.text) + "</p>";
+    if (!m.rows) return '<p class="ai-wait" role="status">Готовлю ответ… Обычно это до 20 секунд, иногда дольше.</p>';
+    return '<p class="ai-text">' + esc(m.text || "Вот что есть в справочнике:") + "</p>" + (m.own ? '<p class="ai-own">' + (m.rows.length ? "Часть ответа — общие знания ИИ. Точные данные из справочника ниже." : "Это общие знания ИИ, не данные справочника. Он может ошибаться, важное проверьте.") + "</p>" : "") + (m.rows.length ? '<ul class="ai-rows">' + m.rows.map(function (r) {
       return '<li><span class="ai-name">' + esc(r.name) + "</span>" + (r.value ? "<b>" + esc(r.value) + "</b>" : "") + (r.note ? '<span class="ai-note">' + esc(r.note) + "</span>" : "") +
         '<a href="' + esc(r.href) + '">' + esc(r.kind) + "</a></li>";
-    }).join("") + '</ul><p class="hint">Перед работой сверьте с руководством. Создано ИИ с помощью Cloud.ru Evolution Foundation Models.</p>' : "");
+    }).join("") + "</ul>" : "") + '<p class="hint">' + (m.rows.length ? "Текст написал ИИ, точные данные — в строках справочника. " : "") + 'Перед работой сверьте с руководством. Создано ИИ с помощью Cloud.ru Evolution Foundation Models.</p>';
   }
   function renderAsk(app, id) {
-    var v = id && findVehicle(id), head = '<div class="ai"><h1>ИИ-помощник</h1>';
+    var v = id && findVehicle(id), pick = id && !v, head = '<div class="ai"><h1>ИИ-помощник</h1>';
     if (!ai.on || !ai.signed) {
       app.innerHTML = head + '<div class="card">' + (ai.on ? '<p>Помощник отвечает сотрудникам подключённых автосервисов.</p><a class="btn btn-primary" href="cabinet.html">Войти в кабинет</a>'
         : "<p>Здесь помощник не подключён. Справочник работает как обычно.</p>") + "</div></div>";
       return;
     }
-    if (!v) {
-      app.innerHTML = head + '<p class="lead">Выберите машину: отвечаю по её данным из справочника.</p><div class="field"><label for="ai-car">Марка и модель</label>' +
+    if (pick) {
+      app.innerHTML = head + '<p class="lead">Выберите машину: возьму её данные из справочника. <a href="#/ask">Спросить без машины</a></p><div class="field"><label for="ai-car">Марка и модель</label>' +
         '<input id="ai-car" type="search" autocomplete="off" placeholder="Например: кобальт"></div><div class="vehicle-grid ai-cars" id="ai-cars"></div></div>';
       var inp = $("#ai-car"), cars = function () {
         var q = norm(inp.value.trim()).split(/\s+/), found = inp.value.trim() ? visibleVehicles().filter(function (c) {
@@ -974,27 +975,33 @@
       inp.addEventListener("input", cars); cars(); inp.focus();
       return;
     }
-    var talk = talks[v.id] = talks[v.id] || [];
-    app.innerHTML = head + '<p class="lead">' + esc(vehicleTitle(v)) + '<span class="ai-sub">' + esc(vehicleSub(v)) + '</span><a href="#/ask">Другая машина</a> <a href="#/v/' + encodeURIComponent(v.id) + '">Карточка</a></p>' +
-      '<div class="ai-log" id="ai-log"></div><form class="ai-form" id="ai-form"><label for="ai-q">Вопрос по этой машине</label><div>' +
-      '<textarea id="ai-q" rows="2" maxlength="500" placeholder="Например: какой момент у болтов стойки?"></textarea><button class="btn btn-primary">Спросить</button></div>' +
-      '<p class="hint">Каждый вопрос отдельный, прошлые помощник не помнит. Вопрос уходит в Cloud.ru (Россия): не пишите имена, телефоны, госномера и VIN.</p></form></div>';
+    var key = v ? v.id : "", talk = talks[key] = talks[key] || [];
+    app.innerHTML = head + '<p class="lead">' + (v ? esc(vehicleTitle(v)) + '<span class="ai-sub">' + esc(vehicleSub(v)) + '</span><a href="#/ask/pick">Другая машина</a> <a href="#/v/' + encodeURIComponent(v.id) + '">Карточка</a> <a href="#/ask">Без машины</a>'
+      : 'Спросите о ремонте, обслуживании или выборе авто. <a href="#/ask/pick">Выбрать машину</a>, чтобы ответить по её данным.') + "</p>" +
+      '<div class="ai-log" id="ai-log"></div><form class="ai-form" id="ai-form"><label for="ai-q">' + (v ? "Вопрос по этой машине" : "Вопрос про автомобиль") + '</label><div>' +
+      '<textarea id="ai-q" rows="2" maxlength="500" placeholder="Например: ' + (v ? "какой момент у болтов стойки?" : "гудит на скорости, что это?") + '"></textarea><button class="btn btn-primary">Спросить</button></div>' +
+      '<p class="hint">Вопрос уходит в Cloud.ru (Россия): не пишите имена, телефоны, госномера и VIN.</p></form></div>';
     var box = $("#ai-q"), btn = $("#ai-form button");
     function draw() {
       if (!document.body.contains(box)) return; // ушли на другую страницу, ответ останется в talks
       btn.disabled = asking;
       $("#ai-log").innerHTML = talk.length ? talk.map(function (m) { return '<p class="ai-q">' + esc(m.q) + '</p><div class="ai-a">' + answerHtml(m) + "</div>"; }).join("")
-        : '<div class="ai-ex">' + ASK_EX.map(function (x) { return '<button type="button" class="btn">' + esc(x) + "</button>"; }).join("") + "</div>";
+        : '<div class="ai-ex">' + (v ? ASK_EX : ASK_ANY).map(function (x) { return '<button type="button" class="btn">' + esc(x) + "</button>"; }).join("") + "</div>";
       $all(".ai-ex button").forEach(function (b) { b.onclick = function () { ask(b.textContent); }; });
       var last = $all(".ai-q").pop(); if (last) last.scrollIntoView({ block: "start" });
     }
     function ask(q) {
       q = q.trim(); if (!q || asking) return;
+      var past = talk.filter(function (x) { return x.text && !x.off; }).slice(-3).map(function (x) { return { q: x.q, text: x.text }; });
       var m = { q: q }; talk.push(m); asking = true; box.value = ""; draw();
-      askApi({ id: v.id, q: q }).then(function (d) { m.text = d.text; m.rows = d.rows; }, function (e) {
+      askApi({ id: key, q: q, past: past }).then(function (d) { m.text = d.text; m.rows = d.rows; m.own = d.own; m.off = d.off; }, function (e) {
         m.error = e instanceof TypeError || e instanceof SyntaxError ? "Нет связи с сервером. Вопрос остался в поле, отправьте ещё раз." : e.message;
         if (!box.value) box.value = q;
-      }).then(function () { asking = false; if (document.body.contains(box)) draw(); else if (/^#\/ask\//.test(location.hash)) route(); });
+      }).then(function () { 
+        asking = false; if (document.body.contains(box)) return draw();
+        var other = $("#ai-q"), draft = other && other.value; // открыт уже другой чат: перерисовать, не потеряв набранное
+        if (other) { route(); $("#ai-q").value = draft; }
+      });
     }
     $("#ai-form").onsubmit = function (e) { e.preventDefault(); ask(box.value); };
     box.onkeydown = function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(box.value); } };
