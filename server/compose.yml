@@ -41,7 +41,9 @@ configs:
       while true; do
         name=/backups/sto-$$(date +%Y-%m-%d-%H%M%S)
         pg_dump -h db -U sto -Fc -f $$name.part sto && mv $$name.part $$name.dump || echo "КОПИЯ НЕ СДЕЛАНА"
-        cp -Rn /photos /backups/ || echo "ФОТО НЕ СКОПИРОВАНЫ" # только новые; удалённые из барахолки в копии остаются
+        # по одному файлу: cp -Rn в этом образе молча пропускает папку, которая уже есть. Удалённые из барахолки в копии остаются
+        mkdir -p /backups/photos
+        find /photos -type f ! -exec cp -n {} /backups/photos/ \; -print | grep . && echo "ЭТИ ФОТО НЕ СКОПИРОВАНЫ"
         sleep 86400
       done
 volumes:

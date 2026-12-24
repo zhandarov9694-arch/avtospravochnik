@@ -60,6 +60,7 @@ docker compose exec app node user.js admin    # ваш логин админис
 
 ```bash
 git pull && docker compose up -d --build
+docker compose up -d --force-recreate backup    # сам Compose правку скрипта копий не замечает
 ```
 
 ## Копии
