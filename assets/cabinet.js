@@ -583,7 +583,7 @@
     var exp = sum(db.expenses.filter(function (x) { return x.date.slice(0, 7) === ym; }), function (x) { return x.amount; });
     function rows(list) {
       return list.map(function (o) {
-        return "<tr><td><a href='#' data-id='" + o.id + "'>№" + o.num + "</a></td><td>" + esc(cname(o.clientId)) + "</td><td>" + esc(carOf(o)) + "</td><td>" + esc(o.status) + "</td>" +
+        return "<tr class='go'><td><a href='#' data-id='" + o.id + "'>№" + o.num + "</a></td><td>" + esc(cname(o.clientId)) + "</td><td>" + esc(carOf(o)) + "</td><td>" + esc(o.status) + "</td>" +
           "<td class='n'>" + money(total(o)) + "</td>" + debtCell(total(o) - paid(o)) + "</tr>";
       }).join("");
     }
@@ -601,7 +601,7 @@
     var newId = uid();
     var rows = db.clients.map(function (c) {
       var os = db.orders.filter(function (o) { return o.clientId === c.id; });
-      return "<tr><td><a href='#' data-id='" + c.id + "'>" + esc(c.name) + "</a></td><td>" + esc(c.phone) + "</td><td class='n'>" + c.cars.length + "</td><td class='n'>" + os.length +
+      return "<tr class='go'><td><a href='#' data-id='" + c.id + "'>" + esc(c.name) + "</a></td><td>" + esc(c.phone) + "</td><td class='n'>" + c.cars.length + "</td><td class='n'>" + os.length +
         "</td><td class='n'>" + money(sum(os, total)) + "</td>" + debtCell(sum(os, function (o) { return total(o) - paid(o); })) + "</tr>";
     }).join("");
     $("view").innerHTML = '<div class="cab-card"><h2>Новый клиент</h2><form id="f" class="cab-form"><label>Имя<input name="name" required></label><label>Телефон<input name="phone"></label>' +
@@ -621,7 +621,7 @@
       return "<tr><td>" + esc(x.plate) + "</td><td>" + esc(x.model) + "</td><td>" + esc(x.vin) + "</td><td><button class='cab-btn ghost sm' data-id='" + x.id + "'>✕</button></td></tr>";
     }).join("");
     var rows = os.map(function (o) {
-      return "<tr><td><a href='#' data-oid='" + o.id + "'>№" + o.num + "</a></td><td>" + esc(o.date) + "</td><td>" + esc(carOf(o)) + "</td><td>" + esc(o.status) +
+      return "<tr class='go'><td><a href='#' data-oid='" + o.id + "'>№" + o.num + "</a></td><td>" + esc(o.date) + "</td><td>" + esc(carOf(o)) + "</td><td>" + esc(o.status) +
         "</td><td class='n'>" + money(total(o)) + "</td>" + debtCell(total(o) - paid(o)) + "</tr>";
     }).join("");
     $("view").innerHTML = '<p><button class="cab-btn ghost" id="back">← Все клиенты</button></p><div class="cab-card"><h2>' + esc(c.name) + '</h2><form id="f" class="cab-form">' +
@@ -700,21 +700,21 @@
         (!q || ("№" + o.num + " " + cname(o.clientId) + " " + carOf(o) + " " + masterName(o)).toLowerCase().indexOf(q) >= 0);
     });
     var rows = list.map(function (o) {
-      return "<tr><td>№" + o.num + "</td><td>" + esc(o.date) + "</td><td>" + esc(cname(o.clientId)) + "</td><td>" + esc(carOf(o)) + "</td><td>" + esc(masterName(o)) + "</td><td>" + esc(o.status) +
-        "</td><td class='n'>" + money(total(o)) + "</td>" + debtCell(total(o) - paid(o)) + "<td><button class='cab-btn ghost sm' data-id='" + o.id + "'>✎</button></td></tr>";
+      return "<tr class='go'><td><a href='#' data-id='" + o.id + "'>№" + o.num + "</a></td><td>" + esc(o.date) + "</td><td>" + esc(cname(o.clientId)) + "</td><td>" + esc(carOf(o)) + "</td><td>" + esc(masterName(o)) + "</td><td>" + esc(o.status) +
+        "</td><td class='n'>" + money(total(o)) + "</td>" + debtCell(total(o) - paid(o)) + "</tr>";
     }).join("");
     // под открытым нарядом списка нет: поиск в нём перерисовывал страницу и стирал несохранённое
     $("view").innerHTML = editOrder ? orderForm() : (owner ? '<p><button class="cab-btn" id="newo">+ Новый заказ-наряд</button></p>' : "") +
       '<div class="cab-card"><h2>Заказ-наряды</h2><div class="cab-form"><label>Поиск (№, клиент, госномер, мастер)<input id="q" value="' + esc(filt.q) + '"></label>' +
       '<label>Статус<select id="fs"><option value="">Все</option>' + STATUSES.map(function (s) { return "<option" + (filt.status === s ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select></label>" +
       '<label>Месяц' + monthSelect("fm", filt.month) + '</label></div>' +
-      table(["№", "Дата", "Клиент", "Авто", "Мастер", "Статус", ">Сумма", ">Долг", ""], rows, "Ничего не найдено") + "</div>";
+      table(["№", "Дата", "Клиент", "Авто", "Мастер", "Статус", ">Сумма", ">Долг"], rows, "Ничего не найдено") + "</div>";
     labelCells(); // viewOrders перерисовывает #view сам (поиск, фильтры, редактирование)
     if (!editOrder) {
       $("q").oninput = function () { filt.q = this.value; var p = this.selectionStart; viewOrders(); $("q").focus(); $("q").setSelectionRange(p, p); };
       $("fs").onchange = function () { filt.status = this.value; viewOrders(); };
       $("fm").onchange = function () { filt.month = this.value; viewOrders(); };
-      on("button[data-id]", function (id) { editOrder = id; viewOrders(); window.scrollTo(0, 0); });
+      on("a[data-id]", function (id) { editOrder = id; viewOrders(); window.scrollTo(0, 0); });
       if ($("newo")) $("newo").onclick = function () { editOrder = "new"; viewOrders(); };
       return;
     }
@@ -938,6 +938,12 @@
     };
     on("button[data-id]", function (id) { if (confirm("Закрыть сотруднику вход?")) send("DELETE", "user/" + id, null, render); });
   }
+
+  // tr.go: нажатие в любом месте строки открывает её ссылку; выделенный мышью текст (телефон, госномер) не мешаем скопировать
+  app.addEventListener("click", function (e) {
+    var row = e.target.closest("tr.go");
+    if (row && !e.target.closest("a, button") && !String(getSelection())) row.querySelector("a").click();
+  });
 
   boot();
 })();

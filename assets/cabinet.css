@@ -5,6 +5,8 @@
  .cab-card h2 { margin: 0 0 14px; }
  .cab-card h3 { margin: 22px 0 8px; }
  .cab-table th.n, .cab-table td.n { text-align: right; white-space: nowrap; }
+ .cab-table .go { cursor: pointer; }
+ .cab-table .go:hover { background: var(--subtle); }
  .cab-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 14px; }
  .cab-form label { display: flex; flex-direction: column; gap: 4px; font-size: .95rem; color: var(--muted); font-weight: 500; }
  .cab-form input, .cab-form select, .cab-form textarea, .line input, .line select, .pay input, .cab-sel {
