@@ -247,10 +247,10 @@
     function itemCard(g) {
       var d = $("item"), n = g.photos.length, edit = g.mine && owner;
       d.innerHTML = '<button type="button" class="cab-btn ghost sm close" aria-label="Закрыть">✕</button>' +
-        (n ? '<div class="photos"><div class="pics">' + g.photos.map(function (p, k) { return '<img src="' + photoSrc(p) + '" alt="' + esc(g.title) + ", фото " + (k + 1) + " из " + n + '">'; }).join("") + "</div>" +
+        (n ? '<div class="photos"><div class="pics">' + g.photos.map(function (p, k) { return '<div><img class="fill" src="' + photoSrc(p) + '" alt=""><img src="' + photoSrc(p) + '" alt="' + esc(g.title) + ", фото " + (k + 1) + " из " + n + '"></div>'; }).join("") + "</div>" +
           (n > 1 ? '<button type="button" class="prev" aria-label="Предыдущее фото">‹</button><button type="button" class="next" aria-label="Следующее фото">›</button><span class="count" aria-live="polite">1 из ' + n + "</span>" : "") + "</div>" : '<div class="photos"><div class="pics none">Без фото</div></div>') +
         '<div class="about"><h2 id="item-title">' + esc(g.title) + '</h2><div class="price">' + cost(g) + "</div>" + (g.descr ? '<p class="descr">' + esc(g.descr) + "</p>" : "") +
-        "<p>" + tel(g.phone) + "<br><small>Выставлен " + new Date(g.created).toLocaleDateString("ru-RU") + "</small></p>" + seller(g) +
+        '<p class="call">' + tel(g.phone) + "</p>" + seller(g) + "<p><small>Выставлен " + new Date(g.created).toLocaleDateString("ru-RU") + "</small></p>" +
         (edit ? '<button type="button" class="cab-btn ghost sm" data-edit>Изменить</button> ' : "") + (edit || me.role === "admin" ? '<button type="button" class="cab-btn ghost sm" data-rm>Снять с продажи</button>' : "") + "</div>";
       d.querySelector(".close").onclick = function () { d.close(); };
       d.onclick = function (e) { if (e.target === d) d.close(); }; // щелчок мимо карточки
@@ -276,7 +276,7 @@
     function seller(g) {
       var i = g.info;
       var more = [i.address && "Адрес: " + esc(i.address), i.hours && "Часы работы: " + esc(i.hours), i.phone && i.phone !== g.phone && "Телефон сервиса: " + tel(i.phone), i.about && esc(i.about)].filter(Boolean);
-      return '<p class="descr"><b>' + esc(from(g)) + "</b>" + more.map(function (x) { return "\n" + x; }).join("") + "</p>";
+      return '<p class="descr seller"><b>' + esc(from(g)) + "</b>" + more.map(function (x) { return "\n" + x; }).join("") + "</p>";
     }
     function itemForm(g) {
       var newId = uid(), photos = g ? g.photos.slice() : [], last = goods.filter(function (x) { return x.mine; })[0];
