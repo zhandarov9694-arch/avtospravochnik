@@ -21,7 +21,12 @@
     shops: "M4 10v10h16V10M3 10l2-6h14l2 6ZM10 20v-6h4v6"
   };
   var NAMES = { home: "Обзор", orders: "Заказ-наряды", clients: "Клиенты", chat: "Сообщения", market: "Барахолка", masters: "Мастера", expenses: "Расходы", reports: "Отчёты", log: "Журнал", data: "Настройки", shops: "Автосервисы" };
-  var GROUPS = [["Мой автосервис", ["shops", "home", "orders", "clients", "chat", "market"]], ["Управление", ["masters", "expenses", "reports", "log", "data"]]];
+  var GROUPS = [ // своё, чужое, служебное; группа без названия прижата к низу
+    ["Администратор", ["shops"]],
+    ["Мой автосервис", ["home", "orders", "clients", "masters", "expenses", "reports"]],
+    ["Другие автосервисы", ["chat", "market"]],
+    ["", ["log", "data"]]
+  ];
 
   function icon(k) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[k] + '"/></svg>'; }
 
@@ -34,7 +39,7 @@
     keys = Array.isArray(keys) ? keys : [];
     var html = GROUPS.map(function (g) {
       var items = g[1].filter(function (k) { return keys.indexOf(k) >= 0; });
-      return items.length ? '<p class="side-t">' + g[0] + "</p>" + items.map(function (k) {
+      return items.length ? (g[0] ? '<p class="side-t">' + g[0] + "</p>" : '<i class="side-gap"></i>') + items.map(function (k) {
         return '<a href="cabinet.html#' + k + '" data-tab="' + k + '"' + (k === current ? ' class="active" aria-current="page"' : "") + ">" + icon(k) + NAMES[k] + "</a>";
       }).join("") : "";
     }).join("");
