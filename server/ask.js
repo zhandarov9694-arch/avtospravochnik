@@ -61,14 +61,17 @@ function carRows(v, add) {
 
 /* ---------- Проверка ответа ---------- */
 const flat = (s) => String(s).replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?!\d))/g, "$1").replace(/(\d),(?=\d)/g, "$1.");
-const numbers = (s) => (flat(s).match(/\d+(?:\.\d+)?/g) || []).map(Number);
+// «J93» и «R4» — коды, а не числа 93 и 4: сравниваем их вместе с буквами
+const numbers = (s) => (flat(s).match(/[A-ZА-ЯЁ]*\d+(?:\.\d+)?/g) || []).map((x) => (/^\d/.test(x) ? String(+x) : x));
+// в примечании бывают страницы и даты; данные там только у жидкостей и у строк без значения
+const facts = (r) => [/^Шаг \d+$/.test(r.name) ? "" : r.name, r.value, r.kind === "Жидкости" || !r.value ? r.note : ""].join(" ; ");
 function check(raw, rows) {
   if (raw.auto !== true) return { off: true, text: OFF, rows: [] };
-  const picked = [...new Set(Array.isArray(raw.rows) ? raw.rows : [])].filter((n) => Number.isInteger(n) && rows[n - 1]).slice(0, 12).map((n) => rows[n - 1]);
+  const picked = [...new Set(Array.isArray(raw.rows) ? raw.rows : [])].filter((n) => Number.isInteger(n) && rows[n - 1]).slice(0, 40).map((n) => rows[n - 1]);
   const text = typeof raw.answer === "string" ? raw.answer.replace(/\s*\[\d+(?:,\s*\d+)*\]|\s*\(строк[аи] [\d\s,–-]+\)|строк[аи] \d+:\s*/gi, "").replace(/\*\*|^#+ /gm, "").replace(/\0/g, "").trim().slice(0, 4000).toWellFormed() : ""; // иначе база не примет текст
   if (!text && !picked.length) throw fail("Помощник ответил непонятно. Задайте вопрос ещё раз.");
   // число, которого нет в выбранных строках, модель взяла из своей памяти: страница об этом предупреждает
-  const known = new Set(numbers(picked.map((r) => [r.name, r.value, r.note].join(" ; ")).join(" ; ")));
+  const known = new Set(numbers(picked.map(facts).join(" ; ")));
   const own = !picked.length || !numbers(text.replace(/^\s*\d+[.)]\s/gm, "")).every((n) => known.has(n));
   return { text, rows: picked, own };
 }
@@ -109,7 +112,7 @@ async function cloudru(messages, key = process.env.CLOUDRU_API_KEY) {
     throw fail("Помощник временно недоступен.");
   }
   try {
-    const out = JSON.parse(choice.message.content.replace(/^\s*```(?:json)?|```\s*$/g, "").replace(/[\r\n\t]/g, " "));
+    const out = JSON.parse(choice.message.content.replace(/^[^{]*|[^}]*$/g, "").replace(/[\r\n\t]/g, " ")); // вокруг JSON бывают ``` и слова
     if (out && typeof out === "object") return out;
   } catch { /* ниже общая ошибка */ }
   throw fail("Помощник ответил непонятно. Задайте вопрос ещё раз.");

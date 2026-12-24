@@ -979,9 +979,10 @@
   }
   function redrawAsk(text) { // перерисовать открытый чат, не потеряв набранное
     var box = $("#ai-q"); if (!box) return;
-    var draft = box.value || text || "", focus = document.activeElement === box;
+    var typed = box.value, focus = document.activeElement === box;
     route();
-    if (box = $("#ai-q")) { box.value = draft; if (focus) box.focus({ preventScroll: true }); }
+    if (box = $("#ai-q")) { box.value = typed || text || ""; if (focus) box.focus({ preventScroll: true }); }
+    else if (typed || text) $(".ai .card").insertAdjacentHTML("beforeend", '<p>Вход закончился. Ваш вопрос, скопируйте его:</p><p class="ai-text">' + esc([text, typed].filter(filled).join("\n")) + "</p>");
   }
   function sendAsk(c, q) {
     q = q.trim(); if (!q || aiBusy) return;
@@ -990,7 +991,11 @@
     askApi("", { chat: c.id, id: c.car, q: q }).then(function (d) {
       m.text = d.text; m.rows = d.rows; m.own = d.own; m.off = d.off; c.id = d.chat;
       loadChats();
-    }, function (e) { m.error = aiError(e) + " Отправьте вопрос ещё раз."; }).then(function () {
+    }, function (e) {
+      // связь пропала, но сервер мог дописать ответ в чат: повтор создал бы второй такой же
+      m.error = aiError(e) + (e instanceof TypeError ? " Ответ мог сохраниться: загляните в «Мои чаты», прежде чем спрашивать ещё раз." : " Отправьте вопрос ещё раз.");
+      loadChats();
+    }).then(function () {
       aiBusy = null;
       if (isNew && c.id && aiCur === c && /^#\/ask(\/(?!pick|c\/)|\/?$)/.test(location.hash)) history.replaceState(null, "", aiHref(c)); // обновление страницы откроет этот же чат
       redrawAsk(m.error && aiCur === c ? q : "");
@@ -1014,6 +1019,7 @@
       '<textarea id="ai-q" rows="2" maxlength="500" placeholder="Например: ' + (v ? "какой момент у болтов стойки?" : "гудит на скорости, что это?") + '"></textarea><button class="btn btn-primary"' + (aiBusy ? " disabled" : "") + ">Спросить</button></div>" +
       '<p class="hint">Помощник учитывает последние вопросы этого чата. Они уходят в Cloud.ru (Россия): не пишите имена, телефоны, госномера и VIN.</p></form>' : '<p class="ai-wait" id="ai-load" role="status">Открываю чат…</p>') + "</div></div>";
     drawChats(); if (!aiChats) loadChats();
+    $(".ai-side").ontoggle = function () { if (this.open) loadChats(); };
     if (!c) {
       askApi(encodeURIComponent(chatId || "0")).then(function (d) {
         if (location.hash !== aiHref(d)) return;

@@ -578,3 +578,33 @@ test("чаты с ИИ: сохраняются, модель видит прош
   await pool.query("DELETE FROM users WHERE login IN ('m1', 'root')");
   assert.equal((await pool.query("SELECT 1 FROM ai_chats")).rowCount, 0);
 });
+test("ИИ-помощник: число из примечания или кода не считается данными справочника, длинный список не обрезается", async () => {
+  const { createAsk } = require("./ask");
+  let rows, answer, lines;
+  const ask = createAsk(require("node:path").join(__dirname, "../data/data.js"), async (m) => (lines = m[1].content.split("\n"), { auto: true, rows, answer }));
+  const own = async (name, text) => {
+    rows = []; answer = "x"; await ask("chevrolet-cobalt", "момент");
+    rows = [+lines.find((l) => l.includes("Моменты затяжки | " + name)).split(".")[0]]; answer = text;
+    return (await ask("chevrolet-cobalt", "момент")).own;
+  };
+  assert.equal(await own("Колёсные гайки", "Затяните моментом 140 Н·м"), false);
+  assert.equal(await own("Колёсные гайки", "Затяните моментом 11 Н·м"), true); // в примечании «стр. 11-10»
+  assert.equal(await own("Болт тормозного диска", "Затяните моментом 4 Н·м"), true); // «Ravon R4»
+  assert.equal(await own("Направляющие штифты", "Затяните моментом 93 Н·м"), true); // код J93 в самом значении
+  assert.equal(await own("Направляющие штифты", "Для J93 — 28 Н·м"), false);
+  rows = Array.from({ length: 30 }, (_, i) => i + 1); answer = "Вот все";
+  assert.equal((await ask("chevrolet-cobalt", "все")).rows.length, 30);
+});
+test("Cloud.ru: при перегрузке повторяет, лишнее вокруг JSON отбрасывает, непонятный ответ — ошибка", async (t) => {
+  const { cloudru } = require("./ask"), say = (content, status = 200) => new Response(JSON.stringify({ choices: [{ message: { content } }] }), { status });
+  let queue = []; const pauses = [];
+  t.mock.method(globalThis, "fetch", async () => queue.shift());
+  const wait = globalThis.setTimeout; // чужие таймеры (pg, fetch) не трогаем
+  t.mock.method(globalThis, "setTimeout", (fn, ms, ...x) => (ms === 4e3 || ms === 8e3 ? (pauses.push(ms), setImmediate(fn)) : wait(fn, ms, ...x)));
+  const good = '{"auto":true,"rows":[1],"answer":"1. А\\n2. Б"}', want = { auto: true, rows: [1], answer: "1. А\n2. Б" };
+  queue = [say("", 429), say("Вот ответ:\n```json\n" + good + "\n```\nУдачи!")];
+  assert.deepEqual(await cloudru([], "k"), want); assert.deepEqual(pauses, [4000]);
+  queue = [say(good)]; assert.deepEqual(await cloudru([], "k"), want);
+  for (const bad of ["не знаю", "", null]) { queue = [say(bad)]; await assert.rejects(cloudru([], "k"), { status: 503 }); }
+  queue = [say("", 429), say("", 429), say("", 429)]; await assert.rejects(cloudru([], "k"), /перегружен/);
+});
