@@ -6,7 +6,7 @@
   var STATUSES = ["Новый", "В работе", "Готов", "Выдан"];
   var db, me = null, users = [], shops = []; // me — кто вошёл; null — данные в этом браузере
   var tab = "home", openClient = null, editOrder = null, filt = { q: "", status: "", month: "", rmonth: "", log: null };
-  var chatWith = null, drafts = {}; // с кем открыт чат; недописанное: номер сервиса → { id, text }
+  var chatTab = "shops", chatWith = null, drafts = {}; // открытый чат { id, item, title } (item пуст — обычная переписка); недописанное: chatKey → { id, text }
   var app = document.getElementById("app"), busy = false;
 
   function load() {
@@ -218,14 +218,16 @@
   function loadChats(done, failed) {
     api("GET", "chat").then(function (r) {
       if (r.status !== 200) return failed && failed(r);
-      me.unread = sum(r.body, function (p) { return p.unread; });
+      me.unread = sum(r.body.chats, function (c) { return c.unread; });
       badge(); done(r.body);
     }, failed || function () {});
   }
+  function chatKey(c) { return c.id + "/" + c.item; }
+  function chatUrl(c, before) { return "chat/" + c.id + "?item=" + encodeURIComponent(c.item) + (before ? "&before=" + before : ""); }
   function say(to, d, done, failed) { // d — черновик { id, text }: id прежний, пока не дошло, поэтому повтор не даёт дубля
     if (!d.text.trim() || d.sending) return;
     d.sending = true;
-    api("POST", "chat/" + to, { id: d.id, text: d.text }).then(function (r) {
+    api("POST", "chat/" + to.id, { id: d.id, text: d.text, item: to.item }).then(function (r) {
       d.sending = false;
       if (r.status === 200) done(r.body);
       else failed(r.status === 401 ? "Вход закончился, сообщение не отправлено. Войдите в новой вкладке и отправьте ещё раз." : r.body.error || "Сервер не отвечает, сообщение не отправлено.");
@@ -234,34 +236,51 @@
   function shopName(p) { return p.name || "Автосервис № " + p.id; }
   function viewChat() {
     var list = null, msgs = [], more = false;
-    $("view").innerHTML = '<div class="cab-card chat"><div class="chat-list"><h2>Сообщения</h2><div class="cab-form"><label>Найти автосервис<input id="cq" type="search"></label></div><div id="chats">Загружаю…</div></div><div class="chat-room" id="room"></div></div>';
+    $("view").innerHTML = '<div class="cab-card chat"><div class="chat-list"><h2>Сообщения</h2><div class="chat-tabs"><button type="button" data-kind="shops"></button><button type="button" data-kind="market"></button></div><div class="cab-form" id="cpick"><label>Написать автосервису<select id="cto" disabled><option>Загружаю…</option></select></label></div><div id="chats">Загружаю…</div></div><div class="chat-room" id="room"></div></div>';
     var view = $("view").firstChild, box = $("chats"), room = $("room");
-    $("cq").oninput = draw;
+    var pick = $("cto"), options = "";
+    pick.onchange = function () { chatWith = pick.value ? { id: +pick.value, item: "", title: "" } : null; draw(); open(); };
+    view.querySelectorAll("[data-kind]").forEach(function (b) { b.onclick = function () { if (chatTab !== b.dataset.kind) { chatTab = b.dataset.kind; chatWith = null; draw(); open(); } }; });
     chatTick = function (all) { if (!view.isConnected) return; if (chatWith) pull(); if (all) loadChats(got); };
-    load(); open();
+    draw(); load(); open();
     function load() { loadChats(got, function (r) {
       if (!view.isConnected || list) return;
       if (r.status === 401) return loginForm("Вход закончился. Войдите ещё раз.");
       box.innerHTML = '<p>Список не загрузился.</p><button class="cab-btn ghost" id="again">Попробовать ещё раз</button>'; $("again").onclick = load;
     }); }
     function got(l) { if (!view.isConnected) return; var first = !list; list = l; draw(); if (first && chatWith) title(); }
-    function partner() { return (list || []).filter(function (p) { return p.id === chatWith; })[0]; }
+    function partner(id) { return (list ? list.partners : []).filter(function (p) { return p.id === id; })[0] || { id: id, name: "", city: "" }; }
+    function current() { return (list ? list.chats : []).filter(function (c) { return chatWith && chatKey(c) === chatKey(chatWith); })[0]; }
+    function place(p) { return shopName(p) + (p.city ? ", " + p.city : ""); }
     function when(at) { var d = new Date(at), t = new Date(); return d.toDateString() === t.toDateString() ? d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" }); }
     function draw() {
+      var market = chatTab === "market", chats = list ? list.chats : [];
+      view.querySelectorAll("[data-kind]").forEach(function (b) {
+        var n = sum(chats, function (c) { return !c.item === (b.dataset.kind === "shops") ? c.unread : 0; });
+        b.setAttribute("aria-pressed", b.dataset.kind === chatTab);
+        b.innerHTML = (b.dataset.kind === "shops" ? "Автосервисы" : "Барахолка") + (n ? ' <i class="unread">' + n + "</i>" : "");
+      });
+      $("cpick").hidden = market;
       if (!list) return;
-      var q = $("cq").value.trim().toLowerCase(), l = list.filter(function (p) { return (shopName(p) + " " + p.city).toLowerCase().indexOf(q) >= 0; });
-      box.innerHTML = l.map(function (p) {
-        return '<button type="button" data-id="' + p.id + '"' + (p.id === chatWith ? ' class="on" aria-current="true"' : "") + "><b>" + esc(shopName(p)) + "</b>" + (p.at ? "<time>" + when(p.at) + "</time>" : "") +
-          "<span>" + esc(p.at ? (p.mine ? "Вы: " : "") + p.text : p.city || "Ещё не переписывались") + "</span>" + (p.unread ? '<i class="unread">' + p.unread + "</i>" : "") + "</button>";
-      }).join("") || "<p>" + (list.length ? "Ничего не найдено" : "Других автосервисов в системе пока нет") + "</p>";
-      box.querySelectorAll("[data-id]").forEach(function (b) { b.onclick = function () { chatWith = +b.dataset.id; draw(); open(); }; });
+      var free = list.partners.filter(function (p) { return !p.closed; });
+      var html = '<option value="">' + (free.length ? "Выберите автосервис" : "Других автосервисов пока нет") + "</option>" + free.map(function (p) { return '<option value="' + p.id + '">' + esc(place(p)) + "</option>"; }).join("");
+      if (html !== options) pick.innerHTML = options = html; // не трогаем раскрытый список без причины
+      pick.disabled = !free.length;
+      pick.value = !market && chatWith && free.some(function (p) { return p.id === chatWith.id; }) ? chatWith.id : "";
+      box.innerHTML = chats.filter(function (c) { return !c.item !== market; }).map(function (c) {
+        var p = partner(c.id), on = chatWith && chatKey(c) === chatKey(chatWith);
+        return '<button type="button" data-key="' + esc(chatKey(c)) + '"' + (on ? ' class="on" aria-current="true"' : "") + "><b>" + esc(market ? c.title : shopName(p)) + "</b><time>" + when(c.at) + "</time>" +
+          (market ? "<span>" + esc(role(c) + shopName(p)) + "</span>" : "") + "<span>" + esc((c.mine ? "Вы: " : "") + c.text) + "</span>" + (c.unread ? '<i class="unread">' + c.unread + "</i>" : "") + "</button>";
+      }).join("") || "<p>" + (market ? "Переписки о товарах пока нет. Напишите продавцу из карточки товара в барахолке." : "Переписки пока нет. Выберите автосервис выше.") + "</p>";
+      box.querySelectorAll("[data-key]").forEach(function (b) { b.onclick = function () { chatWith = chats.filter(function (c) { return chatKey(c) === b.dataset.key; })[0]; draw(); open(); }; });
     }
+    function role(c) { return parseInt(c.item, 10) === c.id ? "Продавец: " : "Покупатель: "; } // номер товара начинается с номера продавца
     function open() {
       view.classList.toggle("open", !!chatWith);
       msgs = []; more = false;
-      if (!chatWith) { room.innerHTML = '<p class="chat-empty">Выберите автосервис, чтобы написать ему</p>'; return; }
-      var to = chatWith, d = drafts[to] = drafts[to] || { id: uid(), text: "" };
-      room.innerHTML = '<div class="chat-head"><button type="button" class="cab-btn ghost sm" id="back">← Все</button><h3 id="ctitle"></h3></div><div class="chat-log" id="clog" role="log" aria-label="Переписка" tabindex="0"><p class="chat-empty">Загружаю…</p></div>' +
+      if (!chatWith) { room.innerHTML = '<p class="chat-empty">' + (chatTab === "market" ? "Выберите чат о товаре" : "Выберите автосервис, чтобы написать ему") + "</p>"; return; }
+      var to = chatWith, key = chatKey(to), d = drafts[key] = drafts[key] || { id: uid(), text: "" };
+      room.innerHTML = '<div class="chat-head"><button type="button" class="cab-btn ghost sm" id="back">← Все</button><div><h3 id="ctitle"></h3><p id="csub"></p></div></div><div class="chat-log" id="clog" role="log" aria-label="Переписка" tabindex="0"><p class="chat-empty">Загружаю…</p></div>' +
         '<p id="cerr" class="debt" role="alert"></p><form id="cf"><textarea name="text" rows="1" maxlength="2000" placeholder="Сообщение" aria-label="Сообщение"></textarea><button class="cab-btn">Отправить</button></form>';
       title();
       var area = $("cf").elements.text;
@@ -275,9 +294,9 @@
         e.preventDefault();
         $("cerr").textContent = "";
         say(to, d, function (fresh) {
-          drafts[to] = null;
+          drafts[key] = null;
           if (!here(to)) return;
-          d = drafts[to] = { id: uid(), text: "" }; area.value = ""; fit();
+          d = drafts[key] = { id: uid(), text: "" }; area.value = ""; fit();
           merge(fresh, true); loadChats(got);
         }, function (text) { oops(to, text); });
       };
@@ -285,21 +304,22 @@
       if (!matchMedia("(pointer: coarse)").matches) area.focus();
       pull(true);
     }
-    function here(to) { return view.isConnected && chatWith === to; }
+    function here(to) { return view.isConnected && !!chatWith && chatKey(chatWith) === chatKey(to); }
     function oops(to, text) { if (here(to)) $("cerr").textContent = text; }
     function title() {
-      var p = partner();
-      $("ctitle").textContent = p ? shopName(p) + (p.city ? ", " + p.city : "") : "";
-      if (p && p.closed) { $("cf").hidden = true; $("cerr").textContent = "Этот автосервис сейчас отключён, написать ему нельзя."; }
+      var p = partner(chatWith.id);
+      $("ctitle").textContent = chatWith.item ? chatWith.title : list ? place(p) : "";
+      $("csub").textContent = chatWith.item && list ? role(chatWith) + place(p) : "";
+      if (p.closed) { $("cf").hidden = true; $("cerr").textContent = "Этот автосервис сейчас отключён, написать ему нельзя."; }
     }
     function pull(first) {
       var to = chatWith;
-      api("GET", "chat/" + to).then(function (r) {
+      api("GET", chatUrl(to)).then(function (r) {
         if (!here(to)) return;
         if (r.status !== 200) { if (first) $("clog").innerHTML = '<p class="chat-empty">' + esc(r.body.error || "Переписка не загрузилась.") + "</p>"; return; }
         if (first) more = r.body.length === 50;
         merge(r.body, first);
-        var p = partner(); if (p && p.unread) { me.unread = Math.max(0, me.unread - p.unread); p.unread = 0; badge(); draw(); }
+        var c = current(); if (c && c.unread) { me.unread = Math.max(0, me.unread - c.unread); c.unread = 0; badge(); draw(); }
       }, function () { if (first && here(to)) $("clog").innerHTML = '<p class="chat-empty">Переписка не загрузилась. Повторяю…</p>'; });
     }
     function merge(fresh, down) { // дописываем только новое; вниз — если человек и так внизу или сам отправил
@@ -319,7 +339,7 @@
       log.scrollTop = top;
       if (more) $("older").onclick = function () {
         var to = chatWith; $("older").disabled = true;
-        api("GET", "chat/" + to + "?before=" + msgs[0].pos).then(function (r) {
+        api("GET", chatUrl(to, msgs[0].pos)).then(function (r) {
           if (!here(to)) return;
           if (r.status !== 200) { $("older").disabled = false; return; }
           var h = log.scrollHeight;
@@ -403,18 +423,18 @@
       d.showModal(); d.focus(); // иначе Safari сразу обводит крестик
     }
     function writeForm(d, g) {
-      var key = g.shop_id + "/" + g.id, x = drafts[key] = drafts[key] || { id: uid(), text: "Здравствуйте! Ещё продаёте «" + g.title + "»?" };
+      var to = { id: g.shop_id, item: g.shop_id + "-" + g.id, title: g.title }, key = chatKey(to), x = drafts[key] = drafts[key] || { id: uid(), text: "Здравствуйте! Ещё продаёте «" + g.title + "»?" };
       var form = d.querySelector(".write"), area = form.querySelector("textarea"), note = form.querySelector("[role=status]");
       function tell(text, bad) { if (form.isConnected) { note.textContent = text; note.className = bad ? "debt" : ""; } }
       area.value = x.text;
       area.oninput = function () { if (area.value !== x.text) { x.text = area.value; x.id = uid(); } tell(""); };
       form.onsubmit = function (e) {
         e.preventDefault(); tell("");
-        say(g.shop_id, x, function () {
-          x = drafts[key] = { id: uid(), text: "" }; area.value = ""; tell("Отправлено. Ответ придёт в «Сообщения».");
+        say(to, x, function () {
+          x = drafts[key] = { id: uid(), text: "" }; area.value = ""; tell("Отправлено. Ответ придёт в «Сообщения», раздел «Барахолка».");
         }, function (text) { tell(text, true); });
       };
-      form.querySelector("[data-chat]").onclick = function () { d.close(); tab = "chat"; chatWith = g.shop_id; render(); window.scrollTo(0, 0); };
+      form.querySelector("[data-chat]").onclick = function () { d.close(); tab = "chat"; chatTab = "market"; chatWith = to; render(); window.scrollTo(0, 0); };
     }
     function cost(g) { return g.price ? money(g.price) : "Договорная"; }
     function from(g) { return (g.shop || "Автосервис") + (g.info.city ? ", " + g.info.city : ""); }

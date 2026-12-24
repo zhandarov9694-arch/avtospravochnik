@@ -117,6 +117,9 @@ CREATE TABLE IF NOT EXISTS messages (
   PRIMARY KEY (shop_id, id),
   CHECK (shop_id <> to_shop)
 );
+-- пусто — обычная переписка сервисов; «<номер продавца>-<номер товара>» — отдельный чат о товаре. Название храним: товар могут снять
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS item text NOT NULL DEFAULT '';
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS title text NOT NULL DEFAULT '';
 CREATE INDEX IF NOT EXISTS messages_pair ON messages (shop_id, to_shop, pos);
 CREATE INDEX IF NOT EXISTS messages_unread ON messages (to_shop, shop_id) WHERE NOT read;
 
