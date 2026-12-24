@@ -92,7 +92,7 @@
     $("again").onclick = boot;
   }
   function loginForm(why) {
-    $("cab-tabs").innerHTML = "";
+    $("cab-tabs").innerHTML = ""; badge();
     document.querySelector(".footer").textContent = "Кабинет · вход для сотрудников";
     app.innerHTML = '<div class="cab-card cab-login"><h2>Вход в кабинет</h2><form id="f"><div class="cab-form"><label>Логин<input name="login" autocomplete="username" autocapitalize="none" required></label>' +
       '<label>Пароль<input name="pass" type="password" autocomplete="current-password" required></label></div><p id="err" class="debt" role="alert">' + esc(why) + '</p><button class="cab-btn">Войти</button></form></div>';
@@ -204,17 +204,27 @@
   }
 
   /* ---------- Сообщения: чат между автосервисами, только на своём сервере ---------- */
-  function badge() { // непрочитанные видны с любой вкладки
-    var b = $("cab-tabs").querySelector("[data-tab=chat]");
-    if (b) b.innerHTML = "Сообщения" + (me.unread ? ' <span class="unread" aria-label="Непрочитанных: ' + me.unread + '">' + me.unread + "</span>" : "");
+  var TITLE = document.title;
+  function badge() { // непрочитанные видны с любой вкладки кабинета, в заголовке вкладки браузера и на телефоне в нижнем меню
+    var b = $("cab-tabs").querySelector("[data-tab=chat]"), n = b && me && me.unread || 0;
+    var mark = n ? ' <span class="unread" aria-label="Непрочитанных: ' + n + '">' + n + "</span>" : "";
+    if (b) b.innerHTML = "Сообщения" + mark;
+    document.querySelector(".topnav a.active").innerHTML = "Кабинет" + mark;
+    document.title = (n ? "(" + n + ") " : "") + TITLE;
+  }
+  function ticks(m) {
+    var t = m.read ? "Прочитано" : "Отправлено, не прочитано";
+    return m.mine ? '<span class="ticks" role="img" aria-label="' + t + '" title="' + t + '">' + (m.read ? "✓✓" : "✓") + "</span>" : "";
   }
   var tickNo = 0, chatTick = null; // chatTick — обновление открытой вкладки «Сообщения»
-  // shortcut: опрос раз в 5 с (переписка) и 20 с (счётчик); станет много сервисов — перейти на SSE
-  setInterval(function () {
-    if (!me || me.role !== "owner" || document.hidden || !$("cab-tabs").querySelector("[data-tab=chat]")) return;
-    if (tab === "chat" && chatTick) chatTick(tickNo % 4 === 0); else if (tickNo % 4 === 0) loadChats(function () {});
-    tickNo++;
-  }, 5000);
+  // shortcut: опрос раз в 5 с, в фоновой вкладке раз в 20 с; станет много сервисов — перейти на SSE
+  function poll() {
+    if (!me || me.role !== "owner" || !$("cab-tabs").querySelector("[data-tab=chat]")) return;
+    if (document.hidden && ++tickNo % 4) return;
+    if (tab === "chat" && chatTick) chatTick(); else loadChats(function () {});
+  }
+  setInterval(poll, 5000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) poll(); });
   function loadChats(done, failed) {
     api("GET", "chat").then(function (r) {
       if (r.status !== 200) return failed && failed(r);
@@ -238,10 +248,14 @@
     var list = null, msgs = [], more = false;
     $("view").innerHTML = '<div class="cab-card chat"><div class="chat-list"><h2>Сообщения</h2><div class="chat-tabs"><button type="button" data-kind="shops"></button><button type="button" data-kind="market"></button></div><div class="cab-form" id="cpick"><label>Написать автосервису<select id="cto" disabled><option>Загружаю…</option></select></label></div><div id="chats">Загружаю…</div></div><div class="chat-room" id="room"></div></div>';
     var view = $("view").firstChild, box = $("chats"), room = $("room");
-    var pick = $("cto"), options = "";
+    var pick = $("cto"), options = "", shown = "";
     pick.onchange = function () { chatWith = pick.value ? { id: +pick.value, item: "", title: "" } : null; draw(); open(); };
     view.querySelectorAll("[data-kind]").forEach(function (b) { b.onclick = function () { if (chatTab !== b.dataset.kind) { chatTab = b.dataset.kind; chatWith = null; draw(); open(); } }; });
-    chatTick = function (all) { if (!view.isConnected) return; if (chatWith) pull(); if (all) loadChats(got); };
+    chatTick = function () { // открытый чат отмечается прочитанным, только когда страница на экране
+      function all() { if (view.isConnected) loadChats(got); }
+      if (!view.isConnected) return;
+      if (chatWith && !document.hidden) pull(false, all); else all();
+    };
     draw(); load(); open();
     function load() { loadChats(got, function (r) {
       if (!view.isConnected || list) return;
@@ -267,12 +281,14 @@
       if (html !== options) pick.innerHTML = options = html; // не трогаем раскрытый список без причины
       pick.disabled = !free.length;
       pick.value = !market && chatWith && free.some(function (p) { return p.id === chatWith.id; }) ? chatWith.id : "";
-      box.innerHTML = chats.filter(function (c) { return !c.item !== market; }).map(function (c) {
+      html = chats.filter(function (c) { return !c.item !== market; }).map(function (c) {
         var p = partner(c.id), on = chatWith && chatKey(c) === chatKey(chatWith);
-        return '<button type="button" data-key="' + esc(chatKey(c)) + '"' + (on ? ' class="on" aria-current="true"' : "") + "><b>" + esc(market ? c.title : shopName(p)) + "</b><time>" + when(c.at) + "</time>" +
+        return '<button type="button" data-key="' + esc(chatKey(c)) + '"' + (on ? ' class="on" aria-current="true"' : "") + "><b>" + esc(market ? c.title : shopName(p)) + "</b><time>" + ticks(c) + when(c.at) + "</time>" +
           (market ? "<span>" + esc(role(c) + shopName(p)) + "</span>" : "") + "<span>" + esc((c.mine ? "Вы: " : "") + c.text) + "</span>" + (c.unread ? '<i class="unread">' + c.unread + "</i>" : "") + "</button>";
       }).join("") || "<p>" + (market ? "Переписки о товарах пока нет. Напишите продавцу из карточки товара в барахолке." : "Переписки пока нет. Выберите автосервис выше.") + "</p>";
-      box.querySelectorAll("[data-key]").forEach(function (b) { b.onclick = function () { chatWith = chats.filter(function (c) { return chatKey(c) === b.dataset.key; })[0]; draw(); open(); }; });
+      if (html === shown) return; // иначе каждые 5 с терялся бы фокус
+      box.innerHTML = shown = html;
+      box.querySelectorAll("[data-key]").forEach(function (b) { b.onclick = function () { chatWith = list.chats.filter(function (c) { return chatKey(c) === b.dataset.key; })[0]; draw(); open(); }; });
     }
     function role(c) { return parseInt(c.item, 10) === c.id ? "Продавец: " : "Покупатель: "; } // номер товара начинается с номера продавца
     function open() {
@@ -316,7 +332,7 @@
       }
       if (p.closed) { $("cf").hidden = true; $("cerr").textContent = "Этот автосервис сейчас отключён, написать ему нельзя."; }
     }
-    function pull(first) {
+    function pull(first, after) {
       var to = chatWith;
       api("GET", chatUrl(to)).then(function (r) {
         if (!here(to)) return;
@@ -324,11 +340,14 @@
         if (first) more = r.body.length === 50;
         merge(r.body, first);
         var c = current(); if (c && c.unread) { me.unread = Math.max(0, me.unread - c.unread); c.unread = 0; badge(); draw(); }
-      }, function () { if (first && here(to)) $("clog").innerHTML = '<p class="chat-empty">Переписка не загрузилась. Повторяю…</p>'; });
+      }, function () { if (first && here(to)) $("clog").innerHTML = '<p class="chat-empty">Переписка не загрузилась. Повторяю…</p>'; }).then(after);
     }
     function merge(fresh, down) { // дописываем только новое; вниз — если человек и так внизу или сам отправил
       var last = msgs.length ? msgs[msgs.length - 1].pos : 0, add = fresh.filter(function (m) { return m.pos > last; });
-      if (msgs.length && !add.length) return;
+      var seen = Math.max.apply(null, [0].concat(fresh.map(function (m) { return m.mine && m.read ? m.pos : 0; })));
+      var news = msgs.filter(function (m) { return m.mine && !m.read && m.pos <= seen; }); // чат отмечают прочитанным целиком
+      if (msgs.length && !add.length && !news.length) return;
+      news.forEach(function (m) { m.read = true; });
       msgs = msgs.concat(add);
       var log = $("clog"), low = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
       paint(log); if (down || low) log.scrollTop = log.scrollHeight;
@@ -338,7 +357,7 @@
       log.innerHTML = (more ? '<button type="button" class="cab-btn ghost sm" id="older">Показать раньше</button>' : "") + (msgs.map(function (m) {
         var d = new Date(m.at), s = d.toLocaleDateString("ru-RU"), head = s === day ? "" : '<p class="chat-day">' + s + "</p>";
         day = s;
-        return head + '<div class="chat-msg' + (m.mine ? " mine" : "") + '">' + esc(m.text) + "<time>" + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) + "</time></div>";
+        return head + '<div class="chat-msg' + (m.mine ? " mine" : "") + '">' + esc(m.text) + "<time>" + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) + ticks(m) + "</time></div>";
       }).join("") || '<p class="chat-empty">Сообщений пока нет. Напишите первым.</p>');
       log.scrollTop = top;
       if (more) $("older").onclick = function () {

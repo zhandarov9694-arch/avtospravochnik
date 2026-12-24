@@ -402,6 +402,13 @@ test("чат о товаре отдельно от обычной перепис
   assert.equal(pressPhoto, (await call(owner, "GET", "market")).body.find((g) => g.title === "Пресс").photos[0]); // первое фото объявления
   await call(b, "GET", "chat/" + shop + "?item=" + press); // прочитан только открытый чат
   assert.deepEqual((await chats(b)).map((x) => x[4]), [0, 0, 1]);
+  // отметки «прочитано»: отправитель видит их, когда собеседник открыл чат; ответ сам по себе — не прочтение
+  const marks = async (sid, to, item) => (await call(sid, "GET", "chat/" + to + "?item=" + item)).body.filter((m) => m.mine).map((m) => m.read);
+  assert.deepEqual([await marks(owner, two, press), await marks(owner, two, "")], [[true], [false]]);
+  await say(owner, two, "Ещё вопрос", press);
+  await say(b, shop, "Отвечаю", press);
+  assert.deepEqual(await marks(owner, two, press), [true, false]);
+  assert.equal((await call(b, "GET", "chat")).body.chats.find((x) => x.item === press).read, true); // последнее — своё, его прочитали строкой выше
   // сняли с продажи: начатый чат живёт, новый не начать
   assert.equal((await call(b, "DELETE", "item/i1?v=1")).status, 200);
   assert.equal((await say(b, shop, "Продан", press)).status, 200);

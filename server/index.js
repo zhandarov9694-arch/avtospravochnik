@@ -49,12 +49,12 @@ const PAIR = "((shop_id = $1 AND to_shop = $2) OR (shop_id = $2 AND to_shop = $1
 const PARTNERS = `SELECT * FROM partners p WHERE id <> $1 AND (NOT closed OR EXISTS (SELECT 1 FROM messages WHERE p.id IN (shop_id, to_shop))) ORDER BY name, id`;
 // shortcut: читает все сообщения сервиса; станут десятки тысяч — завести таблицу чатов
 const CHATS = `SELECT c.*, g.photos[1] AS photo FROM (
-    SELECT DISTINCT ON (other, item) other AS id, item, title, text, at, pos, shop_id = $1 AS mine,
+    SELECT DISTINCT ON (other, item) other AS id, item, title, text, at, pos, read, shop_id = $1 AS mine,
       (count(*) FILTER (WHERE to_shop = $1 AND NOT read) OVER (PARTITION BY other, item))::int AS unread
     FROM (SELECT *, CASE WHEN shop_id = $1 THEN to_shop ELSE shop_id END AS other FROM messages WHERE $1 IN (shop_id, to_shop)) m
     ORDER BY other, item, pos DESC) c
   LEFT JOIN market g ON g.shop_id = NULLIF(split_part(c.item, '-', 1), '')::int AND g.id = substr(c.item, strpos(c.item, '-') + 1) ORDER BY c.pos DESC`;
-const THREAD = `SELECT pos, text, at, shop_id = $1 AS mine FROM messages WHERE ${PAIR} AND item = $3 AND ($4::int IS NULL OR pos < $4) ORDER BY pos DESC LIMIT 50`;
+const THREAD = `SELECT pos, text, at, read, shop_id = $1 AS mine FROM messages WHERE ${PAIR} AND item = $3 AND ($4::int IS NULL OR pos < $4) ORDER BY pos DESC LIMIT 50`;
 function int(v) { const n = +v; if (!Number.isInteger(n) || n < 1 || n >= 2 ** 31) throw fail(400, "Неверный номер записи."); return n; }
 async function chat(q, me, key, item, before, x) {
   if (!key) return { partners: (await q.query(PARTNERS, [me.shop_id])).rows, chats: (await q.query(CHATS, [me.shop_id])).rows };
@@ -69,7 +69,7 @@ async function chat(q, me, key, item, before, x) {
     if ((await q.query("SELECT count(*)::int AS n FROM messages WHERE shop_id = $1 AND at > now() - interval '1 minute'", [me.shop_id])).rows[0].n >= PER_MINUTE) throw fail(429, "Слишком много сообщений. Подождите минуту.");
     await q.query("INSERT INTO messages (id, to_shop, text, item, title) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (shop_id, id) DO NOTHING", [id(x.id), to, text, item, item && await about(q, me, to, item)]);
   }
-  await q.query("UPDATE messages SET read = true WHERE shop_id = $1 AND to_shop = $2 AND item = $3 AND NOT read", [to, me.shop_id, item]); // переписку открыли
+  else await q.query("UPDATE messages SET read = true WHERE shop_id = $1 AND to_shop = $2 AND item = $3 AND NOT read", [to, me.shop_id, item]); // переписку открыли; отправка из карточки товара чужие ответы не показывает, поэтому не отмечает
   return (await q.query(THREAD, [me.shop_id, to, item, before == null ? null : int(before)])).rows.reverse();
 }
 // название товара: чат о нём начинает только покупатель, пока товар виден; начатый продолжается и после снятия

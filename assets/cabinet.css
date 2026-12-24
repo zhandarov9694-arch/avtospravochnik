@@ -11,6 +11,12 @@
   min-height: 46px; max-width: 100%; font: inherit; font-size: 1rem; font-weight: 400; padding: 9px 14px;
   border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); color: var(--ink);
  }
+ /* Safari рисует список по-своему: серым и низким */
+ .cab-form select, .line select, select.cab-sel {
+  -webkit-appearance: none; appearance: none; padding-right: 36px; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237a859c' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+ }
  .cab-form :is(input, select, textarea):focus, .line :is(input, select):focus, .pay input:focus, .cab-sel:focus { outline: 3px solid var(--accent-line); border-color: var(--accent); }
  .line { display: grid; grid-template-columns: 120px 1fr 80px 120px 44px; gap: 8px; margin-bottom: 8px; }
  .pay { display: grid; grid-template-columns: 160px 160px 44px; gap: 8px; margin-bottom: 8px; }
@@ -146,6 +152,9 @@ body:has(.item[open]) { overflow: hidden; }
 .chat-msg.mine { align-self: flex-end; background: var(--accent); color: var(--on-accent); }
 .chat-msg time { float: right; margin: 6px 0 0 12px; color: var(--muted); font-size: .75rem; }
 .chat-msg.mine time { color: inherit; }
+.ticks { margin: 0 4px; letter-spacing: -.3em; padding-right: .3em; }
+.topnav a .unread { display: none; }
+@media (max-width: 900px) { .topnav a .unread { display: inline-block; } }
 .chat-day { align-self: center; margin: 8px 0; color: var(--muted); font-size: .875rem; }
 .chat-empty { margin: auto; color: var(--muted); text-align: center; }
 #older { align-self: center; flex-shrink: 0; }
