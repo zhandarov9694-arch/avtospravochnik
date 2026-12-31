@@ -11,6 +11,7 @@
 3. **Поиск.** Не больше 25 поисков и 50 страниц за запуск. Страницу читай целиком: `curl -sL -m 20 -A "Mozilla/5.0" <адрес>`, убрав теги. Краткая выдача поиска — не источник. Сверяй поколение, мотор и коробку.
    - Нельзя: книги и сайт «За рулём» (zr.ru) и их перепечатки, Autodata, chevyman.ru/Lacetti, vazbook.ru/Niva/21214, sanderologan.ru, hyundaibook.ru, nissanbook.ru, toyotaman.ru.
    - Тексты пиши своими словами, чужие фразы не копируй.
+   - Сайт отвечает 403 или 418 — он закрыт для программ: не обходи защиту, бери другой. Для кодов открыты mechanicbase.com, carista.com, obdadvisor.com, kbb.com; закрыты obd-codes.com, autocodes.com, dot.report, repairpal.com (31.12.2026).
 4. **Файл находок** `agent-inbox/ГГГГ-ММ-ДД.json`:
 
 ```json
