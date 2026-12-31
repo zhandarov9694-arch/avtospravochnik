@@ -34,6 +34,7 @@ const LIMITS = { torque: ["value", 1, 500], fluids: ["volume", 0.05, 150] };
 
 const host = u => new URL(u).hostname.replace(/^www\./, "");
 const urls = r => [...new Set((Array.isArray(r.src) ? r.src : [r.src]).map(str).filter(Boolean))];
+const hosts = r => [...new Set(urls(r).map(host))].join(", ");
 const digits = s => str(s).replace(/(?<![\d.,])([1-9]\d{0,2})[ ,\u00a0\u202f](?=\d{3}(?!\d))/g, "$1").replace(/(\d),(\d)/g, "$1.$2");
 const first = s => (digits(s).match(/\d+(\.\d+)?/) || [])[0];
 const onPage = (page, n) => new RegExp("(^|[^\\d.])" + n.replace(".", "\\.") + "(?![\\d]|\\.\\d)").test(page);
@@ -84,13 +85,13 @@ async function check(fill, data, get) {
         : sec === "intervals" && !/^(\d{4,6})?$/.test(val) ? "km — только число, без пробелов"
         : await proof(r, sec === "parts" ? str(r.oem) : n, !!lim || sec === "adjust", get);
       if (why) { no(where, why); continue; }
-      (c[sec] = c[sec] || []).push({ ...r, note: [str(r.note), "источник: " + urls(r).map(host).join(", ")].filter(Boolean).join("; ") });
+      (c[sec] = c[sec] || []).push({ ...r, note: [str(r.note), "источник: " + hosts(r)].filter(Boolean).join("; ") });
       keep(r);
     }
     if (f.timing) {
       const why = dirty(f.timing) ? "разметка в тексте" : !/^(цепь|ремень)/i.test(str(f.timing.type)) ? "тип — «Цепь» или «Ремень»" : await proof(f.timing, first(f.timing.interval) || "", true, get);
       if (why) no(id + "/timing", why);
-      else { c.timing = { ...f.timing, steps: [], note: [str(f.timing.note), "источник: " + urls(f.timing).map(host).join(", ")].filter(Boolean).join("; ") }; keep(f.timing); }
+      else { c.timing = { ...f.timing, steps: [], note: [str(f.timing.note), "источник: " + hosts(f.timing)].filter(Boolean).join("; ") }; keep(f.timing); }
     }
     if (!old) {
       const t = c.top || {};
