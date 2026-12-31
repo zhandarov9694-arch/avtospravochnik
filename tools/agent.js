@@ -69,8 +69,12 @@ async function check(fill, data, get) {
     const c = {}, used = new Set(), keep = r => urls(r).forEach(u => used.add(u));
     for (const k of Object.keys(f)) if (!ROWS[k] && !["top", "timing"].includes(k)) no(`${id}/${k}`, "такого раздела агент не заполняет");
     if (f.top) {
-      const why = dirty(f.top) ? "разметка в тексте" : await proof(f.top, "", false, get);
-      if (why) no(id + "/top", why); else { c.top = f.top; keep(f.top); }
+      for (const [k, x] of Object.entries(f.top)) {
+        if (k === "src" || !str(x)) continue;
+        // код мотора — целиком, у остального первое число: иначе «174 л.с.» пройдёт со страницы, где его нет
+        const why = dirty({ [k]: x }) ? "разметка в тексте" : await proof(f.top, k === "engineCode" ? str(x).split(/[\s,/(]/)[0] : k === "transmission" ? "" : first(x) || "", false, get);
+        if (why) no(`${id}/top/${k}`, why); else { (c.top = c.top || {})[k] = x; keep(f.top); }
+      }
     }
     for (const [sec, key] of Object.entries(ROWS)) for (const r of f[sec] || []) {
       const where = `${id}/${sec}/${str(r[key])}`, lim = LIMITS[sec], val = lim ? str(r[lim[0]]) : sec === "adjust" ? str(r.value) : sec === "intervals" ? str(r.km) : "";

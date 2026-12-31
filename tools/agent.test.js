@@ -5,7 +5,7 @@ const car = () => ({ id: "old", make: "A", model: "B", years: "2020", engine: ""
   sections: { service: { intervals: [], fluids: [{ name: "Моторное масло", volume: "4,0", spec: "", note: "" }] }, timing: { type: "", interval: "", interference: "", steps: [], note: "", images: [] },
     torque: [{ part: "Свечи", value: "25", note: "" }], adjust: [], electric: [], parts: [], faults: [], labor: [], notes: "", sources: [] } });
 const base = () => ({ vehicles: [car()], dtc: [{ code: "P0300", title: "x", causes: "y" }] });
-const pages = { "https://a.ru/1": "затяжка 110 Нм масло 4.5 л пробег 15000 P0301", "https://b.ru/1": "момент 110 масло 4.5 л", "https://c.ru/1": "ничего" };
+const pages = { "https://a.ru/1": "2023 мотор 2.0 затяжка 110 Нм масло 4.5 л пробег 15000 P0301 G4NJ", "https://b.ru/1": "момент 110 масло 4.5 л", "https://c.ru/1": "ничего" };
 const get = async u => pages[u] || "";
 const A = "https://a.ru/1", B = "https://b.ru/1";
 
@@ -33,6 +33,10 @@ test("новая машина: без масла и регламента не д
   const v = find("hyundai-mufasa");
   assert.equal(v.sections.timing.type, ""); assert.equal(v.years, "2023–"); assert.equal(v.sections.service.fluids[0].volume, "4,5");
   assert.throws(() => merge(data, { get: find }), /already exists/);
+});
+test("годы, мощность и код мотора должны быть на странице", async () => {
+  const { out, bad } = await check({ cars: { old: { top: { years: "2023–", power: "174 л.с.", engineCode: "G4NJ (Nu)", src: A } } } }, base(), get);
+  assert.deepEqual(out.old.top, { years: "2023–", engineCode: "G4NJ (Nu)" }); assert.equal(bad.length, 1);
 });
 test("заполненное не меняется", () => {
   const data = base(), f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "t-")), "f.json");
