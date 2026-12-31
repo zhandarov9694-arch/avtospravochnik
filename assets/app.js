@@ -336,7 +336,8 @@
   var FAV_KEY = "avtospravochnik-favorites";
   var MAKE_RU = { kia: "Киа", hyundai: "Хендай Хэндай Хундай Хёндай Хендэ Хёндэ", mitsubishi: "Мицубиси Митсубиси", toyota: "Тойота", subaru: "Субару",
     nissan: "Ниссан", renault: "Рено", chevrolet: "Шевроле", chery: "Чери", geely: "Джили", haval: "Хавал Хавейл", changan: "Чанган",
-    omoda: "Омода", jac: "Джак", livan: "Ливан", lada: "Лада ВАЗ", "уаз": "UAZ", jetour: "Джетур", gwm: "ГВМ Грейт Волл Great Wall" };
+    omoda: "Омода", jac: "Джак", livan: "Ливан", lada: "Лада ВАЗ", "уаз": "UAZ", jetour: "Джетур", byd: "БИД Бид", deepal: "Дипал", "li auto": "Лисян Ли Авто Lixiang", tank: "Танк", lexus: "Лексус", volkswagen: "Фольксваген VW", audi: "Ауди",
+    "mercedes-benz": "Мерседес", bmw: "БМВ", daewoo: "Дэу Деу", ravon: "Равон", mazda: "Мазда", skoda: "Шкода", jaecoo: "Джейку", gwm: "ГВМ Грейт Волл Great Wall" };
   // Карточки сводки: path — где лежат строки; ok/also/no — условия по имени строки
   var SUM_CARDS = [
     { title: "Моторное масло, л", to: "service", path: "service.fluids", ok: [/моторн\S* масл|систем\S* смазки|масло.*двигател/i], no: /долив/i },
@@ -369,7 +370,9 @@
     "outback": "аутбек", "terrano": "террано", "arrizo": "арризо", "tiggo": "тигго", "logan": "логан", "sandero": "сандеро",
     "granta": "гранта", "vesta": "веста", "niva": "нива", "priora": "приора", "largus": "ларгус", "x-ray": "иксрей",
     "camry": "камри", "corolla": "королла", "highlander": "хайлендер", "prado": "прадо", "prius": "приус", "rav4": "рав4 рав 4", "c-hr": "схр",
-    "dashing": "дашинг", "poer": "поер пауэр", "kingkong": "кинг конг кингконг", "wingle": "вингл", "hunter": "хантер", "alsvin": "алсвин", "eado": "эадо", "uni-": "юни уни"
+    "dashing": "дашинг", "poer": "поер пауэр", "kingkong": "кинг конг кингконг", "wingle": "вингл", "hunter": "хантер", "alsvin": "алсвин", "eado": "эадо", "uni-": "юни уни",
+    "mufasa": "муфаса", "elantra": "элантра", "santa fe": "санта фе", "soluto": "солуто", "chazor": "чазор destroyer 05", "song plus": "сонг плюс", "seal": "сил",
+    "polo": "поло", "passat": "пассат", "nexia": "нексия", "qashqai": "кашкай", "x-trail": "икстрейл", "duster": "дастер", "octavia": "октавия", "galaxy": "гэлакси"
   };
   function ruAliases(v) {
     var model = String(v.model || "").toLowerCase();

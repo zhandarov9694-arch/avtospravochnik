@@ -1,6 +1,6 @@
-// Merge research results into data.js. JSON: { "<id>": { top:{years,power,transmission,engineCode}, intervals:[{item,km,months,note}], timing:{type,interval,interference,steps[],note}, torque:[{part,value,note}], adjust:[{param,value,note}], parts:[{part,oem,analog,note}], faults:[{symptom,cause,check}], labor:[{work,hours,note}], electric:[{title,src,note}], sources:[{title,page,note}] } }. Usage: FILL=a.json,b.json node tools/apply-patch.js tools/merge-fill.js
+// Merge research results into data.js. JSON: { "<id>": { top:{years,power,transmission,engineCode}, intervals:[{item,km,months,note}], timing:{type,interval,interference,steps[],note}, torque:[{part,value,note}], adjust:[{param,value,note}], parts:[{part,oem,analog,note}], faults:[{symptom,cause,check}], labor:[{work,hours,note}], electric:[{title,src,note}], sources:[{title,page,note}], fluids:[{name,spec,volume,note}] (only if the record has no volumes), new:{make,model,engine,fuel} (adds a record) }, dtc:[{code,title,causes}] }. Usage: FILL=a.json,b.json node tools/apply-patch.js tools/merge-fill.js
 const fs = require("fs");
-const D = "22.12.2026";
+const D = new Date().toLocaleDateString("ru-RU"); // ДД.ММ.ГГГГ
 const str = x => (x == null ? "" : String(x).trim());
 const norm = s => str(s).toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, " ").trim();
 const clean = (rows, keys) => (Array.isArray(rows) ? rows : []).filter(r => r && typeof r === "object")
@@ -17,11 +17,22 @@ function mergeRows(existing, incoming, key, valKeys) {
   return out.filter(r => valKeys.some(k => str(r[k])));
 }
 
+const blank = (id, n) => ({ id, make: str(n.make), model: str(n.model), years: "", engine: str(n.engine), engineCode: "", fuel: str(n.fuel), power: "", transmission: "",
+  sections: { service: { intervals: [], fluids: [] }, timing: { type: "", interval: "", interference: "", steps: [], note: "", images: [] },
+    torque: [], adjust: [], electric: [], parts: [], faults: [], labor: [], notes: "", sources: [] } });
+
 module.exports = (data, { get }) => {
-  let used = 0;
+  let used = 0, added = 0;
   for (const file of process.env.FILL.split(",")) {
     const fill = JSON.parse(fs.readFileSync(file, "utf8"));
-    for (const [id, f] of Object.entries(fill)) {
+    const { dtc = [], ...cars } = fill;
+    for (const d of clean(dtc, ["code", "title", "causes"])) if (d.code && !data.dtc.some(x => x.code === d.code)) data.dtc.push(d);
+    data.dtc.sort((a, b) => (a.code < b.code ? -1 : 1));
+    for (const [id, f] of Object.entries(cars)) {
+      if (f.new) {
+        if (data.vehicles.some(v => v.id === id)) throw new Error("already exists: " + id);
+        data.vehicles.push(blank(id, f.new)); added++;
+      }
       const v = get(id); // throws on unknown id
       const s = v.sections;
       used++;
@@ -32,6 +43,9 @@ module.exports = (data, { get }) => {
         const real = s.service.intervals.filter(r => str(r.km) || str(r.months) || str(r.note));
         s.service.intervals = mergeRows(real, iv, "item", ["km", "months", "note"]);
       }
+
+      const fl = clean(f.fluids, ["name", "volume", "spec", "note"]);
+      if (fl.length && !s.service.fluids.some(r => str(r.volume))) s.service.fluids = mergeRows(s.service.fluids, fl, "name", ["volume", "spec"]);
 
       if (f.timing && typeof f.timing === "object") {
         const t = s.timing, isTpl = !t.type && !t.interval || (t.steps || []).some(x => /^Пример/.test(x));
@@ -54,5 +68,5 @@ module.exports = (data, { get }) => {
     }
   }
   console.error("records updated:", used);
-  return 0;
+  return added;
 };

@@ -4,3 +4,4 @@ backups/
 *.dump
 .DS_Store
 server/photos/
+agent-inbox/
