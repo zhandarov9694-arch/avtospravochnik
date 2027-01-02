@@ -5,7 +5,7 @@
  */
 window.AUTO_DATA = {
   "version": 1,
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "vehicles": [
     {
       "id": "primer-shablon",
@@ -80457,6 +80457,92 @@ window.AUTO_DATA = {
           {
             "title": "drive2.ru (интернет, 31.12.2026)",
             "page": "https://www.drive2.ru/l/695499929514162273/",
+            "note": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "hyundai-santa-fe-mx5",
+      "make": "Hyundai",
+      "model": "Santa Fe (MX5)",
+      "years": "2024–",
+      "engine": "2.5 T-GDI (Smartstream G2.5 T-GDI)",
+      "engineCode": "",
+      "fuel": "Бензин",
+      "power": "281 л.с.",
+      "transmission": "",
+      "sections": {
+        "service": {
+          "intervals": [
+            {
+              "item": "Моторное масло и масляный фильтр (Smartstream G2.5 T-GDI)",
+              "km": "10000",
+              "months": "12",
+              "note": "руководство Hyundai MX5 2025, график ТО; источник: ownersmanual.hyundai.com"
+            },
+            {
+              "item": "Свечи зажигания (неэтилированное топливо)",
+              "km": "150000",
+              "months": "",
+              "note": "руководство Hyundai MX5 2025; для этилированного топлива 70 000 км; источник: ownersmanual.hyundai.com"
+            },
+            {
+              "item": "Охлаждающая жидкость двигателя",
+              "km": "30000",
+              "months": "24",
+              "note": "руководство Hyundai MX5 2025; первая замена через 195 000 км или 120 месяцев; источник: ownersmanual.hyundai.com"
+            }
+          ],
+          "fluids": [
+            {
+              "name": "Моторное масло (с фильтром)",
+              "volume": "5,8",
+              "spec": "SAE 0W-30, API SN PLUS/SP или ILSAC GF-6",
+              "note": "руководство Hyundai MX5 2025, Smartstream G2.5 T-GDI; источник: ownersmanual.hyundai.com"
+            },
+            {
+              "name": "Охлаждающая жидкость",
+              "volume": "9,13",
+              "spec": "антифриз на основе этиленгликоля (для алюминиевого радиатора), смесь с дистиллированной водой",
+              "note": "руководство Hyundai MX5 2025; источник: ownersmanual.hyundai.com"
+            }
+          ]
+        },
+        "timing": {
+          "type": "",
+          "interval": "",
+          "interference": "",
+          "steps": [],
+          "note": "",
+          "images": []
+        },
+        "torque": [],
+        "adjust": [],
+        "electric": [],
+        "parts": [],
+        "faults": [],
+        "labor": [],
+        "notes": "",
+        "sources": [
+          {
+            "title": "tengrinews.kz (интернет, 02.01.2027)",
+            "page": "https://tengrinews.kz/autonews/skolko-stoit-novyiy-hyundai-santa-fe-v-kazahstane-531746/",
+            "note": ""
+          },
+          {
+            "title": "forbes.kz (интернет, 02.01.2027)",
+            "page": "https://forbes.kz/articles/sovershenno_novyiy_hyundai_santa_fe_uje_v_kazahstane",
+            "note": ""
+          },
+          {
+            "title": "ownersmanual.hyundai.com (интернет, 02.01.2027)",
+            "page": "https://ownersmanual.hyundai.com/full_webhelp/MX5/2025/ru_RU/topic_ybb_1yh_lwb.html",
+            "note": ""
+          },
+          {
+            "title": "ownersmanual.hyundai.com (интернет, 02.01.2027)",
+            "page": "https://ownersmanual.hyundai.com/full_webhelp/MX5/2025/ru_RU/ideebd8cfc412.html",
             "note": ""
           }
         ]
